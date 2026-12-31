@@ -125,7 +125,7 @@
     .a4-meta-table td, .a4-meta-table th { border: 1px solid #222; padding: 4px 6px; vertical-align: middle; }
     .a4-meta-table th { background: #F3F3F3; font-weight: 700; text-align: center; }
     .a4-photos-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; min-height: 0; }
-    .a4-photos-grid.grid-2 { grid-template-rows: 1fr; }
+    .a4-photos-grid.grid-2 { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
     .a4-photos-grid.grid-4 { grid-template-rows: 1fr 1fr; }
     .a4-photos-grid.grid-6 { grid-template-rows: 1fr 1fr 1fr; }
     .a4-photo-cell { border: 1px solid #222; display: flex; flex-direction: column; overflow: hidden; min-height: 0; }
@@ -336,8 +336,33 @@
               <input type="checkbox" id="pcc-include-top" onchange="toggleIncludePccPage(this.checked)" style="width:17px; height:17px;" /> 輸出第 2 頁查證截圖
             </label>
             <button type="button" id="pcc-clear-top" class="btn btn-danger-outline btn-sm" style="display:none;" onclick="clearPccProof()">✕ 移除截圖</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="copyCurrentVendorCodeAndName()">📋 複製代碼＋名稱</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="addCurrentCaseVendorToChecklist()">＋ 帶入清單</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="togglePccChecklist()">查核清單</button>
           </div>
           <input type="file" id="pcc-proof-input-top" accept="image/*" style="display:none;" onchange="handlePccProofUpload(event)" />
+          <div id="pcc-checklist-panel" style="display:none; margin-top:10px; background:#fff; border:1px solid var(--border); border-radius:10px; padding:10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+              <strong style="font-size:0.86em; color:var(--blue-dark);">拒絕往來廠商查核清單（代碼＋名稱）</strong>
+              <div class="btn-group" style="margin:0;">
+                <button type="button" class="btn btn-blue btn-sm" onclick="addCurrentCaseVendorToChecklist()">＋ 帶入本案廠商</button>
+                <button type="button" class="btn btn-green btn-sm" onclick="copyPccChecklistTSV()">複製清單</button>
+              </div>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="items-table" style="min-width:420px;">
+                <thead>
+                  <tr>
+                    <th style="width:20%;">廠商代碼</th>
+                    <th>廠商名稱</th>
+                    <th style="width:24%;">查核狀態</th>
+                    <th style="width:18%;">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="pcc-checklist-tbody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
 
         <div class="form-group" id="handle-only-amount" style="display:none;">
@@ -511,7 +536,7 @@
         </div>
 
         <div id="photo-layout-controls" class="btn-group" style="margin-bottom:12px;">
-          <button type="button" id="grid-btn-2" class="btn btn-outline btn-sm" onclick="setPhotoGrid(2)">2 格版 (1×2)</button>
+          <button type="button" id="grid-btn-2" class="btn btn-outline btn-sm" onclick="setPhotoGrid(2)">2 格版 (2×1)</button>
           <button type="button" id="grid-btn-4" class="btn btn-green btn-sm" onclick="setPhotoGrid(4)">4 格版 (2×2)</button>
           <button type="button" id="grid-btn-6" class="btn btn-outline btn-sm" onclick="setPhotoGrid(6)">6 格版 (2×3)</button>
         </div>
@@ -573,7 +598,7 @@
         </div>
       </div>
       <div class="form-group" style="padding-bottom:12px; border-bottom:1.5px solid var(--border);">
-        <div class="label-row"><label>系統版本</label><span id="modal-version-text" style="font-weight:800; color:var(--blue-dark);">v9.5（2026-12-31.11）</span></div>
+        <div class="label-row"><label>系統版本</label><span id="modal-version-text" style="font-weight:800; color:var(--blue-dark);">v9.5（2026-12-31.16）</span></div>
         <div id="update-status-desc" style="font-size:0.8em; color:var(--text-muted); margin-bottom:8px;">目前使用 v9.5。</div>
         <div class="btn-group">
           <button type="button" class="btn btn-outline btn-sm" onclick="checkForAppUpdate(false)">🔎 檢查更新</button>
@@ -593,7 +618,7 @@
 
   <script>
     const APP_VERSION = 'v9.5';
-    const APP_BUILD = '2026-12-31.11';
+    const APP_BUILD = '2026-12-31.16';
     const FIXED_ORG = '高雄市立鳳林國民中學';
     const STORAGE_KEY = 'ga_helper_cases_v2';
     const FONT_STORAGE = 'ga_helper_font_size';
@@ -993,6 +1018,91 @@
       [2,4,6].forEach(k => document.getElementById('grid-btn-'+k).className = 'btn btn-sm ' + (n===k ? 'btn-green' : 'btn-outline'));
       renderPrintSheet();
     }
+    const PCC_CHECKLIST_KEY = 'ga_helper_pcc_checklist_v1';
+    function loadPccChecklist() {
+      try {
+        const raw = localStorage.getItem(PCC_CHECKLIST_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(arr) && arr.length) return arr;
+      } catch (e) {}
+      return [{ code: '84716991', name: '明祐營造有限公司', status: '待查核' }];
+    }
+    function savePccChecklist(arr) {
+      try { localStorage.setItem(PCC_CHECKLIST_KEY, JSON.stringify(arr)); } catch (e) {}
+    }
+    function togglePccChecklist() {
+      const el = document.getElementById('pcc-checklist-panel');
+      if (!el) return;
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+      if (el.style.display === 'block') renderPccChecklist();
+    }
+    function copyCurrentVendorCodeAndName() {
+      syncCurrentCase();
+      const code = (currentCase.taxId || '').trim();
+      const name = (currentCase.vendor || '').trim();
+      if (!code && !name) { showToast('請先填寫廠商名稱或統編'); return; }
+      copyText(`${code}\t${name}`);
+    }
+    function addCurrentCaseVendorToChecklist() {
+      syncCurrentCase();
+      const code = (currentCase.taxId || '').trim();
+      const name = (currentCase.vendor || '').trim();
+      if (!code && !name) { showToast('請先填寫廠商名稱或統編'); return; }
+      const list = loadPccChecklist();
+      const exists = list.some(x => (code && x.code === code) || (!code && name && x.name === name));
+      if (!exists) {
+        list.unshift({ code: code || '—', name: name || '（未填）', status: '待查核' });
+        savePccChecklist(list);
+      }
+      renderPccChecklist();
+      showToast('已帶入查核清單');
+    }
+    function setPccChecklistStatus(idx, status) {
+      const list = loadPccChecklist();
+      if (!list[idx]) return;
+      list[idx].status = status;
+      savePccChecklist(list);
+    }
+    function removePccChecklistItem(idx) {
+      const list = loadPccChecklist();
+      list.splice(idx, 1);
+      savePccChecklist(list);
+      renderPccChecklist();
+    }
+    function copyPccChecklistRow(idx) {
+      const list = loadPccChecklist();
+      const it = list[idx];
+      if (!it) return;
+      copyText(`${it.code}\t${it.name}`);
+    }
+    function copyPccChecklistTSV() {
+      const list = loadPccChecklist();
+      const lines = ['廠商代碼\t廠商名稱\t查核狀態', ...list.map(it => `${it.code}\t${it.name}\t${it.status}`)];
+      copyText(lines.join('\n'));
+    }
+    function renderPccChecklist() {
+      const tbody = document.getElementById('pcc-checklist-tbody');
+      if (!tbody) return;
+      const list = loadPccChecklist();
+      tbody.innerHTML = list.map((it, i) => `
+        <tr>
+          <td><strong>${escapeHtml(it.code || '—')}</strong></td>
+          <td>${escapeHtml(it.name || '')}</td>
+          <td>
+            <select onchange="setPccChecklistStatus(${i}, this.value)" style="padding:5px 7px; font-size:0.86em;">
+              <option value="待查核" ${it.status==='待查核'?'selected':''}>待查核</option>
+              <option value="查無符合資料" ${it.status==='查無符合資料'?'selected':''}>查無符合資料</option>
+              <option value="已刊登拒絕往來" ${it.status==='已刊登拒絕往來'?'selected':''}>已刊登拒絕往來</option>
+            </select>
+          </td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn btn-outline btn-sm" onclick="copyPccChecklistRow(${i})">複製</button>
+            <button type="button" class="btn btn-danger-outline btn-sm" onclick="removePccChecklistItem(${i})">刪</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
     function syncPccUI() {
       const c = currentCase;
       const badge = document.getElementById('pcc-status-badge');
@@ -1063,6 +1173,14 @@
         const topPurpose = c.purposeTop || `${c.vendor?c.vendor+' ':''}${c.item||''}${policyStr?' '+policyStr:''}`;
         const botPurpose = c.purposeBottom || `${c.location?'地點：'+c.location+'｜':''}${c.reason||c.notes||c.item||''}${policyStr?' '+policyStr:''}`;
         const pccDateText = c.pccQueryDate || '___ 年 ___ 月 ___ 日';
+        const itemsList = (c.items && c.items.length) ? c.items : [{ name: '', qty: 1, price: 0 }];
+        const itemsTotal = itemsList.reduce((s, it) => s + (Number(it.qty)||0)*(Number(it.price)||0), 0) || effAmt;
+        const planLine = `
+              <div style="text-align:left; line-height:1.9; font-size:12px;">
+                業務計畫：<span style="display:inline-block; border-bottom:1px solid #000; width:62%;">&nbsp;</span><br/>
+                工作計畫：<span style="display:inline-block; border-bottom:1px solid #000; width:62%;">&nbsp;</span><br/>
+                用途別：<span style="display:inline-block; border-bottom:1px solid #000; width:68%;">&nbsp;</span>
+              </div>`;
         sheet.innerHTML = `<div class="fl-sheet-wrap">
           <div class="fl-top-head">
             <div><span class="fl-org-title">${escapeHtml(FIXED_ORG)}</span></div>
@@ -1071,44 +1189,110 @@
           </div>
           <div class="fl-subline">&nbsp;&nbsp;年 &nbsp; 月 &nbsp; 日（付款憑單、支出傳票）第 &nbsp;&nbsp;&nbsp; 號 &nbsp; 憑證共 &nbsp; 張</div>
           <table class="fl-table">
-            <tr><th rowspan="2" style="width:11%;">憑證編號</th><th rowspan="2" style="width:31%;">預算科目</th><th colspan="9">金 &nbsp; 額</th><th rowspan="2" style="width:26%;">用途說明</th></tr>
+            <tr>
+              <th rowspan="2" style="width:10%;">憑證編號</th>
+              <th rowspan="2" style="width:30%;">預 &nbsp; 算 &nbsp; 科 &nbsp; 目</th>
+              <th colspan="9">金 &nbsp;&nbsp; 額</th>
+              <th rowspan="2" style="width:26%;">用 途 說 明</th>
+            </tr>
             <tr>${['億','千<br/>萬','百<br/>萬','十<br/>萬','萬','千','百','十','元'].map(h=>`<th class="fl-digit-th">${h}</th>`).join('')}</tr>
-            <tr style="height:82px;"><td style="text-align:center;">第 &nbsp; 號</td><td>${escapeHtml(srcLabel)}（${catLabel}）</td>${digits.map(d=>`<td class="fl-digit-td">${d}</td>`).join('')}<td style="vertical-align:top;">${escapeHtml(topPurpose)}</td></tr>
+            <tr style="height:88px;">
+              <td style="text-align:center;">第 &nbsp; 號</td>
+              <td>${planLine}</td>
+              ${digits.map(d=>`<td class="fl-digit-td">${d}</td>`).join('')}
+              <td style="vertical-align:top; text-align:left; font-size:12px;">${escapeHtml(topPurpose)}</td>
+            </tr>
           </table>
           <table class="fl-table" style="margin-top:6px;">
-            <tr><th colspan="2">經辦單位</th><th colspan="3">保管／登記／驗收</th><th colspan="2">會計室</th><th>校長</th></tr>
             <tr>
-              <td style="width:9%; text-align:center;">經手人</td><td class="fl-sig-eq" style="width:12%;"></td>
-              <td style="width:9%; text-align:center;">保管</td><td style="width:10%; text-align:center;">財務登記</td><td style="width:11%; text-align:center;">驗收或證明</td>
-              <td style="width:9%; text-align:center;">審核</td><td class="fl-sig-eq" style="width:13%;"></td>
-              <td rowspan="2" style="width:14%;"></td>
+              <th colspan="2" style="width:24%;">經 辦 單 位</th>
+              <th colspan="2" style="width:28%;"></th>
+              <th colspan="2" style="width:24%;">會 計 室</th>
+              <th style="width:24%;">校 &nbsp; 長</th>
             </tr>
             <tr>
-              <td style="text-align:center;">總務主任</td><td class="fl-sig-eq"></td>
-              <td class="fl-sig-eq"></td><td class="fl-sig-eq"></td><td class="fl-sig-eq"></td>
-              <td style="text-align:center;">主任</td><td class="fl-sig-eq"></td>
+              <td rowspan="3" style="width:7%; text-align:center; line-height:1.25;">經<br/>手<br/>人</td>
+              <td rowspan="3" style="width:17%;"></td>
+              <td style="width:8%; text-align:center; height:26px;">保<br/>管</td>
+              <td style="width:20%;"></td>
+              <td rowspan="3" style="width:7%; text-align:center;">審<br/>核</td>
+              <td rowspan="3" style="width:17%;"></td>
+              <td rowspan="5"></td>
             </tr>
+            <tr>
+              <td style="text-align:center; height:26px;">財務<br/>登記</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td rowspan="3" style="text-align:center;">驗收<br/>或<br/>證明</td>
+              <td rowspan="3"></td>
+            </tr>
+            <tr>
+              <td rowspan="2" style="text-align:center; line-height:1.25;">總務<br/>主任</td>
+              <td rowspan="2" style="height:34px;"></td>
+              <td rowspan="2" style="text-align:center;">主<br/>任</td>
+              <td rowspan="2"></td>
+            </tr>
+            <tr></tr>
           </table>
           <div class="fl-paste-line">憑 &nbsp; 證 &nbsp; 粘 &nbsp; 貼 &nbsp; 線</div>
           <div class="fl-eco-row"><span>${policyStr || '請優先採購環保標章產品'}</span><span>(請經手人於憑證粘貼處背面加蓋齊縫章)</span></div>
           <div class="fl-req-title-wrap"><span class="fl-req-title">請購（修）單</span></div>
           <div class="fl-req-date">填單日期 ${escapeHtml(toROCDate(c.date))}</div>
           <table class="fl-table">
-            <tr><th style="width:28%;">品名</th><th style="width:10%;">數量</th><th style="width:13%;">單價</th><th style="width:13%;">總價</th><th style="width:36%;">用途說明</th></tr>
-            ${(c.items||[]).map((it,idx)=>`<tr><td>${escapeHtml(it.name||'')}</td><td style="text-align:center;">${it.qty||0}</td><td style="text-align:right;">${Number(it.price||0).toLocaleString()}</td><td style="text-align:right;">${((it.qty||0)*(it.price||0)).toLocaleString()}</td>${idx===0?`<td rowspan="${Math.max(1,(c.items||[]).length)}" style="vertical-align:top;">${escapeHtml(botPurpose)}</td>`:''}</tr>`).join('')}
-          </table>
-          <table class="fl-table" style="margin-top:6px;">
-            <tr><th colspan="2">請購單位</th><th colspan="2">經辦單位</th><th colspan="2">會計室</th><th>校長</th></tr>
             <tr>
-              <td style="width:10%; text-align:center;">請購人</td><td class="fl-sig-eq" style="width:15%;"></td>
-              <td style="width:10%; text-align:center;">經手人</td><td class="fl-sig-eq" style="width:15%;"></td>
-              <td style="width:10%; text-align:center;">審核</td><td class="fl-sig-eq" style="width:15%;"></td>
-              <td rowspan="2" style="width:15%;"></td>
+              <th rowspan="2" style="width:24%;">品 &nbsp; 名</th>
+              <th rowspan="2" style="width:10%;">規 格</th>
+              <th rowspan="2" style="width:7%;">單<br/>位</th>
+              <th rowspan="2" style="width:7%;">數<br/>量</th>
+              <th colspan="2" style="width:22%;">估（詢）價</th>
+              <th rowspan="2" style="width:30%;">用 途 說 明</th>
             </tr>
             <tr>
-              <td style="text-align:center;">單位主管</td><td class="fl-sig-eq"></td>
-              <td style="text-align:center;">總務主任</td><td class="fl-sig-eq"></td>
-              <td style="text-align:center;">主任</td><td class="fl-sig-eq"></td>
+              <th style="width:11%;">單 價</th>
+              <th style="width:11%;">總 價</th>
+            </tr>
+            ${itemsList.map((it,idx)=>`<tr>
+              <td>${escapeHtml(it.name||'')}</td>
+              <td></td>
+              <td style="text-align:center;"></td>
+              <td style="text-align:center;">${it.qty||0}</td>
+              <td style="text-align:right;">${Number(it.price||0).toLocaleString()}</td>
+              <td style="text-align:right;">${((it.qty||0)*(it.price||0)).toLocaleString()}</td>
+              ${idx===0?`<td rowspan="${itemsList.length+1}" style="vertical-align:top; text-align:left; font-size:12px;">${escapeHtml(botPurpose)}</td>`:''}
+            </tr>`).join('')}
+            <tr>
+              <td colspan="5" style="text-align:center; font-weight:700; letter-spacing:8px;">合 計</td>
+              <td style="text-align:right; font-weight:700;">${Number(itemsTotal||0).toLocaleString()}</td>
+            </tr>
+          </table>
+          <table class="fl-table" style="margin-top:6px;">
+            <tr>
+              <th colspan="2" style="width:28%;">請 購 單 位</th>
+              <th colspan="2" style="width:24%;">經 辦 單 位</th>
+              <th colspan="2" style="width:24%;">會 計 室</th>
+              <th style="width:24%;">校 &nbsp; 長</th>
+            </tr>
+            <tr>
+              <td style="width:8%; text-align:center; height:28px;">請購<br/>人</td>
+              <td style="width:20%;"></td>
+              <td rowspan="2" style="width:8%; text-align:center;">經手<br/>人</td>
+              <td rowspan="2" style="width:16%;"></td>
+              <td rowspan="2" style="width:8%; text-align:center;">審<br/>核</td>
+              <td rowspan="2" style="width:16%;"></td>
+              <td rowspan="3"></td>
+            </tr>
+            <tr>
+              <td style="text-align:center; height:28px;">單位<br/>主管</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td style="text-align:center; font-size:11px;">經費<br/>來源</td>
+              <td style="font-size:11px; line-height:1.35;">${escapeHtml(srcLabel)}（${catLabel}）<br/>需用日期：&nbsp;&nbsp;月&nbsp;&nbsp;日</td>
+              <td style="text-align:center;">總務<br/>主任</td>
+              <td style="height:34px;"></td>
+              <td style="text-align:center;">主<br/>任</td>
+              <td></td>
             </tr>
           </table>
           <div class="fl-footer-note">
@@ -1197,6 +1381,16 @@
     function closeSettings() { document.getElementById('settings-modal').classList.remove('open'); }
     function exportBackupJSON() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({version:2,cases})],{type:'application/json'})); a.download=`總務小助手_備份_${toROCCompact(todayStr())}.json`; a.click(); }
     function importBackupJSON(ev) { const f = ev.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = e => { const d = JSON.parse(e.target.result); cases = Array.isArray(d)?d:(d.cases||[]); persistCases(); renderHistory(); renderBudget(); closeSettings(); showToast('已還原'); }; r.readAsText(f); }
+    function copyText(str) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(() => showToast('已複製！'));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = str; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        showToast('已複製！');
+      }
+    }
     function escapeHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
     function escapeAttr(s) { return escapeHtml(s).replace(/'/g,'&#39;'); }
   </script>
