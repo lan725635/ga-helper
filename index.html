@@ -165,6 +165,13 @@
     .fl-req-title { display: inline-block; font-size: 21px; font-weight: 800; letter-spacing: 5px; border-bottom: 1.5px solid #000; padding: 0 6px; }
     .fl-req-date { text-align: center; font-size: 13px; margin-bottom: 4px; }
     .fl-footer-note { font-size: 11.5px; font-weight: 700; margin-top: 6px; line-height: 1.4; }
+
+    .fl-page-break { page-break-before: always; break-before: page; margin-top: 10mm; }
+    .fl-pcc-sheet { border: 1.5px solid #000; padding: 8mm; margin-top: 8px; min-height: 225mm; display: flex; flex-direction: column; }
+    .fl-pcc-meta { font-size: 13px; margin-bottom: 8px; line-height: 1.6; }
+    .fl-pcc-img-wrap { flex: 1; border: 1px dashed #444; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 6px; background: #FAFAFA; }
+    .fl-pcc-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
     @page { size: A4 portrait; margin: 6mm 8mm 6mm 8mm; }
     @media print {
       html, body { width: 100% !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
@@ -172,8 +179,8 @@
       #tab-print { display: block !important; width: 100% !important; }
       .a4-viewport { background: #fff !important; padding: 0 !important; display: block !important; }
       .a4-scale-box { transform: none !important; height: auto !important; width: 100% !important; }
-      .a4-sheet { width: 100% !important; height: auto !important; box-shadow: none !important; }
-      .a4-sheet.fl-mode { padding: 0 !important; }
+      .a4-sheet { width: 100% !important; height: auto !important; box-shadow: none !important; overflow: visible !important; }
+      .a4-sheet.fl-mode { padding: 0 !important; page-break-after: auto !important; break-after: auto !important; }
     }
   </style>
 </head>
@@ -314,6 +321,23 @@
             <label for="case-item">核心項目（不寫「支付」）</label>
             <input type="text" id="case-item" placeholder="例：更換LED燈管、鐵捲門馬達維修" oninput="syncCurrentCase(); autoFillPurposes(false);" />
           </div>
+        </div>
+
+        <div id="pcc-quick-box" class="form-group" style="background:var(--blue-soft); border:1px solid #C6D4DC; border-radius:12px; padding:11px 12px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+            <strong style="font-size:0.88em; color:var(--blue-dark);">拒絕往來廠商查詢（採購前／核銷留存）</strong>
+            <span id="pcc-status-badge" class="stage-badge" style="background:#fff;">尚未填入查詢日期</span>
+          </div>
+          <div class="btn-group">
+            <a href="https://web.pcc.gov.tw/vms/rvlm/rvlmPublicSearch/indexSearchRvlmPublic" target="_blank" rel="noopener" class="btn btn-blue btn-sm" style="text-decoration:none;">開啟政府電子採購網查詢</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="fillPccDateToday()">一鍵填入今日民國日期</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="triggerFile('pcc-proof-input-top')">📎 附查證頁（第 2 頁）</button>
+            <label style="display:inline-flex; align-items:center; gap:5px; font-size:0.82em; cursor:pointer; font-weight:700;">
+              <input type="checkbox" id="pcc-include-top" onchange="toggleIncludePccPage(this.checked)" style="width:17px; height:17px;" /> 輸出第 2 頁查證截圖
+            </label>
+            <button type="button" id="pcc-clear-top" class="btn btn-danger-outline btn-sm" style="display:none;" onclick="clearPccProof()">✕ 移除截圖</button>
+          </div>
+          <input type="file" id="pcc-proof-input-top" accept="image/*" style="display:none;" onchange="handlePccProofUpload(event)" />
         </div>
 
         <div class="form-group" id="handle-only-amount" style="display:none;">
@@ -549,7 +573,7 @@
         </div>
       </div>
       <div class="form-group" style="padding-bottom:12px; border-bottom:1.5px solid var(--border);">
-        <div class="label-row"><label>系統版本</label><span id="modal-version-text" style="font-weight:800; color:var(--blue-dark);">v9.5（2026-12-31.7）</span></div>
+        <div class="label-row"><label>系統版本</label><span id="modal-version-text" style="font-weight:800; color:var(--blue-dark);">v9.5（2026-12-31.11）</span></div>
         <div id="update-status-desc" style="font-size:0.8em; color:var(--text-muted); margin-bottom:8px;">目前使用 v9.5。</div>
         <div class="btn-group">
           <button type="button" class="btn btn-outline btn-sm" onclick="checkForAppUpdate(false)">🔎 檢查更新</button>
@@ -569,7 +593,7 @@
 
   <script>
     const APP_VERSION = 'v9.5';
-    const APP_BUILD = '2026-12-31.7';
+    const APP_BUILD = '2026-12-31.11';
     const FIXED_ORG = '高雄市立鳳林國民中學';
     const STORAGE_KEY = 'ga_helper_cases_v2';
     const FONT_STORAGE = 'ga_helper_font_size';
@@ -689,7 +713,7 @@
         id: 'case-' + Date.now(), isNew: true, mode: 'host', source: 'school', category: 'current',
         categoryMenu: '水電', categoryCustom: '', date: todayStr(), location: '', item: '', reason: '', notes: '',
         purposeTop: '', purposeBottom: '', purposeTopLocked: false, purposeBottomLocked: false,
-        pccQueryDate: '', handleAmount: '',
+        pccQueryDate: '', pccProofDataUrl: '', includePccPage: false, handleAmount: '',
         materialSummary: '', materialQtyUnit: '', materialStatus: '', priorityBuy: false, greenBuy: false,
         vendor: '', quotePhoto: '', items: [{ name: '', qty: 1, price: 0 }],
         photos: [
@@ -736,6 +760,7 @@
       renderDocPreview('invoice', c.invoicePhoto);
       renderLineItems();
       renderPhotoList();
+      syncPccUI();
       checkOverBudget();
     }
     function handleCategoryMenuChange() {
@@ -968,10 +993,53 @@
       [2,4,6].forEach(k => document.getElementById('grid-btn-'+k).className = 'btn btn-sm ' + (n===k ? 'btn-green' : 'btn-outline'));
       renderPrintSheet();
     }
+    function syncPccUI() {
+      const c = currentCase;
+      const badge = document.getElementById('pcc-status-badge');
+      const chk = document.getElementById('pcc-include-top');
+      const clr = document.getElementById('pcc-clear-top');
+      if (badge) {
+        if (c && c.pccQueryDate) {
+          badge.textContent = '已查：' + c.pccQueryDate + (c.pccProofDataUrl ? '（已附圖）' : '');
+          badge.style.background = 'var(--green-soft)';
+          badge.style.color = 'var(--green-dark)';
+        } else {
+          badge.textContent = c && c.pccProofDataUrl ? '已附圖（未填日期）' : '尚未填入查詢日期';
+          badge.style.background = '#fff';
+          badge.style.color = 'var(--blue-dark)';
+        }
+      }
+      if (chk) chk.checked = !!(c && c.includePccPage);
+      if (clr) clr.style.display = (c && c.pccProofDataUrl) ? 'inline-flex' : 'none';
+    }
+    function toggleIncludePccPage(checked) {
+      currentCase.includePccPage = !!checked;
+      syncPccUI();
+      renderPrintSheet();
+    }
+    function clearPccProof() {
+      currentCase.pccProofDataUrl = '';
+      currentCase.includePccPage = false;
+      syncPccUI();
+      renderPrintSheet();
+      showToast('已移除查證截圖');
+    }
+    async function handlePccProofUpload(ev) {
+      const f = ev.target.files[0];
+      if (!f) return;
+      currentCase.pccProofDataUrl = await compressImage(f, 1600, 0.82);
+      currentCase.includePccPage = true;
+      ev.target.value = '';
+      syncPccUI();
+      renderPrintSheet();
+      showToast('已附加查證截圖（第 2 頁）');
+    }
     function fillPccDateToday() {
       const d = new Date();
       currentCase.pccQueryDate = `${d.getFullYear() - 1911} 年 ${String(d.getMonth() + 1).padStart(2, '0')} 月 ${String(d.getDate()).padStart(2, '0')} 日`;
+      syncPccUI();
       renderPrintSheet();
+      showToast('已填入今日民國日期：' + currentCase.pccQueryDate);
     }
     function renderPrintSheet() {
       syncCurrentCase();
@@ -1045,12 +1113,35 @@
           </table>
           <div class="fl-footer-note">
             【已於 ${escapeHtml(pccDateText)} 查詢政府電子採購網非屬拒絕往來戶---查詢結果無符合條件資料】
-            <div class="no-print" style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap;">
-              <a href="https://web.pcc.gov.tw/" target="_blank" rel="noopener" style="color:var(--blue-dark); font-weight:700;">開啟政府電子採購網查詢</a>
+            <div class="no-print" style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <a href="https://web.pcc.gov.tw/vms/rvlm/rvlmPublicSearch/indexSearchRvlmPublic" target="_blank" rel="noopener" style="color:var(--blue-dark); font-weight:700;">開啟政府電子採購網查詢</a>
               <button type="button" class="btn btn-outline btn-sm" onclick="fillPccDateToday()">一鍵填入今日民國日期</button>
+              <button type="button" class="btn btn-outline btn-sm" onclick="triggerFile('pcc-proof-input')">📎 附查證頁（第 2 頁）</button>
+              <label style="display:inline-flex; align-items:center; gap:4px; font-size:0.85em; cursor:pointer;">
+                <input type="checkbox" ${c.includePccPage ? 'checked' : ''} onchange="toggleIncludePccPage(this.checked)" /> 輸出第 2 頁查證截圖
+              </label>
+              ${c.pccProofDataUrl ? `<button type="button" class="btn btn-danger-outline btn-sm" onclick="clearPccProof()">✕ 移除截圖</button>` : ''}
+            </div>
+            <input type="file" id="pcc-proof-input" accept="image/*" style="display:none;" onchange="handlePccProofUpload(event)" />
+          </div>
+        </div>
+        ${c.includePccPage ? `
+          <div class="fl-page-break"></div>
+          <div class="fl-sheet-wrap">
+            <div class="fl-top-head">
+              <div><span class="fl-org-title">${escapeHtml(FIXED_ORG)}</span></div>
+              <div><span class="fl-doc-title">拒絕往來廠商查詢截圖附件</span></div>
+            </div>
+            <div class="fl-pcc-meta">
+              查詢日期：${escapeHtml(pccDateText)}　｜　廠商名稱：${escapeHtml(c.vendor || '（未填）')}　｜　案件項目：${escapeHtml(c.item || '（未填）')}
+            </div>
+            <div class="fl-pcc-img-wrap">
+              ${c.pccProofDataUrl
+                ? `<img src="${c.pccProofDataUrl}" alt="政府電子採購網查詢截圖" />`
+                : `<span style="color:#666;">尚未附加查證截圖（請點上方「附查證截圖頁」上傳圖片或 PDF 轉圖）</span>`}
             </div>
           </div>
-        </div>`;
+        ` : ''}`;
       }
       requestAnimationFrame(scaleA4Preview);
     }
