@@ -13,1071 +13,194 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <style>
     :root {
-      --bg: #F4F2EE;
-      --surface: #FFFFFF;
-      --surface-soft: #FAF9F6;
-      --border: #DCD7CE;
-      --text: #1E2220;
-      --text-muted: #4A524E;
-      --blue: #5A7180;
-      --blue-dark: #465A67;
-      --blue-soft: #E9EFF2;
-      --green: #647C6E;
-      --green-dark: #4F6458;
-      --green-soft: #EBF1ED;
-      --rose: #947278;
-      --rose-dark: #7B5C62;
-      --rose-soft: #F5ECEE;
-      --warn: #B86B27;
-      --warn-soft: #FDF2E6;
-      --danger: #B83A3A;
-      --danger-soft: #FDECEC;
-      --radius: 14px;
-      --shadow: 0 2px 8px rgba(30, 34, 32, 0.06);
-      --base-font: 19px;
+      --bg: #F4F2EE; --surface: #FFFFFF; --surface-soft: #FAF9F6; --border: #DCD7CE;
+      --text: #1E2220; --text-muted: #4A524E; --blue: #5A7180; --blue-dark: #465A67;
+      --blue-soft: #E9EFF2; --green: #647C6E; --green-dark: #4F6458; --green-soft: #EBF1ED;
+      --rose: #947278; --rose-dark: #7B5C62; --rose-soft: #F5ECEE; --warn: #B86B27;
+      --warn-soft: #FDF2E6; --danger: #B83A3A; --danger-soft: #FDECEC; --radius: 14px;
+      --shadow: 0 2px 8px rgba(30, 34, 32, 0.06); --base-font: 19px;
     }
-
     body.font-md { --base-font: 16px; }
     body.font-lg { --base-font: 19px; }
     body.font-xl { --base-font: 22px; }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
     body {
-      margin: 0;
-      padding: 0 0 92px 0;
-      background: var(--bg);
-      color: var(--text);
+      margin: 0; padding: 0 0 92px 0; background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
-      font-size: var(--base-font);
-      line-height: 1.55;
+      font-size: var(--base-font); line-height: 1.55;
     }
-
-    /* Header */
     .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 14px 10px;
-      box-shadow: var(--shadow);
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+      padding: 12px 14px 10px; box-shadow: var(--shadow);
     }
-
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      max-width: 960px;
-      margin: 0 auto 10px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: var(--blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 1.2em;
-      font-weight: 800;
-      margin: 0;
-      line-height: 1.2;
-      color: var(--text);
-    }
-
-    .brand-sub {
-      font-size: 0.72em;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    .net-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.75em;
-      font-weight: 700;
-    }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: 960px; margin: 0 auto 10px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon { width: 46px; height: 46px; border-radius: 12px; background: var(--blue); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .brand-title { font-size: 1.2em; font-weight: 800; margin: 0; line-height: 1.2; color: var(--text); }
+    .brand-sub { font-size: 0.72em; color: var(--text-muted); display: flex; align-items: center; gap: 6px; margin-top: 2px; flex-wrap: wrap; }
+    .net-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; font-size: 0.75em; font-weight: 700; }
     .net-pill.online { background: var(--green-soft); color: var(--green-dark); }
     .net-pill.offline { background: var(--warn-soft); color: var(--warn); }
-
-    .header-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .font-switch {
-      display: inline-flex;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
-    }
-
-    .font-switch button {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 0.8em;
-      padding: 5px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .font-switch button.active {
-      background: var(--blue);
-      color: #fff;
-    }
-
-    .icon-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 0.82em;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .icon-btn:active { transform: scale(0.97); }
-
-    /* Nav Tabs */
-    .nav-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    @media (min-width: 680px) {
-      .nav-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-
-    .nav-btn {
-      border: 1.5px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 11px 10px;
-      font-size: 0.9em;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.15s;
-    }
-
-    .nav-btn.active {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #fff;
-      box-shadow: 0 3px 8px rgba(90, 113, 128, 0.28);
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 960px;
-      margin: 14px auto;
-      padding: 0 12px;
-    }
-
+    .header-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .font-switch { display: inline-flex; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+    .font-switch button { border: none; background: transparent; color: var(--text-muted); font-weight: 700; font-size: 0.8em; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+    .font-switch button.active { background: var(--blue); color: #fff; }
+    .icon-btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 12px; padding: 8px 11px; font-size: 0.8em; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+    .nav-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; max-width: 960px; margin: 0 auto; }
+    @media (min-width: 680px) { .nav-grid { grid-template-columns: repeat(4, 1fr); } }
+    .nav-btn { border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--text); border-radius: 12px; padding: 11px 10px; font-size: 0.9em; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .nav-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 3px 8px rgba(90, 113, 128, 0.28); }
+    .container { max-width: 960px; margin: 14px auto; padding: 0 12px; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
-
-    /* Cards */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-
-    .card-title {
-      font-size: 1.05em;
-      font-weight: 800;
-      margin: 0 0 12px 0;
-      padding-bottom: 8px;
-      border-bottom: 2px solid var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      color: var(--blue-dark);
-    }
-
-    .stage-badge {
-      display: inline-block;
-      background: var(--blue-soft);
-      color: var(--blue-dark);
-      font-size: 0.75em;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    /* Form Controls */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+    .card-title { font-size: 1.05em; font-weight: 800; margin: 0 0 12px 0; padding-bottom: 8px; border-bottom: 2px solid var(--bg); display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--blue-dark); flex-wrap: wrap; }
+    .stage-badge { display: inline-block; background: var(--blue-soft); color: var(--blue-dark); font-size: 0.75em; padding: 3px 10px; border-radius: 999px; font-weight: 700; }
     .form-group { margin-bottom: 14px; }
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
+    .form-row { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .form-row-2 { grid-template-columns: 1fr 1fr; } .form-row-3 { grid-template-columns: 1fr 1fr 1fr; } }
+    .label-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    label { font-weight: 700; font-size: 0.92em; color: var(--text); }
+    input[type="text"], input[type="date"], input[type="number"], input[type="password"], select, textarea {
+      width: 100%; padding: 11px 13px; border: 1.5px solid var(--border); border-radius: 12px;
+      background: var(--surface-soft); color: var(--text); font-size: 0.98em; font-family: inherit; outline: none;
     }
-    @media (min-width: 640px) {
-      .form-row-2 { grid-template-columns: 1fr 1fr; }
-      .form-row-3 { grid-template-columns: 1fr 1fr 1fr; }
-    }
-
-    .label-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-
-    label {
-      font-weight: 700;
-      font-size: 0.92em;
-      color: var(--text);
-    }
-
-    input[type="text"],
-    input[type="date"],
-    input[type="number"],
-    input[type="password"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      background: var(--surface-soft);
-      color: var(--text);
-      font-size: 1em;
-      font-family: inherit;
-      outline: none;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--blue);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(90, 113, 128, 0.14);
-    }
-
-    textarea { min-height: 82px; resize: vertical; }
-
-    /* Big Choice Toggles */
-    .choice-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .choice-btn {
-      border: 2px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 13px 10px;
-      font-size: 0.95em;
-      font-weight: 800;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s;
-    }
-
-    .choice-btn.active-blue {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #fff;
-    }
-    .choice-btn.active-rose {
-      background: var(--rose);
-      border-color: var(--rose);
-      color: #fff;
-    }
-    .choice-btn.active-green {
-      background: var(--green);
-      border-color: var(--green);
-      color: #fff;
-    }
-
-    /* Buttons */
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 0.92em;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-family: inherit;
-      transition: opacity 0.15s, transform 0.1s;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-
+    textarea { min-height: 76px; resize: vertical; }
+    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    .choice-btn { border: 2px solid var(--border); background: var(--surface-soft); color: var(--text); border-radius: 12px; padding: 12px 10px; font-size: 0.92em; font-weight: 800; cursor: pointer; text-align: center; }
+    .choice-btn.active-blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .choice-btn.active-rose { background: var(--rose); border-color: var(--rose); color: #fff; }
+    .choice-btn.active-green { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn { border: none; border-radius: 12px; padding: 11px 15px; font-size: 0.9em; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: inherit; }
     .btn-blue { background: var(--blue); color: #fff; }
     .btn-green { background: var(--green); color: #fff; }
     .btn-rose { background: var(--rose); color: #fff; }
     .btn-outline { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); }
     .btn-danger-outline { background: var(--danger-soft); color: var(--danger); border: 1.5px solid #F3C4C4; }
-
-    .btn-sm {
-      padding: 7px 11px;
-      font-size: 0.8em;
-      border-radius: 10px;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* Alert Banners */
-    .alert {
-      padding: 12px 14px;
-      border-radius: 12px;
-      font-size: 0.9em;
-      font-weight: 700;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
+    .btn-sm { padding: 6px 10px; font-size: 0.8em; border-radius: 10px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .alert { padding: 12px 14px; border-radius: 12px; font-size: 0.9em; font-weight: 700; margin-bottom: 12px; display: flex; align-items: flex-start; gap: 8px; }
     .alert-danger { background: var(--danger-soft); color: var(--danger); border: 2px solid #E59898; }
-    .alert-warn { background: var(--warn-soft); color: var(--warn); border: 1.5px solid #E9C29A; }
     .alert-info { background: var(--blue-soft); color: var(--blue-dark); border: 1.5px solid #C6D4DC; }
-
-    /* Line Items Table */
     .items-table-wrap { overflow-x: auto; margin-top: 10px; }
-    .items-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 500px;
-    }
-    .items-table th {
-      background: var(--blue-soft);
-      color: var(--blue-dark);
-      padding: 9px 8px;
-      text-align: left;
-      font-size: 0.85em;
-      border: 1px solid var(--border);
-    }
-    .items-table td {
-      padding: 6px;
-      border: 1px solid var(--border);
-      background: #fff;
-    }
-    .items-table input {
-      padding: 8px 10px;
-      font-size: 0.92em;
-      border-radius: 8px;
-    }
-
-    /* Photo Cards */
-    .photo-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-    @media (min-width: 640px) {
-      .photo-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    .photo-card {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      background: var(--surface-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .photo-preview-box {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #EAE7E1;
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-muted);
-      font-weight: 700;
-      font-size: 0.88em;
-      border: 1.5px dashed #C7C1B7;
-      position: relative;
-    }
-
-    .photo-preview-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .filename-box {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 0.76em;
-      color: var(--blue-dark);
-      word-break: break-all;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    /* Budget Dashboard */
-    .countdown-banner {
-      background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%);
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .countdown-days {
-      font-size: 1.8em;
-      font-weight: 900;
-      line-height: 1;
-    }
-
-    .progress-wrap {
-      margin: 12px 0;
-    }
-    .progress-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 6px;
-      font-weight: 700;
-    }
-    .progress-bar-bg {
-      width: 100%;
-      height: 18px;
-      background: #E6E2DA;
-      border-radius: 999px;
-      overflow: hidden;
-    }
-    .progress-bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      transition: width 0.3s ease;
-    }
-
-    .stat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .stat-box {
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
+    .items-table { width: 100%; border-collapse: collapse; min-width: 500px; }
+    .items-table th { background: var(--blue-soft); color: var(--blue-dark); padding: 9px 8px; text-align: left; font-size: 0.85em; border: 1px solid var(--border); }
+    .items-table td { padding: 6px; border: 1px solid var(--border); background: #fff; }
+    .items-table input { padding: 8px 10px; font-size: 0.92em; border-radius: 8px; }
+    .photo-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .photo-grid { grid-template-columns: 1fr 1fr; } }
+    .photo-card { border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; background: var(--surface-soft); display: flex; flex-direction: column; gap: 10px; }
+    .photo-preview-box { width: 100%; aspect-ratio: 4 / 3; background: #EAE7E1; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-weight: 700; font-size: 0.88em; border: 1.5px dashed #C7C1B7; }
+    .photo-preview-box img { width: 100%; height: 100%; object-fit: cover; }
+    .filename-box { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 0.76em; color: var(--blue-dark); word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .countdown-banner { background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%); color: #fff; border-radius: var(--radius); padding: 16px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .countdown-days { font-size: 1.8em; font-weight: 900; line-height: 1; }
+    .progress-wrap { margin: 12px 0; }
+    .progress-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; font-weight: 700; }
+    .progress-bar-bg { width: 100%; height: 18px; background: #E6E2DA; border-radius: 999px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .stat-box { background: var(--surface-soft); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; }
     .stat-label { font-size: 0.8em; color: var(--text-muted); font-weight: 700; }
     .stat-val { font-size: 1.25em; font-weight: 900; color: var(--text); margin-top: 4px; }
-
-    /* Sticky Bottom Bar */
-    .bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 45;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border);
-      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.06);
-    }
-    .bottom-bar-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      display: flex;
-      gap: 10px;
-    }
+    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-top: 1px solid var(--border); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
+    .bottom-bar-inner { max-width: 960px; margin: 0 auto; display: flex; gap: 10px; }
     .bottom-bar-inner .btn-new { flex: 1; }
     .bottom-bar-inner .btn-save { flex: 2; }
-
-    /* History List */
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 10px;
-    }
-    .pill {
-      border: 1.5px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      padding: 6px 13px;
-      border-radius: 999px;
-      font-size: 0.84em;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .pill.active {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #fff;
-    }
-
-    .history-item {
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      background: var(--surface-soft);
-      margin-bottom: 10px;
-    }
-    .badge {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 8px;
-      font-size: 0.76em;
-      font-weight: 800;
-      margin-right: 6px;
-    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+    .pill { border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--text); padding: 6px 13px; border-radius: 999px; font-size: 0.84em; font-weight: 700; cursor: pointer; }
+    .pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .history-item { border: 1.5px solid var(--border); border-radius: 12px; padding: 14px; background: var(--surface-soft); margin-bottom: 10px; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 8px; font-size: 0.74em; font-weight: 800; margin-right: 5px; }
     .badge-grant { background: var(--rose-soft); color: var(--rose-dark); }
     .badge-school { background: var(--blue-soft); color: var(--blue-dark); }
-    .badge-cap { background: #EFECE4; color: #5C523D; }
-    .badge-cur { background: var(--green-soft); color: var(--green-dark); }
-
-    /* A4 Single-Page Output Preview */
-    .a4-viewport {
-      width: 100%;
-      background: #D8D4CC;
-      border-radius: 12px;
-      padding: 12px;
-      display: flex;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .a4-scale-box {
-      transform-origin: top center;
-    }
-
-    .a4-sheet {
-      width: 210mm;
-      height: 297mm;
-      background: #fff;
-      color: #000;
-      padding: 12mm 14mm;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-      font-family: "仿宋", "FangSong", "仿宋_GB2312", "STFangsong", "華文仿宋", "DFKai-SB", "BiauKai", serif;
-      font-size: 13px;
-      line-height: 1.4;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .a4-title {
-      text-align: center;
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      margin: 0 0 6px 0;
-    }
-
-    .a4-meta-table, .a4-grid-table, .a4-voucher-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 6px;
-    }
-    .a4-meta-table td, .a4-meta-table th,
-    .a4-grid-table td, .a4-voucher-table td, .a4-voucher-table th {
-      border: 1px solid #222;
-      padding: 4px 6px;
-      vertical-align: middle;
-    }
-    .a4-meta-table th, .a4-voucher-table th {
-      background: #F3F3F3;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .a4-photos-grid {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      min-height: 0;
-    }
+    .badge-handle { background: var(--warn-soft); color: var(--warn); }
+    .badge-direct { background: var(--green-soft); color: var(--green-dark); }
+    .a4-viewport { width: 100%; background: #D8D4CC; border-radius: 12px; padding: 12px; display: flex; justify-content: center; overflow: hidden; }
+    .a4-scale-box { transform-origin: top center; }
+    .a4-sheet { width: 210mm; height: 297mm; background: #fff; color: #000; padding: 12mm 14mm; box-shadow: 0 4px 16px rgba(0,0,0,0.18); font-family: "仿宋","FangSong","DFKai-SB",serif; font-size: 13px; line-height: 1.4; display: flex; flex-direction: column; overflow: hidden; }
+    .a4-title { text-align: center; font-size: 20px; font-weight: 800; letter-spacing: 3px; margin: 0 0 6px 0; }
+    .a4-meta-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
+    .a4-meta-table td, .a4-meta-table th { border: 1px solid #222; padding: 4px 6px; vertical-align: middle; }
+    .a4-meta-table th { background: #F3F3F3; font-weight: 700; text-align: center; }
+    .a4-photos-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; min-height: 0; }
+    .a4-photos-grid.grid-2 { grid-template-rows: 1fr; }
     .a4-photos-grid.grid-4 { grid-template-rows: 1fr 1fr; }
     .a4-photos-grid.grid-6 { grid-template-rows: 1fr 1fr 1fr; }
-
-    .a4-photo-cell {
-      border: 1px solid #222;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      min-height: 0;
-    }
-    .a4-photo-img-wrap {
-      flex: 1;
-      background: #FAFAFA;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      min-height: 0;
-      padding: 3px;
-    }
-    .a4-photo-img-wrap img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-    }
-    .a4-photo-cap {
-      border-top: 1px solid #222;
-      padding: 3px 6px;
-      font-size: 11.5px;
-      background: #fff;
-      min-height: 24px;
-    }
-
-    .voucher-receipt-box {
-      flex: 1;
-      border: 1.5px dashed #444;
-      margin: 8px 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #666;
-      font-size: 14px;
-      min-height: 70mm;
-      text-align: center;
-      padding: 10px;
-    }
-
-    .sig-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: auto;
-    }
-    .sig-table th, .sig-table td {
-      border: 1px solid #222;
-      width: 20%;
-      text-align: center;
-    }
-    .sig-table th {
-      background: #F3F3F3;
-      padding: 4px;
-      font-size: 12.5px;
-    }
-    .sig-table td {
-      height: 22mm;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(20, 24, 22, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }
+    .a4-photo-cell { border: 1px solid #222; display: flex; flex-direction: column; overflow: hidden; min-height: 0; }
+    .a4-photo-img-wrap { flex: 1; background: #FAFAFA; display: flex; align-items: center; justify-content: center; overflow: hidden; min-height: 0; padding: 3px; }
+    .a4-photo-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .a4-photo-cap { border-top: 1px solid #222; padding: 3px 6px; font-size: 11.5px; background: #fff; min-height: 24px; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(20,24,22,0.55); display: none; align-items: center; justify-content: center; padding: 14px; }
     .modal-backdrop.open { display: flex; }
-    .modal-card {
-      background: var(--surface);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 18px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      top: 76px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 120;
-      background: #232A27;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.88em;
-      font-weight: 700;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-      display: none;
-      max-width: 90%;
-      text-align: center;
-    }
+    .modal-card { background: var(--surface); border-radius: 16px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto; padding: 18px; }
+    .toast { position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 120; background: #232A27; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 0.88em; font-weight: 700; display: none; max-width: 90%; text-align: center; }
     .toast.show { display: block; }
-
-    /* Lock Screen */
-    .lock-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
+    .lock-screen { position: fixed; inset: 0; z-index: 9999; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 18px; }
     .lock-screen.unlocked { display: none; }
-    .lock-card {
-      width: 100%;
-      max-width: 440px;
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      padding: 26px 22px;
-      box-shadow: 0 8px 28px rgba(30, 34, 32, 0.12);
-      text-align: center;
-    }
-    .lock-icon-wrap {
-      width: 68px;
-      height: 68px;
-      border-radius: 18px;
-      background: var(--blue);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 14px;
-    }
-    .lock-title {
-      font-size: 1.35em;
-      font-weight: 800;
-      margin: 0 0 6px 0;
-      color: var(--text);
-    }
-    .lock-sub {
-      font-size: 0.9em;
-      color: var(--text-muted);
-      margin: 0 0 18px 0;
-    }
-    .lock-input-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .lock-error {
-      color: var(--danger);
-      background: var(--danger-soft);
-      border: 1px solid #F3C4C4;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.88em;
-      font-weight: 700;
-      margin-bottom: 12px;
-      display: none;
-    }
-    .lock-remember {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-size: 0.88em;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-      cursor: pointer;
-    }
-    .lock-remember input {
-      width: 20px;
-      height: 20px;
-      accent-color: var(--blue);
-    }
-
-    /* Fenglin Official Voucher + Purchase Requisition (Single-Page A4 Full) */
-    .a4-sheet.fl-mode {
-      padding: 8mm 10mm 7mm 10mm;
-      display: block;
-    }
-    .fl-sheet-wrap {
-      display: block;
-      width: 100%;
-      font-family: "仿宋", "FangSong", "仿宋_GB2312", "STFangsong", "華文仿宋", "DFKai-SB", "BiauKai", serif;
-      color: #000;
-    }
-    .fl-top-head {
-      position: relative;
-      text-align: center;
-      margin-bottom: 4px;
-      padding-top: 2px;
-      min-height: 68px;
-    }
-    .fl-org-title {
-      display: inline-block;
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      border-bottom: 1.5px solid #000;
-      line-height: 1.25;
-      padding: 0 6px;
-    }
-    .fl-doc-title {
-      display: inline-block;
-      font-size: 23px;
-      font-weight: 800;
-      letter-spacing: 6px;
-      border-bottom: 1.5px solid #000;
-      line-height: 1.25;
-      padding: 0 8px;
-      margin-top: 3px;
-    }
-    .fl-petty-box {
-      position: absolute;
-      top: 0;
-      right: 0;
-      border-collapse: collapse;
-      font-size: 12px;
-      width: 38mm;
-    }
-    .fl-petty-box td {
-      border: 1px solid #000;
-      text-align: center;
-      padding: 2px 4px;
-      line-height: 1.3;
-    }
-    .fl-subline {
-      font-size: 13.5px;
-      margin: 4px 0 4px 2px;
-      letter-spacing: 0.5px;
-    }
-    .fl-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-      font-size: 13.5px;
-    }
-    .fl-table th, .fl-table td {
-      border: 1px solid #000;
-      padding: 3px 5px;
-      vertical-align: middle;
-      line-height: 1.4;
-    }
-    .fl-table th {
-      font-weight: 700;
-      text-align: center;
-      background: #fff;
-    }
-    .fl-digit-th {
-      font-size: 11px;
-      padding: 2px 1px !important;
-      line-height: 1.15;
-    }
-    .fl-digit-td {
-      text-align: center;
-      font-weight: 800;
-      font-size: 16px;
-      padding: 2px 0 !important;
-    }
-    .fl-paste-line {
-      margin: 12px 0 2px;
-      text-align: center;
-      font-size: 12.5px;
-      letter-spacing: 5px;
-      position: relative;
-      border-top: 1.5px dashed #222;
-      padding-top: 2px;
-    }
-    .fl-paste-line-label {
-      position: relative;
-      top: -11px;
-      background: #fff;
-      padding: 0 10px;
-      display: inline-block;
-    }
-    .fl-eco-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 12.5px;
-      margin-top: -6px;
-      margin-bottom: 8px;
-    }
-    .fl-req-title-wrap {
-      text-align: center;
-      margin: 2px 0 2px;
-    }
-    .fl-req-title {
-      display: inline-block;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 5px;
-      border-bottom: 1.5px solid #000;
-      line-height: 1.25;
-      padding: 0 6px;
-    }
-    .fl-req-date {
-      text-align: center;
-      font-size: 13.5px;
-      margin-bottom: 4px;
-    }
-    .fl-footer-note {
-      font-size: 12px;
-      font-weight: 700;
-      margin-top: 6px;
-      line-height: 1.35;
-    }
-
-    /* Print Styles: Exact Single-Page A4 Full-Width & Full-Height */
-    @page {
-      size: A4 portrait;
-      margin: 4mm 5mm 4mm 5mm;
-    }
+    .lock-card { width: 100%; max-width: 440px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px; padding: 26px 22px; text-align: center; }
+    .lock-icon-wrap { width: 68px; height: 68px; border-radius: 18px; background: var(--blue); display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+    .lock-title { font-size: 1.35em; font-weight: 800; margin: 0 0 6px 0; }
+    .lock-sub { font-size: 0.9em; color: var(--text-muted); margin: 0 0 18px 0; }
+    .lock-input-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    .lock-error { color: var(--danger); background: var(--danger-soft); border: 1px solid #F3C4C4; border-radius: 10px; padding: 8px 12px; font-size: 0.88em; font-weight: 700; margin-bottom: 12px; display: none; }
+    .lock-remember { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.88em; color: var(--text-muted); margin-bottom: 16px; cursor: pointer; }
+    .a4-sheet.fl-mode { padding: 8mm 10mm 7mm 10mm; display: block; }
+    .fl-top-head { position: relative; text-align: center; margin-bottom: 4px; padding-top: 2px; min-height: 62px; }
+    .fl-org-title { display: inline-block; font-size: 23px; font-weight: 800; letter-spacing: 3px; border-bottom: 1.5px solid #000; line-height: 1.25; padding: 0 6px; }
+    .fl-doc-title { display: inline-block; font-size: 22px; font-weight: 800; letter-spacing: 6px; border-bottom: 1.5px solid #000; line-height: 1.25; padding: 0 8px; margin-top: 3px; }
+    .fl-petty-box { position: absolute; top: 0; right: 0; border-collapse: collapse; font-size: 11px; width: 36mm; }
+    .fl-petty-box td { border: 1px solid #000; text-align: center; padding: 2px 4px; line-height: 1.25; }
+    .fl-subline { font-size: 13px; margin: 4px 0 4px 2px; }
+    .fl-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+    .fl-table th, .fl-table td { border: 1px solid #000; padding: 3px 5px; vertical-align: middle; line-height: 1.35; }
+    .fl-table th { font-weight: 700; text-align: center; background: #fff; }
+    .fl-digit-th { font-size: 11px; padding: 2px 1px !important; line-height: 1.15; }
+    .fl-digit-td { text-align: center; font-weight: 800; font-size: 15px; padding: 2px 0 !important; }
+    .fl-sig-eq { height: 19mm; }
+    .fl-paste-line { margin: 12px 0 2px; text-align: center; font-size: 12px; letter-spacing: 5px; border-top: 1.5px dashed #222; padding-top: 2px; }
+    .fl-eco-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px; }
+    .fl-req-title-wrap { text-align: center; margin: 2px 0; }
+    .fl-req-title { display: inline-block; font-size: 21px; font-weight: 800; letter-spacing: 5px; border-bottom: 1.5px solid #000; padding: 0 6px; }
+    .fl-req-date { text-align: center; font-size: 13px; margin-bottom: 4px; }
+    .fl-footer-note { font-size: 11.5px; font-weight: 700; margin-top: 6px; line-height: 1.4; }
+    @page { size: A4 portrait; margin: 6mm 8mm 6mm 8mm; }
     @media print {
-      html, body {
-        width: 100% !important;
-        height: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        background: #fff !important;
-      }
-      .app-header, .bottom-bar, .no-print, .modal-backdrop, .toast,
-      #tab-case, #tab-budget, #tab-history {
-        display: none !important;
-      }
-      #tab-print {
-        display: block !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        width: 100% !important;
-      }
-      .container {
-        max-width: none !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-      }
-      .a4-viewport {
-        background: #fff !important;
-        padding: 0 !important;
-        display: block !important;
-        border-radius: 0 !important;
-        width: 100% !important;
-        overflow: visible !important;
-      }
-      .a4-scale-box {
-        transform: none !important;
-        height: auto !important;
-        width: 100% !important;
-      }
-      .a4-sheet {
-        width: 100% !important;
-        height: 286mm !important;
-        min-height: 286mm !important;
-        max-height: 286mm !important;
-        box-shadow: none !important;
-        page-break-after: avoid !important;
-        break-after: avoid !important;
-        overflow: hidden !important;
-      }
-      .a4-sheet.fl-mode {
-        padding: 0 !important;
-        display: flex !important;
-        flex-direction: column !important;
-      }
-      .a4-sheet.fl-mode .fl-sheet-wrap {
-        flex: 1 1 auto !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: space-between !important;
-        height: 100% !important;
-      }
-      .a4-sheet.fl-mode .fl-org-title { font-size: 26px !important; }
-      .a4-sheet.fl-mode .fl-doc-title { font-size: 25px !important; }
-      .a4-sheet.fl-mode .fl-subline { font-size: 14.5px !important; }
-      .a4-sheet.fl-mode .fl-table { font-size: 14.5px !important; }
-      .a4-sheet.fl-mode .fl-table th,
-      .a4-sheet.fl-mode .fl-table td { padding: 4px 6px !important; }
-      .a4-sheet.fl-mode .fl-digit-th { font-size: 12px !important; }
-      .a4-sheet.fl-mode .fl-digit-td { font-size: 18px !important; }
-      .a4-sheet.fl-mode .fl-req-title { font-size: 24px !important; }
-      .a4-sheet.fl-mode .fl-req-date { font-size: 14.5px !important; }
-      .a4-sheet.fl-mode .fl-footer-note { font-size: 13px !important; }
+      html, body { width: 100% !important; margin: 0 !important; padding: 0 !important; background: #fff !important; }
+      .app-header, .bottom-bar, .no-print, .modal-backdrop, .toast, #tab-case, #tab-budget, #tab-history { display: none !important; }
+      #tab-print { display: block !important; width: 100% !important; }
+      .a4-viewport { background: #fff !important; padding: 0 !important; display: block !important; }
+      .a4-scale-box { transform: none !important; height: auto !important; width: 100% !important; }
+      .a4-sheet { width: 100% !important; height: auto !important; box-shadow: none !important; }
+      .a4-sheet.fl-mode { padding: 0 !important; }
     }
   </style>
 </head>
 <body class="font-lg">
-  <!-- Password Lock Screen -->
-  <div id="lock-screen" class="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+  <div id="lock-screen" class="lock-screen" role="dialog" aria-modal="true">
     <div class="lock-card">
       <div class="lock-icon-wrap" aria-hidden="true">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
           <rect x="8" y="4" width="8" height="4" rx="1.2" stroke="#FFFFFF" stroke-width="2.2"/>
           <rect x="3" y="7" width="18" height="13" rx="2.5" fill="#FFFFFF"/>
           <rect x="3" y="12.2" width="18" height="1.6" fill="#5A7180"/>
-          <rect x="10.2" y="10.8" width="3.6" height="4.4" rx="0.9" fill="#5A7180"/>
-          <rect x="11.2" y="11.8" width="1.6" height="2.4" rx="0.4" fill="#FFFFFF"/>
         </svg>
       </div>
-      <h2 id="lock-title" class="lock-title">總務小助手</h2>
+      <h2 class="lock-title">總務小助手</h2>
       <p class="lock-sub">請輸入密碼以進入系統</p>
       <div class="lock-input-row">
-        <input type="password" id="lock-pw-input" placeholder="請輸入密碼（區分大小寫）" autocomplete="current-password" onkeydown="if(event.key==='Enter') unlockApp()" />
-        <button type="button" class="btn btn-outline btn-sm" id="lock-vis-btn" style="white-space:nowrap;" onclick="toggleLockPwVis()">顯示</button>
+        <input type="password" id="lock-pw-input" placeholder="請輸入密碼（區分大小寫）" onkeydown="if(event.key==='Enter') unlockApp()" />
+        <button type="button" class="btn btn-outline btn-sm" id="lock-vis-btn" onclick="toggleLockPwVis()">顯示</button>
       </div>
       <div id="lock-error" class="lock-error">密碼不正確，請確認大小寫後重試</div>
-      <label class="lock-remember">
-        <input type="checkbox" id="lock-remember-chk" />
-        <span>記住此裝置（下次免重打密碼）</span>
-      </label>
-      <button type="button" class="btn btn-blue" style="width:100%; padding:14px; font-size:1.05em;" onclick="unlockApp()">🔓 進入系統</button>
+      <label class="lock-remember"><input type="checkbox" id="lock-remember-chk" /> 記住此裝置（下次免重打密碼）</label>
+      <button type="button" class="btn btn-blue" style="width:100%; padding:14px;" onclick="unlockApp()">🔓 進入系統</button>
     </div>
   </div>
 
-
-  <!-- Toast -->
   <div id="toast" class="toast"></div>
 
-  <!-- Header -->
   <header class="app-header">
     <div class="header-top">
       <div class="brand">
@@ -1086,46 +209,44 @@
             <rect x="8" y="4" width="8" height="4" rx="1.2" stroke="#FFFFFF" stroke-width="2.2"/>
             <rect x="3" y="7" width="18" height="13" rx="2.5" fill="#FFFFFF"/>
             <rect x="3" y="12.2" width="18" height="1.6" fill="#5A7180"/>
-            <rect x="10.2" y="10.8" width="3.6" height="4.4" rx="0.9" fill="#5A7180"/>
-            <rect x="11.2" y="11.8" width="1.6" height="2.4" rx="0.4" fill="#FFFFFF"/>
           </svg>
         </div>
         <div>
           <h1 class="brand-title">總務小助手</h1>
           <div class="brand-sub">
-            <span id="app-version-badge" style="font-weight:800; color:var(--blue-dark); background:var(--blue-soft); padding:1px 7px; border-radius:999px;">v9.4</span>
+            <span id="app-version-badge" style="font-weight:800; color:var(--blue-dark); background:var(--blue-soft); padding:1px 7px; border-radius:999px;">v9.5</span>
             <span id="update-notice-pill" style="display:none; font-weight:800; color:var(--warn); background:var(--warn-soft); border:1px solid #E9C29A; padding:1px 8px; border-radius:999px; cursor:pointer;" onclick="applyAppUpdate()">有新版本</span>
-            <span>估價請購・經費控管・單頁輸出</span>
+            <span>估價請購・經費控管・輸出</span>
             <span id="net-status" class="net-pill online">● 連線中</span>
           </div>
         </div>
       </div>
 
       <div class="header-controls">
-        <div class="font-switch" role="group" aria-label="字體大小">
+        <div class="font-switch">
           <button type="button" data-font="md" onclick="setFontSize('md')">中</button>
           <button type="button" data-font="lg" class="active" onclick="setFontSize('lg')">大</button>
           <button type="button" data-font="xl" onclick="setFontSize('xl')">特大</button>
         </div>
-        <button type="button" id="hdr-sync-btn" class="icon-btn" style="display:none;" onclick="pullFromCloud(false)">🔄 同步</button>
-        <button type="button" class="icon-btn" onclick="openSettings()">☁️ 雲端／備份</button>
+        <button type="button" id="hdr-sync-btn" class="icon-btn" onclick="pullFromCloud(false)">🔄 同步</button>
+        <button type="button" class="icon-btn" onclick="exportCSV('split')">📥 匯出分科 CSV</button>
+        <button type="button" class="icon-btn" onclick="goPrintFromHeader()">🖨️ 列印單頁</button>
       </div>
     </div>
 
     <nav class="nav-grid" aria-label="主選單">
       <button type="button" class="nav-btn active" data-tab="case" onclick="switchTab('case')">📝 1. 案件作業</button>
       <button type="button" class="nav-btn" data-tab="budget" onclick="switchTab('budget')">📊 2. 經費控管</button>
-      <button type="button" class="nav-btn" data-tab="print" onclick="switchTab('print')">🖨️ 3. 單頁輸出</button>
+      <button type="button" class="nav-btn" data-tab="print" onclick="switchTab('print')">🖨️ 3. 輸出</button>
       <button type="button" class="nav-btn" data-tab="history" onclick="switchTab('history')">🔍 4. 歷史查詢</button>
     </nav>
   </header>
 
   <main class="container">
-    <!-- ==================== TAB 1: CASE OPERATIONS ==================== -->
+    <!-- TAB 1: CASE -->
     <section id="tab-case" class="tab-panel active">
       <div id="overbudget-alert" class="alert alert-danger" style="display:none;"></div>
 
-      <!-- Funding & Basic Info -->
       <div class="card">
         <div class="card-title">
           <span>經費分類與基本資料</span>
@@ -1133,10 +254,20 @@
         </div>
 
         <div class="form-group">
+          <label>案件模式（三軌）</label>
+          <div class="choice-grid" style="margin-top:6px;">
+            <button type="button" id="mode-host" class="choice-btn active-blue" onclick="setCaseMode('host')">主辦案件</button>
+            <button type="button" id="mode-handle" class="choice-btn" onclick="setCaseMode('handle')">經手新增（輕量）</button>
+            <button type="button" id="mode-direct" class="choice-btn" onclick="setCaseMode('direct')">直接核銷（免請購）</button>
+          </div>
+          <div id="mode-hint" style="font-size:0.8em; color:var(--text-muted); margin-top:6px;"></div>
+        </div>
+
+        <div class="form-group">
           <label>第一層：經費來源</label>
           <div class="choice-grid" style="margin-top:6px;">
             <button type="button" id="src-school" class="choice-btn active-blue" onclick="setFunding('source','school')">一般校內經費</button>
-            <button type="button" id="src-grant" class="choice-btn" onclick="setFunding('source','grant')">場地獎勵金 (130萬)</button>
+            <button type="button" id="src-grant" class="choice-btn" onclick="setFunding('source','grant')">115學年度獎勵無償提供場地辦理非營利幼兒園經費 (130萬)</button>
           </div>
         </div>
 
@@ -1148,247 +279,217 @@
           </div>
         </div>
 
-        <div class="form-row form-row-2">
+        <div class="form-row form-row-3">
           <div class="form-group">
             <label for="case-date">日期</label>
             <input type="date" id="case-date" oninput="syncCurrentCase()" />
           </div>
           <div class="form-group">
             <label for="case-location">地點</label>
-            <input type="text" id="case-location" placeholder="例：1F走廊、A棟北側、活動中心" oninput="syncCurrentCase()" />
+            <input type="text" id="case-location" placeholder="例：1F走廊、A棟北側" oninput="syncCurrentCase(); autoFillPurposes(false);" />
+          </div>
+          <div class="form-group">
+            <label for="case-category-menu">採購項目類別</label>
+            <select id="case-category-menu" onchange="handleCategoryMenuChange()">
+              <option value="水電">水電</option>
+              <option value="防水">防水</option>
+              <option value="修繕材料">修繕材料</option>
+              <option value="校園美綠化">校園美綠化</option>
+              <option value="其他">其他（自訂）</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="custom-cat-wrap" class="form-group" style="display:none;">
+          <label for="case-category-custom">自訂採購項目類別</label>
+          <input type="text" id="case-category-custom" placeholder="例：會議便當、空調保養、零星五金" oninput="syncCurrentCase(); autoFillPurposes(false);" />
+        </div>
+
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label for="case-vendor">廠商名稱</label>
+            <input type="text" id="case-vendor" placeholder="例：明祐營造有限公司" oninput="syncCurrentCase(); autoFillPurposes(false);" />
+          </div>
+          <div class="form-group">
+            <label for="case-item">核心項目（不寫「支付」）</label>
+            <input type="text" id="case-item" placeholder="例：更換LED燈管、鐵捲門馬達維修" oninput="syncCurrentCase(); autoFillPurposes(false);" />
+          </div>
+        </div>
+
+        <div class="form-group" id="handle-only-amount" style="display:none;">
+          <label for="handle-amount">金額（元，經手新增直接登記併入額度）</label>
+          <input type="number" id="handle-amount" min="0" placeholder="輸入金額" oninput="syncCurrentCase()" />
+        </div>
+
+        <div class="form-row form-row-2" id="purpose-dual-wrap">
+          <div class="form-group">
+            <div class="label-row">
+              <label for="purpose-top">上方用途說明（黏貼憑證）</label>
+              <button type="button" class="btn btn-outline btn-sm" onclick="autoFillPurposes(true)">🔄 重新帶出</button>
+            </div>
+            <input type="text" id="purpose-top" placeholder="自動帶出：廠商名稱＋核心項目" oninput="markPurposeLocked('top')" />
+          </div>
+          <div class="form-group">
+            <label for="purpose-bottom">下方用途說明（請購／修單）</label>
+            <input type="text" id="purpose-bottom" placeholder="自動帶出：地點／原因／備註補充" oninput="markPurposeLocked('bottom')" />
           </div>
         </div>
 
         <div class="form-group">
-          <label for="case-item">修繕／採購項目</label>
-          <input type="text" id="case-item" placeholder="例：更換LED燈管、鐵捲門馬達維修" oninput="syncCurrentCase()" />
+          <div class="label-row">
+            <label for="case-reason">現場原因／施工與保固</label>
+            <button type="button" class="btn btn-outline btn-sm" onclick="startVoice('case-reason')">🎤 語音輸入</button>
+          </div>
+          <textarea id="case-reason" oninput="syncCurrentCase(); autoFillPurposes(false);"></textarea>
         </div>
 
         <div class="form-group">
           <div class="label-row">
-            <label for="case-reason">修繕／採購原因</label>
-            <div class="btn-group">
-              <button type="button" class="btn btn-outline btn-sm" onclick="startVoice('case-reason')">🎤 語音輸入</button>
-            </div>
+            <label for="case-notes">備註</label>
+            <button type="button" class="btn btn-outline btn-sm" onclick="startVoice('case-notes')">🎤 語音輸入</button>
           </div>
-          <textarea id="case-reason" placeholder="可點「語音輸入」用說的，或直接輸入修繕／採購原因..." oninput="syncCurrentCase()"></textarea>
+          <textarea id="case-notes" placeholder="彈性填寫（例：保固條件、倉庫位置、附會議簽到表／名冊）" oninput="syncCurrentCase(); autoFillPurposes(false);"></textarea>
         </div>
 
-        <div class="form-group" style="margin-bottom:0;">
-          <div class="label-row">
-            <label for="case-notes">修繕情形／備註說明</label>
-            <div class="btn-group">
-              <button type="button" class="btn btn-outline btn-sm" onclick="startVoice('case-notes')">🎤 語音輸入</button>
-            </div>
+        <div id="material-fields-box" style="background:var(--surface-soft); border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px;">
+          <div style="font-weight:800; color:var(--blue-dark); margin-bottom:8px; font-size:0.9em;">材料類驗收欄位</div>
+          <div class="form-row form-row-3">
+            <input type="text" id="mat-summary" placeholder="材料品項摘要" oninput="syncCurrentCase()" />
+            <input type="text" id="mat-qty-unit" placeholder="數量／單位（例：10 支）" oninput="syncCurrentCase()" />
+            <select id="mat-status" onchange="syncCurrentCase()">
+              <option value="">驗收／到貨狀態</option>
+              <option value="待驗收">待驗收</option>
+              <option value="已到貨清點">已到貨清點</option>
+              <option value="已領用／入庫">已領用／入庫</option>
+            </select>
           </div>
-          <textarea id="case-notes" placeholder="例：已由廠商更換完成並測試正常。" oninput="syncCurrentCase()"></textarea>
+        </div>
+
+        <div class="btn-group">
+          <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="policy-priority" onchange="syncCurrentCase(); autoFillPurposes(false);" style="width:18px; height:18px;" /> 優先採購
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+            <input type="checkbox" id="policy-green" onchange="syncCurrentCase(); autoFillPurposes(false);" style="width:18px; height:18px;" /> 綠色採購
+          </label>
         </div>
       </div>
 
       <!-- Stage 1: Quote -->
-      <div class="card">
+      <div class="card" id="quote-section-card">
         <div class="card-title">
           <span>階段一：廠商估價單（請購前）</span>
           <span class="stage-badge">預扣額度</span>
         </div>
-
         <div class="btn-group" style="margin-bottom:12px;">
           <button type="button" class="btn btn-blue" onclick="triggerFile('quote-camera')">📸 拍估價單</button>
           <button type="button" class="btn btn-outline" onclick="triggerFile('quote-gallery')">🖼️ 相簿選擇</button>
-          <button type="button" id="btn-ocr-quote" class="btn btn-green" onclick="recognizeQuoteToVoucher()">🔍 辨識估價單並帶入</button>
         </div>
-        <div id="quote-ocr-status" class="alert alert-info" style="display:none; margin-bottom:12px;"></div>
         <input type="file" id="quote-camera" accept="image/*" capture="environment" style="display:none;" onchange="handleDocUpload(event,'quote')" />
         <input type="file" id="quote-gallery" accept="image/*" style="display:none;" onchange="handleDocUpload(event,'quote')" />
-
         <div id="quote-preview-wrap" style="display:none; margin-bottom:12px;">
           <img id="quote-preview-img" alt="估價單預覽" style="max-height:220px; max-width:100%; border-radius:10px; border:1px solid var(--border);" />
-          <div style="margin-top:6px;">
-            <button type="button" class="btn btn-danger-outline btn-sm" onclick="clearDoc('quote')">✕ 移除估價單照片</button>
-          </div>
+          <div style="margin-top:6px;"><button type="button" class="btn btn-danger-outline btn-sm" onclick="clearDoc('quote')">✕ 移除估價單照片</button></div>
         </div>
-
-        <div class="form-group">
-          <label for="case-vendor">廠商名稱</label>
-          <input type="text" id="case-vendor" placeholder="例：大明水電材料行" oninput="syncCurrentCase()" />
-        </div>
-
         <div class="label-row">
-          <label>請購明細（將自動帶入黏貼憑證下方）</label>
+          <label>請購明細</label>
           <button type="button" class="btn btn-green btn-sm" onclick="addLineItem()">＋ 新增品項</button>
         </div>
-
         <div class="items-table-wrap">
           <table class="items-table">
-            <thead>
-              <tr>
-                <th style="width:42%;">品名／規格</th>
-                <th style="width:16%;">數量</th>
-                <th style="width:18%;">單價</th>
-                <th style="width:18%;">金額</th>
-                <th style="width:6%;"></th>
-              </tr>
-            </thead>
+            <thead><tr><th style="width:42%;">品名／規格</th><th style="width:16%;">數量</th><th style="width:18%;">單價</th><th style="width:18%;">金額</th><th style="width:6%;"></th></tr></thead>
             <tbody id="line-items-body"></tbody>
           </table>
         </div>
-
-        <div style="text-align:right; font-weight:900; font-size:1.1em; margin-top:10px; color:var(--blue-dark);">
-          估價合計：<span id="quote-total-display">$0</span> 元
-        </div>
+        <div style="text-align:right; font-weight:900; font-size:1.1em; margin-top:10px; color:var(--blue-dark);">估價合計：<span id="quote-total-display">$0</span> 元</div>
       </div>
 
-      <!-- Stage 2: Photos -->
-      <div class="card">
+      <!-- Stage 2: 佐證照片區 -->
+      <div class="card" id="photo-section-card">
         <div class="card-title">
-          <span>階段二：修繕施工照片（可隨時加減）</span>
-          <button type="button" class="btn btn-green btn-sm" onclick="addPhotoSlot()">＋ 新增照片</button>
+          <span>階段二：佐證照片區（可隨時加減）</span>
+          <div class="btn-group">
+            <button type="button" class="btn btn-outline btn-sm" onclick="sortPhotosByStage()">↕️ 一鍵排序</button>
+            <button type="button" class="btn btn-green btn-sm" onclick="addPhotoSlot()">＋ 新增照片</button>
+          </div>
         </div>
         <div id="photo-list" class="photo-grid"></div>
       </div>
 
       <!-- Stage 3: Invoice -->
-      <div class="card">
-        <div class="card-title">
-          <span>階段三：完工發票存證</span>
-          <span class="stage-badge">自動校正核銷金額</span>
-        </div>
-
+      <div class="card" id="invoice-section-card">
+        <div class="card-title"><span>階段三：完工發票存證</span><span class="stage-badge">自動校正核銷金額</span></div>
         <div class="btn-group" style="margin-bottom:12px;">
           <button type="button" class="btn btn-blue" onclick="triggerFile('invoice-camera')">📸 拍發票</button>
           <button type="button" class="btn btn-outline" onclick="triggerFile('invoice-gallery')">🖼️ 相簿選擇</button>
         </div>
         <input type="file" id="invoice-camera" accept="image/*" capture="environment" style="display:none;" onchange="handleDocUpload(event,'invoice')" />
         <input type="file" id="invoice-gallery" accept="image/*" style="display:none;" onchange="handleDocUpload(event,'invoice')" />
-
         <div id="invoice-preview-wrap" style="display:none; margin-bottom:12px;">
           <img id="invoice-preview-img" alt="發票預覽" style="max-height:220px; max-width:100%; border-radius:10px; border:1px solid var(--border);" />
-          <div style="margin-top:6px;">
-            <button type="button" class="btn btn-danger-outline btn-sm" onclick="clearDoc('invoice')">✕ 移除發票照片</button>
-          </div>
-        </div>
-
-        <div class="form-row form-row-2">
-          <div class="form-group">
-            <label for="inv-number">發票號碼</label>
-            <input type="text" id="inv-number" placeholder="例：AB-12345678" oninput="syncCurrentCase()" />
-          </div>
-          <div class="form-group">
-            <label for="inv-date">發票日期</label>
-            <input type="date" id="inv-date" oninput="syncCurrentCase()" />
-          </div>
+          <div style="margin-top:6px;"><button type="button" class="btn btn-danger-outline btn-sm" onclick="clearDoc('invoice')">✕ 移除發票照片</button></div>
         </div>
         <div class="form-row form-row-2">
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="inv-amount">實際發票金額（填入後以此金額計入經費）</label>
-            <input type="number" id="inv-amount" placeholder="未填時自動以估價合計預扣" oninput="syncCurrentCase()" />
-          </div>
-          <div class="form-group" style="margin-bottom:0;">
-            <label for="inv-taxid">廠商統一編號</label>
-            <input type="text" id="inv-taxid" placeholder="8碼統編" oninput="syncCurrentCase()" />
-          </div>
+          <div class="form-group"><label for="inv-number">發票號碼</label><input type="text" id="inv-number" oninput="syncCurrentCase()" /></div>
+          <div class="form-group"><label for="inv-date">發票日期</label><input type="date" id="inv-date" oninput="syncCurrentCase()" /></div>
+        </div>
+        <div class="form-row form-row-2">
+          <div class="form-group" style="margin-bottom:0;"><label for="inv-amount">實際發票金額</label><input type="number" id="inv-amount" oninput="syncCurrentCase()" /></div>
+          <div class="form-group" style="margin-bottom:0;"><label for="inv-taxid">廠商統一編號</label><input type="text" id="inv-taxid" oninput="syncCurrentCase()" /></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: BUDGET CONTROL ==================== -->
+    <!-- TAB 2: BUDGET -->
     <section id="tab-budget" class="tab-panel">
       <div class="countdown-banner">
         <div>
-          <div style="font-size:0.85em; opacity:0.92;">130 萬場地獎勵金核銷期限：116 年 7 月 31 日</div>
+          <div style="font-size:0.85em;">115學年度獎勵無償提供場地辦理非營利幼兒園經費（130萬）核銷期限：116 年 7 月 31 日</div>
           <div style="font-size:1.1em; font-weight:800; margin-top:4px;">距離結案核銷截止還剩</div>
         </div>
-        <div style="text-align:right;">
-          <span id="countdown-days" class="countdown-days">--</span>
-          <span style="font-weight:700;"> 天</span>
-        </div>
+        <div style="text-align:right;"><span id="countdown-days" class="countdown-days">--</span> <span style="font-weight:700;">天</span></div>
       </div>
 
       <div class="card">
-        <div class="card-title">
-          <span>場地獎勵金（130 萬專案控管）</span>
-          <span class="stage-badge">經常門 60% / 資本門 40%</span>
-        </div>
-
-        <div class="progress-wrap">
-          <div class="progress-head">
-            <span>總額度（1,300,000 元）</span>
-            <span id="grant-total-text">已用 $0 / 剩餘 $1,300,000 (0%)</span>
-          </div>
-          <div class="progress-bar-bg">
-            <div id="grant-total-bar" class="progress-bar-fill" style="width:0%; background:var(--blue);"></div>
-          </div>
-        </div>
-
-        <div class="progress-wrap">
-          <div class="progress-head">
-            <span>經常門上限（780,000 元）</span>
-            <span id="grant-cur-text">已用 $0 / 剩餘 $780,000 (0%)</span>
-          </div>
-          <div class="progress-bar-bg">
-            <div id="grant-cur-bar" class="progress-bar-fill" style="width:0%; background:var(--green);"></div>
-          </div>
-        </div>
-
-        <div class="progress-wrap">
-          <div class="progress-head">
-            <span>資本門上限（520,000 元）</span>
-            <span id="grant-cap-text">已用 $0 / 剩餘 $520,000 (0%)</span>
-          </div>
-          <div class="progress-bar-bg">
-            <div id="grant-cap-bar" class="progress-bar-fill" style="width:0%; background:var(--rose);"></div>
-          </div>
-        </div>
-
-        <div class="alert alert-info" style="margin-top:12px; margin-bottom:0;">
-          💡 控管規則：輸入估價單即先行預扣額度防止買超；待輸入完工「實際發票金額」後，系統自動改以實支金額校正。
-        </div>
+        <div class="card-title"><span>115學年度獎勵無償提供場地辦理非營利幼兒園經費（合併主辦與經手新增控管）</span><span class="stage-badge">經常門 78萬 / 資本門 52萬</span></div>
+        <div class="progress-wrap"><div class="progress-head"><span>總額度（1,300,000 元）</span><span id="grant-total-text"></span></div><div class="progress-bar-bg"><div id="grant-total-bar" class="progress-bar-fill" style="width:0%; background:var(--blue);"></div></div></div>
+        <div class="progress-wrap"><div class="progress-head"><span>經常門上限（780,000 元）</span><span id="grant-cur-text"></span></div><div class="progress-bar-bg"><div id="grant-cur-bar" class="progress-bar-fill" style="width:0%; background:var(--green);"></div></div></div>
+        <div class="progress-wrap"><div class="progress-head"><span>資本門上限（520,000 元）</span><span id="grant-cap-text"></span></div><div class="progress-bar-bg"><div id="grant-cap-bar" class="progress-bar-fill" style="width:0%; background:var(--rose);"></div></div></div>
+        <div class="alert alert-info" style="margin-top:12px; margin-bottom:0;">💡 額度控管合併計入「主辦案件」與「經手新增」；分科 CSV 匯出預設將「經手新增」另立對帳清冊，不混入總務處分科核銷表。</div>
       </div>
 
       <div class="card">
-        <div class="card-title">
-          <span>一般校內經費（年度累計參考）</span>
-          <span class="stage-badge">僅累計不設限</span>
-        </div>
+        <div class="card-title"><span>一般校內經費（年度累計參考）</span></div>
         <div class="stat-grid">
-          <div class="stat-box">
-            <div class="stat-label">經常門累計</div>
-            <div id="school-cur-val" class="stat-val">$0</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">資本門累計</div>
-            <div id="school-cap-val" class="stat-val">$0</div>
-          </div>
+          <div class="stat-box"><div class="stat-label">經常門累計</div><div id="school-cur-val" class="stat-val">$0</div></div>
+          <div class="stat-box"><div class="stat-label">資本門累計</div><div id="school-cap-val" class="stat-val">$0</div></div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-title"><span>匯出採購對帳清冊（Excel / CSV）</span></div>
+        <div class="card-title"><span>匯出分科對帳清冊（Excel / CSV）</span></div>
         <div class="btn-group">
-          <button type="button" class="btn btn-rose" onclick="exportCSV('grant')">📥 匯出場地獎勵金清冊</button>
-          <button type="button" class="btn btn-blue" onclick="exportCSV('school')">📥 匯出一般校內經費清冊</button>
-          <button type="button" class="btn btn-green" onclick="exportCSV('all')">📥 匯出全部案件清冊</button>
+          <button type="button" class="btn btn-rose" onclick="exportCSV('grant')">📥 匯出幼兒園獎勵金清冊（主辦）</button>
+          <button type="button" class="btn btn-blue" onclick="exportCSV('school')">📥 匯出一般校內經費清冊（主辦）</button>
+          <button type="button" class="btn btn-outline" onclick="exportCSV('handle')">📥 匯出經手新增對帳單</button>
+          <button type="button" class="btn btn-green" onclick="exportCSV('split')">📥 匯出全部分科明細</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: SINGLE-PAGE A4 OUTPUT ==================== -->
+    <!-- TAB 3: OUTPUT -->
     <section id="tab-print" class="tab-panel">
       <div class="card no-print">
-        <div class="card-title"><span>選擇單頁輸出表單（A4 免滑動）</span></div>
+        <div class="card-title"><span>選擇輸出表單</span></div>
         <div class="choice-grid" style="margin-bottom:12px;">
-          <button type="button" id="out-mode-photos" class="choice-btn active-blue" onclick="setOutputMode('photos')">📷 修繕施工照片表</button>
+          <button type="button" id="out-mode-photos" class="choice-btn active-blue" onclick="setOutputMode('photos')">📷 佐證照片紀錄表</button>
           <button type="button" id="out-mode-voucher" class="choice-btn" onclick="setOutputMode('voucher')">🧾 請購單／黏貼憑證</button>
         </div>
 
         <div id="photo-layout-controls" class="btn-group" style="margin-bottom:12px;">
+          <button type="button" id="grid-btn-2" class="btn btn-outline btn-sm" onclick="setPhotoGrid(2)">2 格版 (1×2)</button>
           <button type="button" id="grid-btn-4" class="btn btn-green btn-sm" onclick="setPhotoGrid(4)">4 格版 (2×2)</button>
           <button type="button" id="grid-btn-6" class="btn btn-outline btn-sm" onclick="setPhotoGrid(6)">6 格版 (2×3)</button>
-        </div>
-
-        <div id="voucher-org-control" class="form-group" style="display:none; margin-bottom:12px;">
-          <label for="voucher-org-input">機關／單位名稱（選填，留空即空白抬頭）</label>
-          <input type="text" id="voucher-org-input" value="高雄市立鳳林國民中學" placeholder="留空不顯示校名，可自行修改" oninput="renderPrintSheet()" />
         </div>
 
         <div class="btn-group" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
@@ -1404,16 +505,17 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: HISTORY ==================== -->
+    <!-- TAB 4: HISTORY -->
     <section id="tab-history" class="tab-panel">
       <div class="card">
-        <div class="card-title"><span>快速搜尋歷史紀錄</span></div>
-        <div class="form-group">
-          <input type="text" id="search-input" placeholder="輸入關鍵字：燈泡、鐵捲門、1F、廠商、發票號碼..." oninput="renderHistory()" />
+        <div class="card-title">
+          <span>快速搜尋歷史紀錄</span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openSettings()">☁️ 雲端／備份設定</button>
         </div>
+        <div class="form-group"><input type="text" id="search-input" placeholder="輸入關鍵字：品項、廠商、地點、優先採購..." oninput="renderHistory()" /></div>
         <div class="filter-pills">
           <button type="button" class="pill active" data-fsrc="all" onclick="setFilter('src','all')">全部經費</button>
-          <button type="button" class="pill" data-fsrc="grant" onclick="setFilter('src','grant')">場地獎勵金</button>
+          <button type="button" class="pill" data-fsrc="grant" onclick="setFilter('src','grant')">幼兒園獎勵金</button>
           <button type="button" class="pill" data-fsrc="school" onclick="setFilter('src','school')">一般校內經費</button>
         </div>
         <div class="filter-pills" style="margin-bottom:0;">
@@ -1422,12 +524,10 @@
           <button type="button" class="pill" data-fcat="capital" onclick="setFilter('cat','capital')">資本門</button>
         </div>
       </div>
-
       <div id="history-list"></div>
     </section>
   </main>
 
-  <!-- Sticky Bottom Bar (Visible on Tab 1) -->
   <div id="bottom-bar" class="bottom-bar">
     <div class="bottom-bar-inner">
       <button type="button" class="btn btn-outline btn-new" onclick="createNewCase()">＋ 開新案</button>
@@ -1435,62 +535,12 @@
     </div>
   </div>
 
-
-  <!-- Quote OCR Review Modal -->
-  <div id="ocr-modal" class="modal-backdrop" onclick="if(event.target===this) closeOcrModal()">
-    <div class="modal-card">
-      <div class="card-title" style="margin-bottom:12px;">
-        <span>🔍 估價單辨識結果（確認後帶入黏貼憑證）</span>
-        <button type="button" class="btn btn-outline btn-sm" onclick="closeOcrModal()">✕ 關閉</button>
-      </div>
-      <div class="form-group">
-        <label for="ocr-vendor-input">廠商名稱</label>
-        <input type="text" id="ocr-vendor-input" />
-      </div>
-      <div class="form-row form-row-2">
-        <div class="form-group">
-          <label for="ocr-item-input">採購／修繕項目</label>
-          <input type="text" id="ocr-item-input" />
-        </div>
-        <div class="form-group">
-          <label for="ocr-amount-input">估價總金額（元）</label>
-          <input type="number" id="ocr-amount-input" />
-        </div>
-      </div>
-      <div class="form-group">
-        <label for="ocr-raw-text">辨識明細／原始文字（可手動修改，每行格式：品名, 數量, 單價）</label>
-        <textarea id="ocr-raw-text" style="min-height:150px; font-size:0.88em;"></textarea>
-      </div>
-      <div class="btn-group">
-        <button type="button" class="btn btn-green" style="flex:1;" onclick="applyOcrToVoucher(false)">✅ 帶入明細並留在本頁</button>
-        <button type="button" class="btn btn-rose" style="flex:1;" onclick="applyOcrToVoucher(true)">🧾 帶入並前往黏貼憑證</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Cloud Sync & Offline Backup Modal -->
   <div id="settings-modal" class="modal-backdrop" onclick="if(event.target===this) closeSettings()">
     <div class="modal-card">
-      <div class="card-title" style="margin-bottom:14px;">
-        <span>☁️ Google 雲端同步與離線備份</span>
-        <button type="button" class="btn btn-outline btn-sm" onclick="closeSettings()">✕ 關閉</button>
-      </div>
-
-      <!-- Cloud Sync Section -->
-      <div class="form-group" style="padding-bottom:14px; border-bottom:1.5px solid var(--border); margin-bottom:14px;">
-        <div class="label-row">
-          <label for="cloud-url-input">Google 雲端同步網址（Apps Script）</label>
-          <span id="cloud-status-badge" class="stage-badge">未設定</span>
-        </div>
-        <div style="font-size:0.8em; color:var(--text-muted); margin:4px 0 8px;">
-          貼上你的 Google Apps Script 網頁應用程式網址後，手機存檔會自動同步到你自己的 Google 試算表與雲端硬碟，回辦公室開電腦就能直接列印 Word。
-        </div>
+      <div class="card-title"><span>☁️ Google 雲端同步與離線備份</span><button type="button" class="btn btn-outline btn-sm" onclick="closeSettings()">✕ 關閉</button></div>
+      <div class="form-group" style="padding-bottom:14px; border-bottom:1.5px solid var(--border);">
+        <div class="label-row"><label for="cloud-url-input">Google 雲端同步網址（Apps Script）</label><span id="cloud-status-badge" class="stage-badge">未設定</span></div>
         <input type="text" id="cloud-url-input" placeholder="https://script.google.com/macros/s/....../exec" style="margin-bottom:10px; font-size:0.85em;" />
-        <div class="label-row" style="margin-top:4px;">
-          <label for="gemini-api-key-input">Gemini API Key（選填，用於精準辨識估價單明細）</label>
-          <span id="gemini-key-badge" class="stage-badge">未設定</span>
-        </div>
-        <input type="password" id="gemini-api-key-input" placeholder="AIza...（留空則改用本機文字/貼上解析）" style="margin-bottom:10px; font-size:0.85em;" />
         <div class="btn-group">
           <button type="button" class="btn btn-blue btn-sm" onclick="saveAndTestCloudUrl()">🔗 儲存並測試連線</button>
           <button type="button" class="btn btn-green btn-sm" onclick="pullFromCloud(false)">⬇️ 從雲端拉取最新</button>
@@ -1498,29 +548,17 @@
           <button type="button" class="btn btn-danger-outline btn-sm" onclick="clearCloudUrl()">✕ 解除雲端</button>
         </div>
       </div>
-
-      <!-- Version & Update Check Section -->
-      <div class="form-group" style="padding-bottom:12px; border-bottom:1.5px solid var(--border); margin-bottom:14px;">
-        <div class="label-row">
-          <label>系統版本與更新狀態</label>
-          <span id="modal-version-text" style="font-size:0.84em; font-weight:800; color:var(--blue-dark);">v9.4（2026-12-31.4）</span>
-        </div>
-        <div id="update-status-desc" style="font-size:0.8em; color:var(--text-muted); margin:4px 0 8px;">
-          目前使用 v9.4。可隨時檢查 GitHub 是否有較新版本，或一鍵更新。
-        </div>
+      <div class="form-group" style="padding-bottom:12px; border-bottom:1.5px solid var(--border);">
+        <div class="label-row"><label>系統版本</label><span id="modal-version-text" style="font-weight:800; color:var(--blue-dark);">v9.5（2026-12-31.6）</span></div>
+        <div id="update-status-desc" style="font-size:0.8em; color:var(--text-muted); margin-bottom:8px;">目前使用 v9.5。</div>
         <div class="btn-group">
           <button type="button" class="btn btn-outline btn-sm" onclick="checkForAppUpdate(false)">🔎 檢查更新</button>
-          <button type="button" id="btn-apply-update" class="btn btn-rose btn-sm" style="display:none;" onclick="applyAppUpdate()">⚡ 立即更新至新版</button>
+          <button type="button" id="btn-apply-update" class="btn btn-rose btn-sm" style="display:none;" onclick="applyAppUpdate()">⚡ 立即更新</button>
         </div>
       </div>
-
-      <!-- Offline Backup Section -->
       <div class="form-group" style="margin-bottom:0;">
         <label>本機離線備份與還原（JSON 檔）</label>
-        <div style="font-size:0.8em; color:var(--text-muted); margin:6px 0 10px;">
-          即使沒有網路也能使用；建議偶爾下載一份完整備份檔留存。
-        </div>
-        <div class="btn-group">
+        <div class="btn-group" style="margin-top:8px;">
           <button type="button" class="btn btn-green btn-sm" onclick="exportBackupJSON()">💾 下載完整備份 (.json)</button>
           <button type="button" class="btn btn-outline btn-sm" onclick="triggerFile('import-json-input')">📂 匯入備份還原</button>
         </div>
@@ -1530,1952 +568,547 @@
   </div>
 
   <script>
-    /* ==================== CONSTANTS & STATE ==================== */
-    const APP_VERSION = 'v9.4';
-    const APP_BUILD = '2026-12-31.4';
+    const APP_VERSION = 'v9.5';
+    const APP_BUILD = '2026-12-31.6';
+    const FIXED_ORG = '高雄市立鳳林國民中學';
     const STORAGE_KEY = 'ga_helper_cases_v2';
     const FONT_STORAGE = 'ga_helper_font_size';
     const CLOUD_URL_KEY = 'ga_helper_cloud_url';
-    const GEMINI_KEY_STORAGE = 'ga_helper_gemini_api_key';
     const LOCK_SHA256 = '3c9e21c31d599837b8c3f20619780b472d01a055047557085da063ac293875a6';
     const LOCK_FNV64 = 'ab5d2a2cea064991';
     const UNLOCK_SESSION_KEY = 'ga_helper_unlocked_session';
     const UNLOCK_LOCAL_KEY = 'ga_helper_unlocked_local';
-
-    const GRANT_CURRENT_CAP = 780000;
-    const GRANT_CAPITAL_CAP = 520000;
-    const GRANT_TOTAL_CAP = 1300000;
+    const GRANT_CURRENT_CAP = 780000, GRANT_CAPITAL_CAP = 520000, GRANT_TOTAL_CAP = 1300000;
     const DEADLINE_DATE = new Date('2027-07-31T23:59:59');
+    const STAGE_OPTIONS = ['現況前', '施工中', '完工後', '到貨／開箱', '材料清點', '存放／使用', '自訂'];
 
-    const STAGE_OPTIONS = ['現況前', '施工中', '完工後', '材料特寫', '現場全景', '補充說明', '自訂'];
+    let cases = [], currentCase = null, outputMode = 'photos', photoGridCount = 4, filterSrc = 'all', filterCat = 'all';
 
-    let cases = [];
-    let currentCase = null;
-    let outputMode = 'photos'; // 'photos' | 'voucher'
-    let photoGridCount = 4;    // 4 | 6
-    let filterSrc = 'all';
-    let filterCat = 'all';
-
-    /* ==================== INIT ==================== */
     window.addEventListener('DOMContentLoaded', () => {
-      // Register Service Worker for offline PWA
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
-
-      // Check password lock state
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
       checkInitialLock();
-
-      // Restore font size
-      const savedFont = localStorage.getItem(FONT_STORAGE) || 'lg';
-      setFontSize(savedFont, false);
-
-      // Load cases or initialize generic sample data (NO school names)
+      setFontSize(localStorage.getItem(FONT_STORAGE) || 'lg', false);
       loadCases();
       createNewCase(true);
       updateCloudUI();
-      if (getCloudUrl() && navigator.onLine) {
-        pullFromCloud(true);
-      }
-
-      // Network status listeners
+      if (getCloudUrl() && navigator.onLine) pullFromCloud(true);
       updateNetStatus();
       window.addEventListener('online', updateNetStatus);
       window.addEventListener('offline', updateNetStatus);
       window.addEventListener('resize', scaleA4Preview);
       renderVersionInfo();
-      if (navigator.onLine) {
-        setTimeout(() => checkForAppUpdate(true), 1200);
-      }
     });
 
-    function parseVersionTuple(v) {
-      const m = String(v || '').match(/v?(\d+)\.(\d+)(?:\.(\d+))?/i);
-      if (!m) return [0, 0, 0];
-      return [Number(m[1]) || 0, Number(m[2]) || 0, Number(m[3]) || 0];
-    }
-
-    function compareVersions(remoteV, localV) {
-      const a = parseVersionTuple(remoteV);
-      const b = parseVersionTuple(localV);
-      for (let i = 0; i < 3; i++) {
-        if (a[i] > b[i]) return 1;
-        if (a[i] < b[i]) return -1;
-      }
-      return 0;
-    }
-
     function renderVersionInfo() {
-      const badge = document.getElementById('app-version-badge');
-      const modalVer = document.getElementById('modal-version-text');
-      if (badge) badge.textContent = APP_VERSION;
-      if (modalVer) modalVer.textContent = `${APP_VERSION}（${APP_BUILD}）`;
+      document.getElementById('app-version-badge').textContent = APP_VERSION;
+      document.getElementById('modal-version-text').textContent = `${APP_VERSION}（${APP_BUILD}）`;
     }
-
     async function checkForAppUpdate(silent = false) {
-      const desc = document.getElementById('update-status-desc');
-      const applyBtn = document.getElementById('btn-apply-update');
-      const pill = document.getElementById('update-notice-pill');
-      if (!navigator.onLine) {
-        if (!silent) showToast('目前離線中，無法檢查更新');
-        return;
-      }
-      if (!silent && desc) desc.textContent = '正在檢查 GitHub 最新版本...';
+      if (!navigator.onLine) { if (!silent) showToast('目前離線中'); return; }
       try {
         const res = await fetch(`./index.html?ver_check=${Date.now()}`, { cache: 'no-store' });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
         const text = await res.text();
-        const verMatch = text.match(/const APP_VERSION = '([^']+)'/);
-        const buildMatch = text.match(/const APP_BUILD = '([^']+)'/);
-        const remoteVer = verMatch ? verMatch[1] : '';
-        const remoteBuild = buildMatch ? buildMatch[1] : '';
-
-        const hasNewer = remoteVer
-          ? (compareVersions(remoteVer, APP_VERSION) > 0 || (remoteVer === APP_VERSION && remoteBuild && remoteBuild !== APP_BUILD))
-          : false;
-
-        if (hasNewer) {
-          if (pill) {
-            pill.textContent = `有新版本 ${remoteVer}`;
-            pill.style.display = 'inline-block';
-          }
-          if (applyBtn) applyBtn.style.display = 'inline-flex';
-          if (desc) desc.textContent = `發現新版本 ${remoteVer}（${remoteBuild}），目前為 ${APP_VERSION}（${APP_BUILD}）。`;
-          if (!silent) showToast(`🆕 發現新版本 ${remoteVer}！`);
-        } else {
-          if (pill) pill.style.display = 'none';
-          if (applyBtn) applyBtn.style.display = 'none';
-          if (desc) desc.textContent = `目前已是最新版本 ${APP_VERSION}（${APP_BUILD}）。`;
-          if (!silent) showToast(`✅ 已是最新版本（${APP_VERSION}）`);
-        }
-      } catch (e) {
-        if (!silent) {
-          if (desc) desc.textContent = `目前為 ${APP_VERSION}（${APP_BUILD}），暫時無法連線檢查。`;
-          showToast('⚠️ 無法檢查更新，請稍後再試');
-        }
-      }
+        const m = text.match(/const APP_BUILD = '([^']+)'/);
+        const hasNew = m && m[1] !== APP_BUILD;
+        document.getElementById('btn-apply-update').style.display = hasNew ? 'inline-flex' : 'none';
+        document.getElementById('update-status-desc').textContent = hasNew ? `發現新建置 ${m[1]}` : `目前已是最新版本 ${APP_VERSION}`;
+        if (!silent) showToast(hasNew ? '發現新版本' : '已是最新版本');
+      } catch (e) { if (!silent) showToast('無法檢查更新'); }
     }
-
     async function applyAppUpdate() {
-      showToast('⚡ 正在更新至最新版本...');
-      try {
-        if ('caches' in window) {
-          const keys = await caches.keys();
-          await Promise.all(keys.map(k => caches.delete(k)));
-        }
-        if ('serviceWorker' in navigator) {
-          const regs = await navigator.serviceWorker.getRegistrations();
-          await Promise.all(regs.map(r => r.update().catch(() => {})));
-        }
-      } catch (e) {}
-      const url = new URL(window.location.href);
-      url.searchParams.set('v', Date.now());
-      window.location.replace(url.toString());
+      if ('caches' in window) { const keys = await caches.keys(); await Promise.all(keys.map(k => caches.delete(k))); }
+      const url = new URL(location.href); url.searchParams.set('v', Date.now()); location.replace(url.toString());
     }
-
-    /* ==================== PASSWORD LOCK ==================== */
     function checkInitialLock() {
-      const unlocked = sessionStorage.getItem(UNLOCK_SESSION_KEY) === '1' || localStorage.getItem(UNLOCK_LOCAL_KEY) === '1';
-      const screen = document.getElementById('lock-screen');
-      if (unlocked) {
-        screen.classList.add('unlocked');
-      } else {
-        screen.classList.remove('unlocked');
-        setTimeout(() => {
-          const inp = document.getElementById('lock-pw-input');
-          if (inp) inp.focus();
-        }, 120);
-      }
+      const ok = sessionStorage.getItem(UNLOCK_SESSION_KEY) === '1' || localStorage.getItem(UNLOCK_LOCAL_KEY) === '1';
+      document.getElementById('lock-screen').classList.toggle('unlocked', ok);
     }
-
-    function toggleLockPwVis() {
-      const inp = document.getElementById('lock-pw-input');
-      const btn = document.getElementById('lock-vis-btn');
-      if (inp.type === 'password') {
-        inp.type = 'text';
-        btn.textContent = '隱藏';
-      } else {
-        inp.type = 'password';
-        btn.textContent = '顯示';
-      }
-    }
-
-    function fnv1a32(str) {
-      let h = 2166136261 >>> 0;
-      for (let i = 0; i < str.length; i++) {
-        h ^= str.charCodeAt(i);
-        h = Math.imul(h, 16777619) >>> 0;
-      }
-      return h.toString(16).padStart(8, '0');
-    }
-
+    function toggleLockPwVis() { const i = document.getElementById('lock-pw-input'); i.type = i.type === 'password' ? 'text' : 'password'; }
+    function fnv1a32(str) { let h = 2166136261 >>> 0; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h.toString(16).padStart(8, '0'); }
     async function verifyPassword(pw) {
       if (window.crypto && window.crypto.subtle && window.TextEncoder) {
         const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw));
-        const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-        return hex === LOCK_SHA256;
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('') === LOCK_SHA256;
       }
       return (fnv1a32(pw) + fnv1a32('ga#' + pw + '#v3')) === LOCK_FNV64;
     }
-
     async function unlockApp() {
-      const inp = document.getElementById('lock-pw-input');
+      const pw = (document.getElementById('lock-pw-input').value || '').trim();
       const err = document.getElementById('lock-error');
-      const pw = (inp.value || '').trim();
-      if (!pw) {
-        err.textContent = '請先輸入密碼';
-        err.style.display = 'block';
-        inp.focus();
-        return;
-      }
-      const ok = await verifyPassword(pw);
-      if (ok) {
-        err.style.display = 'none';
-        inp.value = '';
-        sessionStorage.setItem(UNLOCK_SESSION_KEY, '1');
-        if (document.getElementById('lock-remember-chk').checked) {
-          localStorage.setItem(UNLOCK_LOCAL_KEY, '1');
-        }
-        document.getElementById('lock-screen').classList.add('unlocked');
-        showToast('🔓 驗證成功，歡迎使用！');
-      } else {
-        err.textContent = '密碼不正確，請確認大小寫後重試';
-        err.style.display = 'block';
-        inp.select();
-      }
+      if (!await verifyPassword(pw)) { err.style.display = 'block'; return; }
+      err.style.display = 'none';
+      sessionStorage.setItem(UNLOCK_SESSION_KEY, '1');
+      if (document.getElementById('lock-remember-chk').checked) localStorage.setItem(UNLOCK_LOCAL_KEY, '1');
+      document.getElementById('lock-screen').classList.add('unlocked');
+      showToast('🔓 驗證成功');
     }
-
-    function lockApp() {
-      sessionStorage.removeItem(UNLOCK_SESSION_KEY);
-      localStorage.removeItem(UNLOCK_LOCAL_KEY);
-      const inp = document.getElementById('lock-pw-input');
-      const err = document.getElementById('lock-error');
-      if (inp) inp.value = '';
-      if (err) err.style.display = 'none';
-      document.getElementById('lock-screen').classList.remove('unlocked');
-      showToast('🔒 系統已鎖定');
-    }
-
     function updateNetStatus() {
       const el = document.getElementById('net-status');
-      if (navigator.onLine) {
-        el.textContent = '● 連線中';
-        el.className = 'net-pill online';
-      } else {
-        el.textContent = '● 離線模式';
-        el.className = 'net-pill offline';
-      }
+      el.textContent = navigator.onLine ? '● 連線中' : '● 離線模式';
+      el.className = 'net-pill ' + (navigator.onLine ? 'online' : 'offline');
     }
-
     function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.classList.remove('show'), 2600);
+      const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+      clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2500);
     }
-
     function setFontSize(size, notify = true) {
       document.body.classList.remove('font-md', 'font-lg', 'font-xl');
       document.body.classList.add('font-' + size);
       localStorage.setItem(FONT_STORAGE, size);
-      document.querySelectorAll('.font-switch button').forEach(b => {
-        b.classList.toggle('active', b.dataset.font === size);
-      });
-      if (notify) showToast('已切換為「' + (size === 'md' ? '中' : size === 'lg' ? '大' : '特大') + '」字體');
+      document.querySelectorAll('.font-switch button').forEach(b => b.classList.toggle('active', b.dataset.font === size));
+      if (notify) showToast('已切換字體');
     }
-
     function switchTab(tab) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.getElementById('tab-' + tab).classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      document.getElementById('bottom-bar').style.display = (tab === 'case') ? 'block' : 'none';
-
+      document.getElementById('bottom-bar').style.display = tab === 'case' ? 'block' : 'none';
       if (tab === 'budget') renderBudget();
-      if (tab === 'print') {
-        if (currentCase && currentCase.photos.length > 4) photoGridCount = 6;
-        renderPrintSheet();
-      }
+      if (tab === 'print') { if (currentCase && currentCase.photos.length > 4) photoGridCount = 6; renderPrintSheet(); }
       if (tab === 'history') renderHistory();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
-    /* ==================== DATA HELPERS ==================== */
-    function todayStr() {
-      const d = new Date();
-      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    function goPrintFromHeader() {
+      switchTab('print');
+      setTimeout(() => window.print(), 200);
     }
-
-    function toROCDate(iso) {
-      if (!iso) return '';
-      const [y, m, d] = iso.split('-').map(Number);
-      if (!y) return iso;
-      return `${y - 1911}年${m}月${d}日`;
-    }
-
-    function toROCCompact(iso) {
-      if (!iso) return '1150101';
-      const [y, m, d] = iso.split('-');
-      return `${Number(y) - 1911}${m}${d}`;
-    }
-
-    function sanitizeFilenamePart(str, fallback) {
-      const clean = (str || '').trim().replace(/[\\/:*?"<>|\s]+/g, '');
-      return clean || fallback;
-    }
-
+    function todayStr() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+    function toROCDate(iso) { if (!iso) return ''; const [y,m,d] = iso.split('-').map(Number); return y ? `${y-1911}年${m}月${d}日` : iso; }
+    function toROCCompact(iso) { if (!iso) return '1150101'; const [y,m,d] = iso.split('-'); return `${Number(y)-1911}${m}${d}`; }
+    function sanitizeFilenamePart(s, fb) { return (s || '').trim().replace(/[\\/:*?"<>|\s]+/g, '') || fb; }
     function getCaseEffectiveAmount(c) {
-      const invAmt = Number(c.invoiceAmount);
-      if (invAmt > 0) return invAmt;
-      return (c.items || []).reduce((sum, it) => sum + (Number(it.qty || 0) * Number(it.price || 0)), 0);
+      if (c.mode === 'handle') return Number(c.handleAmount) || 0;
+      const inv = Number(c.invoiceAmount);
+      return inv > 0 ? inv : (c.items || []).reduce((s, it) => s + (Number(it.qty)||0)*(Number(it.price)||0), 0);
     }
+    function formatMoney(n) { return '$' + Math.round(Number(n)||0).toLocaleString('zh-TW'); }
+    function loadCases() { try { const r = localStorage.getItem(STORAGE_KEY); if (r) cases = JSON.parse(r); } catch (e) {} }
+    function persistCases() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cases)); } catch (e) { showToast('⚠️ 本機空間將滿'); } }
 
-    function formatMoney(n) {
-      return '$' + Math.round(Number(n) || 0).toLocaleString('zh-TW');
-    }
-
-    function numberToChineseCurrency(n) {
-      n = Math.round(Number(n) || 0);
-      if (n === 0) return '零元整';
-      const digits = ['零', '壹', '貳', '參', '肆', '伍', '陸', '柒', '捌', '玖'];
-      const units = ['', '拾', '佰', '仟'];
-      const bigUnits = ['', '萬', '億'];
-      let str = '', unitPos = 0, zero = true;
-      while (n > 0) {
-        let section = n % 10000;
-        let secStr = '', sZero = true;
-        for (let i = 0; i < 4 && section > 0; i++) {
-          let d = section % 10;
-          if (d === 0) {
-            if (!sZero) secStr = digits[0] + secStr;
-            sZero = true;
-          } else {
-            sZero = false;
-            secStr = digits[d] + units[i] + secStr;
-          }
-          section = Math.floor(section / 10);
-        }
-        if (secStr) {
-          str = secStr + bigUnits[unitPos] + (zero && str ? '零' : '') + str;
-          zero = false;
-        } else {
-          zero = true;
-        }
-        n = Math.floor(n / 10000);
-        unitPos++;
-      }
-      return str.replace(/零+/g, '零').replace(/零$/, '') + '元整';
-    }
-
-    function loadCases() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          cases = JSON.parse(raw);
-          return;
-        }
-      } catch (e) {}
-      // Generic default samples (zero school name)
-      cases = [
-        {
-          id: 'sample-1',
-          source: 'school',
-          category: 'current',
-          date: todayStr(),
-          location: '1F走廊',
-          item: '更換LED平板燈管',
-          reason: '走廊原有燈管閃爍故障，影響夜間照明安全，擬請購更換。',
-          notes: '已由廠商更換完畢並點亮測試正常。',
-          vendor: '明亮水電行',
-          quotePhoto: '',
-          items: [
-            { name: 'LED 4呎燈管 20W', qty: 10, price: 180 },
-            { name: '安裝工資', qty: 1, price: 600 }
-          ],
-          photos: [
-            { id: 'p1', tag: '現況前', customTag: '', caption: '1F走廊燈管閃爍不亮', dataUrl: '' },
-            { id: 'p2', tag: '完工後', customTag: '', caption: '更換LED燈管後照明恢復正常', dataUrl: '' }
-          ],
-          invoicePhoto: '',
-          invoiceNumber: 'AB-88291034',
-          invoiceDate: todayStr(),
-          invoiceAmount: 2400,
-          taxId: '12345678'
-        },
-        {
-          id: 'sample-2',
-          source: 'grant',
-          category: 'capital',
-          date: todayStr(),
-          location: '活動中心',
-          item: '購置移動式音響設備',
-          reason: '配合場地活動需求，原設備老舊音質失真，擬運用場地獎勵金資本門購置新機。',
-          notes: '已點交測試麥克風與藍牙功能正常。',
-          vendor: '宏聲視聽科技',
-          quotePhoto: '',
-          items: [
-            { name: '專業移動式無線擴音主機', qty: 2, price: 24000 }
-          ],
-          photos: [
-            { id: 'p3', tag: '現況前', customTag: '', caption: '原舊有設備外觀老化', dataUrl: '' },
-            { id: 'p4', tag: '完工後', customTag: '', caption: '新機進場點交與測試正常', dataUrl: '' }
-          ],
-          invoicePhoto: '',
-          invoiceNumber: '',
-          invoiceDate: '',
-          invoiceAmount: '',
-          taxId: ''
-        }
-      ];
-      persistCases();
-    }
-
-    function persistCases() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(cases));
-      } catch (e) {
-        showToast('⚠️ 本機空間將滿，建議先匯出備份並清理舊照片');
-      }
-    }
-
-    /* ==================== CASE FORM ==================== */
     function createNewCase(silent = false) {
       currentCase = {
-        id: 'case-' + Date.now(),
-        isNew: true,
-        source: 'school',
-        category: 'current',
-        date: todayStr(),
-        location: '',
-        item: '',
-        reason: '',
-        notes: '',
-        vendor: '',
-        quotePhoto: '',
-        items: [{ name: '', qty: 1, price: 0 }],
+        id: 'case-' + Date.now(), isNew: true, mode: 'host', source: 'school', category: 'current',
+        categoryMenu: '水電', categoryCustom: '', date: todayStr(), location: '', item: '', reason: '', notes: '',
+        purposeTop: '', purposeBottom: '', purposeTopLocked: false, purposeBottomLocked: false,
+        pccQueryDate: '', handleAmount: '',
+        materialSummary: '', materialQtyUnit: '', materialStatus: '', priorityBuy: false, greenBuy: false,
+        vendor: '', quotePhoto: '', items: [{ name: '', qty: 1, price: 0 }],
         photos: [
           { id: 'ph-' + Date.now() + '-1', tag: '現況前', customTag: '', caption: '', dataUrl: '' },
           { id: 'ph-' + Date.now() + '-2', tag: '完工後', customTag: '', caption: '', dataUrl: '' }
         ],
-        invoicePhoto: '',
-        invoiceNumber: '',
-        invoiceDate: '',
-        invoiceAmount: '',
-        taxId: ''
+        invoicePhoto: '', invoiceNumber: '', invoiceDate: '', invoiceAmount: '', taxId: ''
       };
       populateFormFromCase();
-      if (!silent) {
-        showToast('已開啟空白新案件');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
+      if (!silent) showToast('已開啟空白新案件');
     }
-
     function populateFormFromCase() {
       const c = currentCase;
       document.getElementById('editing-badge').textContent = c.isNew ? '新案件' : '編輯中';
-      updateFundingButtons();
+      updateModeAndFundingUI();
       document.getElementById('case-date').value = c.date || todayStr();
       document.getElementById('case-location').value = c.location || '';
+      const allowedCats = ['水電','防水','修繕材料','校園美綠化','其他'];
+      if (allowedCats.includes(c.categoryMenu)) {
+        document.getElementById('case-category-menu').value = c.categoryMenu;
+      } else {
+        document.getElementById('case-category-menu').value = '其他';
+        c.categoryCustom = c.categoryCustom || c.categoryMenu || '';
+      }
+      document.getElementById('case-category-custom').value = c.categoryCustom || '';
+      document.getElementById('custom-cat-wrap').style.display = document.getElementById('case-category-menu').value === '其他' ? 'block' : 'none';
+      document.getElementById('case-vendor').value = c.vendor || '';
       document.getElementById('case-item').value = c.item || '';
+      document.getElementById('handle-amount').value = c.handleAmount || '';
+      document.getElementById('purpose-top').value = c.purposeTop || '';
+      document.getElementById('purpose-bottom').value = c.purposeBottom || '';
       document.getElementById('case-reason').value = c.reason || '';
       document.getElementById('case-notes').value = c.notes || '';
-      document.getElementById('case-vendor').value = c.vendor || '';
-
+      document.getElementById('mat-summary').value = c.materialSummary || '';
+      document.getElementById('mat-qty-unit').value = c.materialQtyUnit || '';
+      document.getElementById('mat-status').value = c.materialStatus || '';
+      document.getElementById('policy-priority').checked = !!c.priorityBuy;
+      document.getElementById('policy-green').checked = !!c.greenBuy;
       document.getElementById('inv-number').value = c.invoiceNumber || '';
       document.getElementById('inv-date').value = c.invoiceDate || '';
       document.getElementById('inv-amount').value = c.invoiceAmount || '';
       document.getElementById('inv-taxid').value = c.taxId || '';
-
       renderDocPreview('quote', c.quotePhoto);
       renderDocPreview('invoice', c.invoicePhoto);
       renderLineItems();
       renderPhotoList();
       checkOverBudget();
     }
-
-    function setFunding(field, val) {
-      currentCase[field] = val;
-      updateFundingButtons();
+    function handleCategoryMenuChange() {
+      const v = document.getElementById('case-category-menu').value;
+      document.getElementById('custom-cat-wrap').style.display = v === '其他' ? 'block' : 'none';
+      syncCurrentCase();
+      autoFillPurposes(false);
+    }
+    function setCaseMode(m) {
+      currentCase.mode = m;
+      updateModeAndFundingUI();
       checkOverBudget();
     }
+    function setFunding(field, val) {
+      currentCase[field] = val;
+      updateModeAndFundingUI();
+      checkOverBudget();
+    }
+    function updateModeAndFundingUI() {
+      const m = currentCase.mode || 'host';
+      document.getElementById('mode-host').className = 'choice-btn' + (m === 'host' ? ' active-blue' : '');
+      document.getElementById('mode-handle').className = 'choice-btn' + (m === 'handle' ? ' active-green' : '');
+      document.getElementById('mode-direct').className = 'choice-btn' + (m === 'direct' ? ' active-rose' : '');
+      const hint = document.getElementById('mode-hint');
+      if (m === 'host') hint.textContent = '主辦案件：完整表單＋佐證照片區，併入額度與總務分科核銷表。';
+      else if (m === 'handle') hint.textContent = '經手新增（輕量）：只填核心欄位與金額，併入額度控管，預設不進總務分科核銷表。';
+      else hint.textContent = '直接核銷（免請購）：只隱藏佐證照片區，保留上下用途說明與拒絕往來戶查詢列。';
 
-    function updateFundingButtons() {
+      document.getElementById('handle-only-amount').style.display = m === 'handle' ? 'block' : 'none';
+      document.getElementById('quote-section-card').style.display = m === 'handle' ? 'none' : 'block';
+      document.getElementById('invoice-section-card').style.display = m === 'handle' ? 'none' : 'block';
+      document.getElementById('photo-section-card').style.display = (m === 'direct' || m === 'handle') ? 'none' : 'block';
+      document.getElementById('material-fields-box').style.display = m === 'handle' ? 'none' : 'block';
+
       document.getElementById('src-school').className = 'choice-btn' + (currentCase.source === 'school' ? ' active-blue' : '');
       document.getElementById('src-grant').className = 'choice-btn' + (currentCase.source === 'grant' ? ' active-rose' : '');
       document.getElementById('cat-current').className = 'choice-btn' + (currentCase.category === 'current' ? ' active-green' : '');
       document.getElementById('cat-capital').className = 'choice-btn' + (currentCase.category === 'capital' ? ' active-blue' : '');
     }
-
+    function markPurposeLocked(which) {
+      if (which === 'top') { currentCase.purposeTop = document.getElementById('purpose-top').value; currentCase.purposeTopLocked = true; }
+      else { currentCase.purposeBottom = document.getElementById('purpose-bottom').value; currentCase.purposeBottomLocked = true; }
+    }
+    function getPolicyTagText(c) {
+      const tags = [];
+      if (c.priorityBuy) tags.push('[優先採購]');
+      if (c.greenBuy) tags.push('[綠色採購]');
+      return tags.join('');
+    }
+    function autoFillPurposes(force) {
+      syncCurrentCase();
+      const c = currentCase;
+      const cat = c.categoryMenu === '其他' ? (c.categoryCustom || '其他') : c.categoryMenu;
+      const cleanItem = (c.item || '').replace(/^支付/, '').trim();
+      const policy = getPolicyTagText(c);
+      if (force || !c.purposeTopLocked) {
+        c.purposeTopLocked = false;
+        const top = `${c.vendor ? c.vendor + ' ' : ''}${cleanItem || cat}${policy ? ' ' + policy : ''}`.trim();
+        c.purposeTop = top;
+        document.getElementById('purpose-top').value = top;
+      }
+      if (force || !c.purposeBottomLocked) {
+        c.purposeBottomLocked = false;
+        const parts = [];
+        if (c.location) parts.push(`地點：${c.location}`);
+        if (c.reason) parts.push(c.reason.replace(/\n/g, ' '));
+        if (c.notes) parts.push(c.notes.replace(/\n/g, ' '));
+        const bot = `${parts.join('｜') || cleanItem || cat}${policy ? ' ' + policy : ''}`.trim();
+        c.purposeBottom = bot;
+        document.getElementById('purpose-bottom').value = bot;
+      }
+    }
     function syncCurrentCase() {
       currentCase.date = document.getElementById('case-date').value;
       currentCase.location = document.getElementById('case-location').value;
+      currentCase.categoryMenu = document.getElementById('case-category-menu').value;
+      currentCase.categoryCustom = document.getElementById('case-category-custom').value;
+      currentCase.vendor = document.getElementById('case-vendor').value;
       currentCase.item = document.getElementById('case-item').value;
+      currentCase.handleAmount = document.getElementById('handle-amount').value;
+      currentCase.purposeTop = document.getElementById('purpose-top').value;
+      currentCase.purposeBottom = document.getElementById('purpose-bottom').value;
       currentCase.reason = document.getElementById('case-reason').value;
       currentCase.notes = document.getElementById('case-notes').value;
-      currentCase.vendor = document.getElementById('case-vendor').value;
+      currentCase.materialSummary = document.getElementById('mat-summary').value;
+      currentCase.materialQtyUnit = document.getElementById('mat-qty-unit').value;
+      currentCase.materialStatus = document.getElementById('mat-status').value;
+      currentCase.priorityBuy = document.getElementById('policy-priority').checked;
+      currentCase.greenBuy = document.getElementById('policy-green').checked;
       currentCase.invoiceNumber = document.getElementById('inv-number').value;
       currentCase.invoiceDate = document.getElementById('inv-date').value;
       currentCase.invoiceAmount = document.getElementById('inv-amount').value;
       currentCase.taxId = document.getElementById('inv-taxid').value;
-      updateAllFilenames();
       checkOverBudget();
     }
-
     function checkOverBudget() {
       const box = document.getElementById('overbudget-alert');
-      if (currentCase.source !== 'grant') {
-        box.style.display = 'none';
-        return;
-      }
-      const cat = currentCase.category;
-      const cap = cat === 'current' ? GRANT_CURRENT_CAP : GRANT_CAPITAL_CAP;
-      const otherSum = cases
-        .filter(c => c.id !== currentCase.id && c.source === 'grant' && c.category === cat)
-        .reduce((s, c) => s + getCaseEffectiveAmount(c), 0);
-      const thisAmt = getCaseEffectiveAmount(currentCase);
-      const totalAfter = otherSum + thisAmt;
-      if (totalAfter > cap) {
-        const over = totalAfter - cap;
-        box.style.display = 'flex';
-        box.innerHTML = `⚠️ <strong>超支警告！</strong>場地獎勵金「${cat === 'current' ? '經常門' : '資本門'}」上限為 ${formatMoney(cap)}，加上本案後將達 ${formatMoney(totalAfter)}，<strong>超出 ${formatMoney(over)}</strong>！`;
-      } else {
-        box.style.display = 'none';
-      }
+      if (currentCase.source !== 'grant') { box.style.display = 'none'; return; }
+      const cap = currentCase.category === 'current' ? GRANT_CURRENT_CAP : GRANT_CAPITAL_CAP;
+      const other = cases.filter(c => c.id !== currentCase.id && c.source === 'grant' && c.category === currentCase.category).reduce((s, c) => s + getCaseEffectiveAmount(c), 0);
+      const total = other + getCaseEffectiveAmount(currentCase);
+      if (total > cap) { box.style.display = 'flex'; box.innerHTML = `⚠️ 超支警告！超出 ${formatMoney(total - cap)}`; }
+      else box.style.display = 'none';
     }
-
-    /* Line Items */
     function renderLineItems() {
-      const tbody = document.getElementById('line-items-body');
-      tbody.innerHTML = '';
-      let sum = 0;
+      const tbody = document.getElementById('line-items-body'); tbody.innerHTML = ''; let sum = 0;
       (currentCase.items || []).forEach((it, idx) => {
-        const sub = (Number(it.qty) || 0) * (Number(it.price) || 0);
-        sum += sub;
+        const sub = (Number(it.qty)||0)*(Number(it.price)||0); sum += sub;
         const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td><input type="text" value="${escapeAttr(it.name)}" placeholder="品名規格" oninput="updateLineItem(${idx},'name',this.value)" /></td>
-          <td><input type="number" value="${it.qty}" min="0" oninput="updateLineItem(${idx},'qty',this.value)" /></td>
-          <td><input type="number" value="${it.price}" min="0" oninput="updateLineItem(${idx},'price',this.value)" /></td>
-          <td style="text-align:right; font-weight:700; white-space:nowrap;">${formatMoney(sub)}</td>
-          <td style="text-align:center;"><button type="button" class="btn btn-danger-outline btn-sm" style="padding:5px 8px;" onclick="removeLineItem(${idx})">✕</button></td>
-        `;
+        tr.innerHTML = `<td><input type="text" value="${escapeAttr(it.name)}" oninput="currentCase.items[${idx}].name=this.value" /></td>
+          <td><input type="number" value="${it.qty}" oninput="currentCase.items[${idx}].qty=Number(this.value)||0;renderLineItems()" /></td>
+          <td><input type="number" value="${it.price}" oninput="currentCase.items[${idx}].price=Number(this.value)||0;renderLineItems()" /></td>
+          <td style="text-align:right;font-weight:700;">${formatMoney(sub)}</td>
+          <td><button type="button" class="btn btn-danger-outline btn-sm" onclick="removeLineItem(${idx})">✕</button></td>`;
         tbody.appendChild(tr);
       });
       document.getElementById('quote-total-display').textContent = formatMoney(sum);
     }
-
-    function updateLineItem(idx, key, val) {
-      if (key === 'qty' || key === 'price') val = Number(val) || 0;
-      currentCase.items[idx][key] = val;
-      // Update subtotal cell & total without losing focus
-      const tbody = document.getElementById('line-items-body');
-      const row = tbody.children[idx];
-      if (row) {
-        const it = currentCase.items[idx];
-        row.children[3].textContent = formatMoney((Number(it.qty) || 0) * (Number(it.price) || 0));
-      }
-      const total = currentCase.items.reduce((s, it) => s + (Number(it.qty) || 0) * (Number(it.price) || 0), 0);
-      document.getElementById('quote-total-display').textContent = formatMoney(total);
-      checkOverBudget();
+    function addLineItem() { currentCase.items.push({ name: '', qty: 1, price: 0 }); renderLineItems(); }
+    function removeLineItem(idx) { currentCase.items.splice(idx, 1); if (!currentCase.items.length) addLineItem(); else renderLineItems(); }
+    function movePhoto(idx, delta) {
+      const j = idx + delta;
+      if (j < 0 || j >= currentCase.photos.length) return;
+      [currentCase.photos[idx], currentCase.photos[j]] = [currentCase.photos[j], currentCase.photos[idx]];
+      renderPhotoList();
     }
-
-    function addLineItem() {
-      currentCase.items.push({ name: '', qty: 1, price: 0 });
-      renderLineItems();
+    function sortPhotosByStage() {
+      const rank = { '現況前': 1, '施工中': 2, '完工後': 3, '到貨／開箱': 4, '材料清點': 5, '存放／使用': 6 };
+      currentCase.photos.sort((a, b) => (rank[a.tag] || 99) - (rank[b.tag] || 99));
+      renderPhotoList();
+      showToast('已依階段排序');
     }
-
-    function removeLineItem(idx) {
-      if (currentCase.items.length <= 1) {
-        currentCase.items[0] = { name: '', qty: 1, price: 0 };
-      } else {
-        currentCase.items.splice(idx, 1);
-      }
-      renderLineItems();
-      checkOverBudget();
-    }
-
-    /* Photos Dynamic */
-    function getPhotoFilename(idx, p) {
-      const d = toROCCompact(currentCase.date);
-      const loc = sanitizeFilenamePart(currentCase.location, '地點');
-      const item = sanitizeFilenamePart(currentCase.item, '修繕項目');
-      const num = String(idx + 1).padStart(2, '0');
-      const tag = sanitizeFilenamePart(p.tag === '自訂' ? (p.customTag || '照片') : p.tag, '照片');
-      return `${d}_${loc}_${item}_${num}${tag}.jpg`;
-    }
-
     function renderPhotoList() {
-      const wrap = document.getElementById('photo-list');
-      wrap.innerHTML = '';
+      const wrap = document.getElementById('photo-list'); wrap.innerHTML = '';
       currentCase.photos.forEach((p, idx) => {
-        const fname = getPhotoFilename(idx, p);
-        const capId = 'photo-cap-' + idx;
-        const card = document.createElement('div');
-        card.className = 'photo-card';
-        card.innerHTML = `
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-            <strong style="color:var(--blue-dark);">照片 ${idx + 1}</strong>
-            <select style="width:auto; padding:6px 10px; font-size:0.86em;" onchange="changePhotoTag(${idx}, this.value)">
-              ${STAGE_OPTIONS.map(opt => `<option value="${opt}" ${p.tag === opt ? 'selected' : ''}>${opt}</option>`).join('')}
-            </select>
-            <button type="button" class="btn btn-danger-outline btn-sm" onclick="removePhotoSlot(${idx})">✕ 移除</button>
+        const fname = `${toROCCompact(currentCase.date)}_${sanitizeFilenamePart(currentCase.location,'地點')}_${sanitizeFilenamePart(currentCase.item,'項目')}_${String(idx+1).padStart(2,'0')}${p.tag==='自訂'?(p.customTag||'照片'):p.tag}.jpg`;
+        const card = document.createElement('div'); card.className = 'photo-card';
+        card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <strong>佐證照片 ${idx+1}</strong>
+          <div style="display:flex;gap:4px;align-items:center;">
+            <select style="width:auto;padding:5px 6px;font-size:0.84em;" onchange="currentCase.photos[${idx}].tag=this.value;renderPhotoList()">${STAGE_OPTIONS.map(o=>`<option value="${o}" ${p.tag===o?'selected':''}>${o}</option>`).join('')}</select>
+            <button type="button" class="btn btn-outline btn-sm" onclick="movePhoto(${idx},-1)" title="上移">↑</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="movePhoto(${idx},1)" title="下移">↓</button>
+            <button type="button" class="btn btn-danger-outline btn-sm" onclick="currentCase.photos.splice(${idx},1);renderPhotoList()">✕</button>
           </div>
-          ${p.tag === '自訂' ? `<input type="text" placeholder="輸入自訂標籤名稱" value="${escapeAttr(p.customTag || '')}" oninput="updatePhotoCustomTag(${idx}, this.value)" />` : ''}
-          <div class="photo-preview-box">
-            ${p.dataUrl ? `<img src="${p.dataUrl}" alt="施工照片${idx + 1}" />` : '<span>尚未上傳照片</span>'}
-          </div>
-          <div class="btn-group">
-            <button type="button" class="btn btn-blue btn-sm" style="flex:1;" onclick="triggerFile('p-cam-${idx}')">📸 拍照</button>
-            <button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="triggerFile('p-gal-${idx}')">🖼️ 相簿</button>
-          </div>
-          <input type="file" id="p-cam-${idx}" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoUpload(event, ${idx})" />
-          <input type="file" id="p-gal-${idx}" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event, ${idx})" />
-          <div>
-            <div class="label-row">
-              <label for="${capId}" style="font-size:0.84em;">照片說明</label>
-              <div class="btn-group">
-                <button type="button" class="btn btn-outline btn-sm" onclick="startVoice('${capId}')">🎤 語音</button>
-              </div>
-            </div>
-            <input type="text" id="${capId}" value="${escapeAttr(p.caption || '')}" placeholder="輸入或說出此張照片說明..." oninput="updatePhotoCaption(${idx}, this.value)" />
-          </div>
-          <div class="filename-box" id="fname-${idx}">${fname}</div>
-          <div class="btn-group">
-            <button type="button" class="btn btn-outline btn-sm" onclick="copyText('${escapeAttr(fname)}')">📋 複製檔名</button>
-            ${p.dataUrl ? `<button type="button" class="btn btn-green btn-sm" onclick="downloadPhoto(${idx})">⬇️ 下載此照</button>` : ''}
-          </div>
-        `;
+        </div>
+        ${p.tag==='自訂'?`<input type="text" placeholder="輸入自訂標籤" value="${escapeAttr(p.customTag||'')}" oninput="currentCase.photos[${idx}].customTag=this.value" />`:''}
+        <div class="photo-preview-box">${p.dataUrl?`<img src="${p.dataUrl}" />`:'尚未上傳照片'}</div>
+        <div class="btn-group"><button type="button" class="btn btn-blue btn-sm" style="flex:1;" onclick="triggerFile('p-cam-${idx}')">📸 拍照</button><button type="button" class="btn btn-outline btn-sm" style="flex:1;" onclick="triggerFile('p-gal-${idx}')">🖼️ 相簿</button></div>
+        <input type="file" id="p-cam-${idx}" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoUpload(event,${idx})" />
+        <input type="file" id="p-gal-${idx}" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event,${idx})" />
+        <input type="text" value="${escapeAttr(p.caption||'')}" placeholder="照片說明" oninput="currentCase.photos[${idx}].caption=this.value" />
+        <div class="filename-box">${fname}</div>`;
         wrap.appendChild(card);
       });
     }
-
-    function updateAllFilenames() {
-      (currentCase.photos || []).forEach((p, idx) => {
-        const el = document.getElementById('fname-' + idx);
-        if (el) el.textContent = getPhotoFilename(idx, p);
-      });
-    }
-
-    function addPhotoSlot() {
-      const nextTag = STAGE_OPTIONS[Math.min(currentCase.photos.length, STAGE_OPTIONS.length - 2)];
-      currentCase.photos.push({ id: 'ph-' + Date.now(), tag: nextTag, customTag: '', caption: '', dataUrl: '' });
-      renderPhotoList();
-    }
-
-    function removePhotoSlot(idx) {
-      currentCase.photos.splice(idx, 1);
-      renderPhotoList();
-    }
-
-    function changePhotoTag(idx, val) {
-      currentCase.photos[idx].tag = val;
-      renderPhotoList();
-    }
-
-    function updatePhotoCustomTag(idx, val) {
-      currentCase.photos[idx].customTag = val;
-      updateAllFilenames();
-    }
-
-    function updatePhotoCaption(idx, val) {
-      currentCase.photos[idx].caption = val;
-    }
-
-    function downloadPhoto(idx) {
-      const p = currentCase.photos[idx];
-      if (!p || !p.dataUrl) return;
-      const a = document.createElement('a');
-      a.href = p.dataUrl;
-      a.download = getPhotoFilename(idx, p);
-      a.click();
-      showToast('已下載：' + a.download);
-    }
-
-    function copyText(str) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(str).then(() => showToast('已複製檔名！'));
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = str;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast('已複製檔名！');
-      }
-    }
-
-    /* Image Upload & Compression (keeps localStorage lean) */
-    function triggerFile(id) {
-      document.getElementById(id).click();
-    }
-
+    function addPhotoSlot() { currentCase.photos.push({ id: 'ph-' + Date.now(), tag: '完工後', customTag: '', caption: '', dataUrl: '' }); renderPhotoList(); }
+    function triggerFile(id) { document.getElementById(id).click(); }
     function compressImage(file, maxW = 1200, quality = 0.74) {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            let w = img.width, h = img.height;
-            if (w > maxW) {
-              h = Math.round(h * (maxW / w));
-              w = maxW;
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.onerror = reject;
-          img.src = e.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        const r = new FileReader();
+        r.onload = e => { const img = new Image(); img.onload = () => { let w = img.width, h = img.height; if (w > maxW) { h = Math.round(h * maxW / w); w = maxW; } const cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(img, 0, 0, w, h); resolve(cv.toDataURL('image/jpeg', quality)); }; img.src = e.target.result; };
+        r.onerror = reject; r.readAsDataURL(file);
       });
     }
-
-    async function handleDocUpload(ev, type) {
-      const file = ev.target.files[0];
-      if (!file) return;
-      const dataUrl = await compressImage(file, 1400, 0.78);
-      if (type === 'quote') { currentCase.quotePhoto = dataUrl; currentCase.quotePhotoId = ''; }
-      else { currentCase.invoicePhoto = dataUrl; currentCase.invoicePhotoId = ''; }
-      renderDocPreview(type, dataUrl);
-      ev.target.value = '';
-      showToast(type === 'quote' ? '已上傳估價單照片' : '已上傳發票照片');
-    }
-
-    function renderDocPreview(type, dataUrl) {
-      const wrap = document.getElementById(type + '-preview-wrap');
-      const img = document.getElementById(type + '-preview-img');
-      if (dataUrl) {
-        img.src = dataUrl;
-        wrap.style.display = 'block';
-      } else {
-        img.src = '';
-        wrap.style.display = 'none';
-      }
-    }
-
-    function clearDoc(type) {
-      if (type === 'quote') { currentCase.quotePhoto = ''; currentCase.quotePhotoId = ''; }
-      else { currentCase.invoicePhoto = ''; currentCase.invoicePhotoId = ''; }
-      renderDocPreview(type, '');
-    }
-
-    async function handlePhotoUpload(ev, idx) {
-      const file = ev.target.files[0];
-      if (!file) return;
-      const dataUrl = await compressImage(file, 1200, 0.74);
-      currentCase.photos[idx].dataUrl = dataUrl;
-      currentCase.photos[idx].driveFileId = '';
-      renderPhotoList();
-      ev.target.value = '';
-      showToast(`已上傳照片 ${idx + 1}`);
-    }
-
+    async function handleDocUpload(ev, type) { const f = ev.target.files[0]; if (!f) return; const u = await compressImage(f, 1400, 0.78); if (type==='quote'){currentCase.quotePhoto=u;currentCase.quotePhotoId='';}else{currentCase.invoicePhoto=u;currentCase.invoicePhotoId='';} renderDocPreview(type, u); ev.target.value=''; }
+    function renderDocPreview(type, u) { document.getElementById(type+'-preview-wrap').style.display=u?'block':'none'; document.getElementById(type+'-preview-img').src=u||''; }
+    function clearDoc(type) { if (type==='quote') currentCase.quotePhoto=''; else currentCase.invoicePhoto=''; renderDocPreview(type, ''); }
+    async function handlePhotoUpload(ev, idx) { const f = ev.target.files[0]; if (!f) return; currentCase.photos[idx].dataUrl = await compressImage(f, 1200, 0.74); currentCase.photos[idx].driveFileId = ''; renderPhotoList(); ev.target.value=''; }
     function saveCurrentCase() {
       syncCurrentCase();
-      if (!currentCase.item.trim()) {
-        showToast('請先填寫「修繕／採購項目」再儲存');
-        document.getElementById('case-item').focus();
-        return;
-      }
-      const copy = JSON.parse(JSON.stringify(currentCase));
-      delete copy.isNew;
-      const idx = cases.findIndex(c => c.id === copy.id);
-      if (idx >= 0) cases[idx] = copy;
-      else cases.unshift(copy);
-      currentCase.isNew = false;
-      document.getElementById('editing-badge').textContent = '已儲存';
+      if (!currentCase.item.trim()) { showToast('請先填寫核心項目'); return; }
+      const copy = JSON.parse(JSON.stringify(currentCase)); delete copy.isNew;
+      const i = cases.findIndex(c => c.id === copy.id);
+      if (i >= 0) cases[i] = copy; else cases.unshift(copy);
+      currentCase.isNew = false; document.getElementById('editing-badge').textContent = '已儲存';
       persistCases();
-      if (getCloudUrl() && navigator.onLine) {
-        showToast('☁️ 已存本機，正在同步至 Google 雲端...');
-        pushSingleCaseToCloud(copy).then((ok) => {
-          if (ok) showToast('✅ 已儲存並同步至 Google 雲端！');
-          else showToast('⚠️ 本機已存檔，但雲端同步失敗（稍後可補傳）');
-        });
-      } else {
-        showToast('✅ 案件已儲存至本機！');
-      }
+      renderBudget();
+      renderHistory();
+      if (getCloudUrl() && navigator.onLine) pushSingleCaseToCloud(copy).then(ok => showToast(ok ? '✅ 已儲存、自動歸位並同步雲端' : '⚠️ 本機已存並歸位，雲端同步失敗'));
+      else showToast('✅ 案件已儲存並依科目自動歸位');
     }
-
-    /* ==================== VOICE & GEMINI AI ==================== */
-    function startVoice(inputId) {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        showToast('此瀏覽器不支援網頁語音，請直接點擊手機鍵盤上的麥克風輸入');
-        return;
-      }
-      const rec = new SR();
-      rec.lang = 'zh-TW';
-      rec.interimResults = false;
-      showToast('🎤 請開始說話...');
-      rec.onresult = (e) => {
-        const text = e.results[0][0].transcript;
-        const el = document.getElementById(inputId);
-        if (el) {
-          el.value = (el.value ? el.value + ' ' : '') + text;
-          el.dispatchEvent(new Event('input'));
-          showToast('已完成語音輸入');
-        }
-      };
-      rec.onerror = () => showToast('語音辨識未成功，可直接用鍵盤麥克風輸入');
-      rec.start();
+    function startVoice(id) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { showToast('請用鍵盤麥克風'); return; }
+      const r = new SR(); r.lang = 'zh-TW'; r.onresult = e => { const el = document.getElementById(id); el.value = (el.value ? el.value + ' ' : '') + e.results[0][0].transcript; syncCurrentCase(); autoFillPurposes(false); }; r.start();
     }
-
-    /* ==================== BUDGET DASHBOARD ==================== */
     function renderBudget() {
-      const now = new Date();
-      const diffDays = Math.max(0, Math.ceil((DEADLINE_DATE - now) / (1000 * 60 * 60 * 24)));
-      document.getElementById('countdown-days').textContent = diffDays;
-
+      document.getElementById('countdown-days').textContent = Math.max(0, Math.ceil((DEADLINE_DATE - new Date()) / 86400000));
       let gCur = 0, gCap = 0, sCur = 0, sCap = 0;
-      cases.forEach(c => {
-        const amt = getCaseEffectiveAmount(c);
-        if (c.source === 'grant') {
-          if (c.category === 'current') gCur += amt;
-          else gCap += amt;
-        } else {
-          if (c.category === 'current') sCur += amt;
-          else sCap += amt;
-        }
-      });
-
-      const gTot = gCur + gCap;
-      setProgress('grant-total', gTot, GRANT_TOTAL_CAP, 'var(--blue)');
+      cases.forEach(c => { const amt = getCaseEffectiveAmount(c); if (c.source === 'grant') { if (c.category === 'current') gCur += amt; else gCap += amt; } else { if (c.category === 'current') sCur += amt; else sCap += amt; } });
+      setProgress('grant-total', gCur + gCap, GRANT_TOTAL_CAP, 'var(--blue)');
       setProgress('grant-cur', gCur, GRANT_CURRENT_CAP, 'var(--green)');
       setProgress('grant-cap', gCap, GRANT_CAPITAL_CAP, 'var(--rose)');
-
       document.getElementById('school-cur-val').textContent = formatMoney(sCur);
       document.getElementById('school-cap-val').textContent = formatMoney(sCap);
     }
-
-    function setProgress(prefix, used, cap, defaultColor) {
-      const pct = cap > 0 ? Math.round((used / cap) * 1000) / 10 : 0;
-      const rem = cap - used;
-      const txt = document.getElementById(prefix + '-text');
-      const bar = document.getElementById(prefix + '-bar');
-      txt.textContent = `已用 ${formatMoney(used)} / ${rem >= 0 ? '剩餘 ' + formatMoney(rem) : '超支 ' + formatMoney(-rem)} (${pct}%)`;
-      txt.style.color = rem < 0 ? 'var(--danger)' : 'var(--text)';
-      bar.style.width = Math.min(100, Math.max(0, pct)) + '%';
-      bar.style.background = rem < 0 ? 'var(--danger)' : (pct >= 85 ? 'var(--warn)' : defaultColor);
+    function setProgress(p, used, cap, col) {
+      const pct = cap > 0 ? Math.round(used / cap * 1000) / 10 : 0;
+      document.getElementById(p + '-text').textContent = `已用 ${formatMoney(used)} / 剩餘 ${formatMoney(cap - used)} (${pct}%)`;
+      const bar = document.getElementById(p + '-bar'); bar.style.width = Math.min(100, Math.max(0, pct)) + '%'; bar.style.background = used > cap ? 'var(--danger)' : col;
     }
-
     function exportCSV(scope) {
-      const list = cases.filter(c => scope === 'all' ? true : c.source === scope);
-      const headers = ['日期(民國)', '經費來源', '經費門別', '地點', '修繕／採購項目', '廠商名稱', '估價金額', '實支發票金額', '核計金額', '發票號碼', '修繕原因', '備註說明'];
-      const rows = list.map(c => {
-        const quoteSum = (c.items || []).reduce((s, it) => s + (Number(it.qty) || 0) * (Number(it.price) || 0), 0);
-        const eff = getCaseEffectiveAmount(c);
-        return [
-          toROCDate(c.date),
-          c.source === 'grant' ? '場地獎勵金' : '一般校內經費',
-          c.category === 'current' ? '經常門' : '資本門',
-          c.location || '',
-          c.item || '',
-          c.vendor || '',
-          quoteSum,
-          c.invoiceAmount || '',
-          eff,
-          c.invoiceNumber || '',
-          (c.reason || '').replace(/\n/g, ' '),
-          (c.notes || '').replace(/\n/g, ' ')
-        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+      const list = cases.filter(c => {
+        if (scope === 'split' || scope === 'all') return true;
+        if (scope === 'handle') return c.mode === 'handle';
+        return c.source === scope && c.mode !== 'handle';
       });
-      const csv = '\uFEFF' + headers.join(',') + '\n' + rows.join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      const tag = scope === 'grant' ? '場地獎勵金' : scope === 'school' ? '一般校內經費' : '全部案件';
-      a.download = `總務採購清冊_${tag}_${toROCCompact(todayStr())}.csv`;
-      a.click();
-      showToast('已匯出 CSV 清冊（Excel 可直接開啟）');
+      const headers = ['分表歸類','模式','日期(民國)','經費來源','門別','採購類別','地點','廠商','核心項目','核計金額','上方用途說明','下方用途說明','優先採購','綠色採購','備註'];
+      const rows = list.map(c => {
+        const srcFull = c.source === 'grant' ? '115學年度獎勵無償提供場地辦理非營利幼兒園經費' : '一般校內經費';
+        const catZh = c.category === 'current' ? '經常門' : '資本門';
+        const sheet = c.mode === 'handle' ? '經手新增_對帳清單' : `${c.source === 'grant' ? '幼兒園獎勵金' : '一般校內經費'}_${catZh}`;
+        const catMenu = c.categoryMenu === '其他' ? (c.categoryCustom || '其他') : (c.categoryMenu || '');
+        const modeZh = c.mode === 'handle' ? '經手新增' : c.mode === 'direct' ? '直接核銷' : '主辦案件';
+        return [sheet, modeZh, toROCDate(c.date), srcFull, catZh, catMenu, c.location||'', c.vendor||'', c.item||'', getCaseEffectiveAmount(c), c.purposeTop||'', c.purposeBottom||'', c.priorityBuy?'是':'否', c.greenBuy?'是':'否', (c.notes||'').replace(/\n/g,' ')].map(v => `"${String(v).replace(/"/g,'""')}"`).join(',');
+      });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF'+headers.join(',')+'\n'+rows.join('\n')], {type:'text/csv;charset=utf-8;'}));
+      a.download = `鳳林國中_總務分科_${scope}_${toROCCompact(todayStr())}.csv`; a.click();
+      showToast('已匯出分科 CSV');
     }
-
-    /* ==================== SINGLE-PAGE A4 OUTPUT ==================== */
-    function setOutputMode(mode) {
-      outputMode = mode;
-      document.getElementById('out-mode-photos').className = 'choice-btn' + (mode === 'photos' ? ' active-blue' : '');
-      document.getElementById('out-mode-voucher').className = 'choice-btn' + (mode === 'voucher' ? ' active-rose' : '');
-      document.getElementById('photo-layout-controls').style.display = mode === 'photos' ? 'flex' : 'none';
-      document.getElementById('voucher-org-control').style.display = mode === 'voucher' ? 'block' : 'none';
+    function setOutputMode(m) {
+      outputMode = m;
+      document.getElementById('out-mode-photos').className = 'choice-btn' + (m === 'photos' ? ' active-blue' : '');
+      document.getElementById('out-mode-voucher').className = 'choice-btn' + (m === 'voucher' ? ' active-rose' : '');
+      document.getElementById('photo-layout-controls').style.display = m === 'photos' ? 'flex' : 'none';
       renderPrintSheet();
     }
-
     function setPhotoGrid(n) {
       photoGridCount = n;
-      document.getElementById('grid-btn-4').className = 'btn btn-sm ' + (n === 4 ? 'btn-green' : 'btn-outline');
-      document.getElementById('grid-btn-6').className = 'btn btn-sm ' + (n === 6 ? 'btn-green' : 'btn-outline');
+      [2,4,6].forEach(k => document.getElementById('grid-btn-'+k).className = 'btn btn-sm ' + (n===k ? 'btn-green' : 'btn-outline'));
       renderPrintSheet();
     }
-
+    function fillPccDateToday() {
+      const d = new Date();
+      currentCase.pccQueryDate = `${d.getFullYear() - 1911} 年 ${String(d.getMonth() + 1).padStart(2, '0')} 月 ${String(d.getDate()).padStart(2, '0')} 日`;
+      renderPrintSheet();
+    }
     function renderPrintSheet() {
       syncCurrentCase();
       const c = currentCase;
       const sheet = document.getElementById('a4-sheet');
-      const srcLabel = c.source === 'grant' ? '場地獎勵金' : '一般校內經費';
+      const srcLabel = c.source === 'grant' ? '115學年度獎勵無償提供場地辦理非營利幼兒園經費' : '一般校內經費';
       const catLabel = c.category === 'current' ? '經常門' : '資本門';
-
-      const wordBtn = document.getElementById('btn-export-word');
-      if (wordBtn) wordBtn.style.display = (outputMode === 'voucher') ? 'inline-flex' : 'none';
+      document.getElementById('btn-export-word').style.display = outputMode === 'voucher' ? 'inline-flex' : 'none';
       sheet.classList.toggle('fl-mode', outputMode === 'voucher');
       if (outputMode === 'photos') {
-        const slots = [];
-        for (let i = 0; i < photoGridCount; i++) {
-          slots.push(c.photos[i] || { tag: '', customTag: '', caption: '', dataUrl: '' });
-        }
-        sheet.innerHTML = `
-          <div class="a4-title">修繕施工照片紀錄表</div>
-          <table class="a4-meta-table">
+        const slots = Array.from({length: photoGridCount}, (_, i) => c.photos[i] || { tag:'', customTag:'', caption:'', dataUrl:'' });
+        sheet.innerHTML = `<div class="a4-title">${escapeHtml(FIXED_ORG)} 佐證照片紀錄表</div>
+          <table class="a4-meta-table"><tr><th>日期</th><td>${escapeHtml(toROCDate(c.date))}</td><th>地點</th><td>${escapeHtml(c.location||'')}</td></tr>
+          <tr><th>項目</th><td>${escapeHtml(c.item||'')}</td><th>經費別</th><td>${escapeHtml(srcLabel)}－${catLabel}</td></tr></table>
+          <div class="a4-photos-grid grid-${photoGridCount}">${slots.map((p,i)=>`<div class="a4-photo-cell"><div class="a4-photo-img-wrap">${p.dataUrl?`<img src="${p.dataUrl}" />`:`（照片 ${i+1}）`}</div><div class="a4-photo-cap"><strong>[${escapeHtml(p.tag==='自訂'?(p.customTag||'自訂'):p.tag)}]</strong> ${escapeHtml(p.caption||'')}</div></div>`).join('')}</div>`;
+      } else {
+        const effAmt = Math.round(getCaseEffectiveAmount(c));
+        const amtStr = effAmt > 0 ? '$' + effAmt : '';
+        const digits = Array.from({length:9}, (_,i) => amtStr.length > 8-i ? amtStr[amtStr.length-1-(8-i)] : '');
+        const policyStr = getPolicyTagText(c);
+        const topPurpose = c.purposeTop || `${c.vendor?c.vendor+' ':''}${c.item||''}${policyStr?' '+policyStr:''}`;
+        const botPurpose = c.purposeBottom || `${c.location?'地點：'+c.location+'｜':''}${c.reason||c.notes||c.item||''}${policyStr?' '+policyStr:''}`;
+        const pccDateText = c.pccQueryDate || '___ 年 ___ 月 ___ 日';
+        sheet.innerHTML = `<div class="fl-sheet-wrap">
+          <div class="fl-top-head">
+            <div><span class="fl-org-title">${escapeHtml(FIXED_ORG)}</span></div>
+            <div><span class="fl-doc-title">粘貼憑證用紙</span></div>
+            <table class="fl-petty-box"><tr><td>零用金付訖<br/>年 &nbsp; 月 &nbsp; 日</td></tr><tr><td style="height:18px;"></td></tr></table>
+          </div>
+          <div class="fl-subline">&nbsp;&nbsp;年 &nbsp; 月 &nbsp; 日（付款憑單、支出傳票）第 &nbsp;&nbsp;&nbsp; 號 &nbsp; 憑證共 &nbsp; 張</div>
+          <table class="fl-table">
+            <tr><th rowspan="2" style="width:11%;">憑證編號</th><th rowspan="2" style="width:31%;">預算科目</th><th colspan="9">金 &nbsp; 額</th><th rowspan="2" style="width:26%;">用途說明</th></tr>
+            <tr>${['億','千<br/>萬','百<br/>萬','十<br/>萬','萬','千','百','十','元'].map(h=>`<th class="fl-digit-th">${h}</th>`).join('')}</tr>
+            <tr style="height:82px;"><td style="text-align:center;">第 &nbsp; 號</td><td>${escapeHtml(srcLabel)}（${catLabel}）</td>${digits.map(d=>`<td class="fl-digit-td">${d}</td>`).join('')}<td style="vertical-align:top;">${escapeHtml(topPurpose)}</td></tr>
+          </table>
+          <table class="fl-table" style="margin-top:6px;">
+            <tr><th colspan="2">經辦單位</th><th colspan="3">保管／登記／驗收</th><th colspan="2">會計室</th><th>校長</th></tr>
             <tr>
-              <th style="width:14%;">日期</th>
-              <td style="width:36%;">${escapeHtml(toROCDate(c.date))}</td>
-              <th style="width:14%;">地點</th>
-              <td style="width:36%;">${escapeHtml(c.location || '')}</td>
+              <td style="width:9%; text-align:center;">經手人</td><td class="fl-sig-eq" style="width:12%;"></td>
+              <td style="width:9%; text-align:center;">保管</td><td style="width:10%; text-align:center;">財務登記</td><td style="width:11%; text-align:center;">驗收或證明</td>
+              <td style="width:9%; text-align:center;">審核</td><td class="fl-sig-eq" style="width:13%;"></td>
+              <td rowspan="2" style="width:14%;"></td>
             </tr>
             <tr>
-              <th>項目</th>
-              <td>${escapeHtml(c.item || '')}</td>
-              <th>經費別</th>
-              <td>${srcLabel}－${catLabel}</td>
-            </tr>
-            <tr>
-              <th>修繕原因</th>
-              <td colspan="3">${escapeHtml(c.reason || '')}</td>
-            </tr>
-            <tr>
-              <th>修繕情形</th>
-              <td colspan="3">${escapeHtml(c.notes || '')}</td>
+              <td style="text-align:center;">總務主任</td><td class="fl-sig-eq"></td>
+              <td class="fl-sig-eq"></td><td class="fl-sig-eq"></td><td class="fl-sig-eq"></td>
+              <td style="text-align:center;">主任</td><td class="fl-sig-eq"></td>
             </tr>
           </table>
-          <div class="a4-photos-grid grid-${photoGridCount}">
-            ${slots.map((p, idx) => {
-              const t = p.tag === '自訂' ? (p.customTag || '') : (p.tag || '');
-              return `
-                <div class="a4-photo-cell">
-                  <div class="a4-photo-img-wrap">
-                    ${p.dataUrl ? `<img src="${p.dataUrl}" alt="照片${idx + 1}" />` : `<span style="color:#AAA;">（照片 ${idx + 1}）</span>`}
-                  </div>
-                  <div class="a4-photo-cap"><strong>${t ? '[' + escapeHtml(t) + '] ' : ''}</strong>${escapeHtml(p.caption || '')}</div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `;
-      } else {
-        const org = (document.getElementById('voucher-org-input').value || '').trim();
-        const effAmt = Math.round(getCaseEffectiveAmount(c));
-        const amtStr = effAmt > 0 ? '$' + String(effAmt) : '';
-        const digits = new Array(9).fill('');
-        if (amtStr) {
-          for (let i = 0; i < amtStr.length && i < 9; i++) {
-            digits[8 - i] = amtStr[amtStr.length - 1 - i];
-          }
-        }
-        const rocDateText = c.date ? toROCDate(c.date) : '   年   月   日';
-        const purposeTop = [(c.vendor || ''), (c.item || '')].filter(Boolean).join('');
-        const purposeReqParts = [];
-        if (c.item) purposeReqParts.push(c.item);
-        if (c.reason) purposeReqParts.push('（' + c.reason + '）');
-        else if (c.location) purposeReqParts.push('（' + c.location + '）');
-        const purposeReq = purposeReqParts.join('');
-
-        const filledItems = (c.items || []).filter(it => (it.name || '').trim() || Number(it.price) > 0);
-        const totalRows = Math.max(4, filledItems.length);
-        const rowH = totalRows > 5 ? 28 : 35;
-        const itemRowsHtml = [];
-        for (let i = 0; i < totalRows; i++) {
-          const it = filledItems[i];
-          const qty = it ? (Number(it.qty) || 0) : '';
-          const price = it ? (Number(it.price) || 0) : '';
-          const sub = it ? (qty * price) : '';
-          const purposeCell = i === 0
-            ? `<td rowspan="${totalRows + 1}" style="vertical-align:top; text-align:left; font-size:13px; padding:6px;">${escapeHtml(purposeReq)}</td>`
-            : '';
-          itemRowsHtml.push(`
-            <tr style="height:${rowH}px;">
-              <td style="text-align:left; font-size:13px;">${it ? escapeHtml(it.name || '') : ''}</td>
-              <td style="text-align:center; font-size:13px;">${it ? escapeHtml(it.spec || '') : ''}</td>
-              <td style="text-align:center; font-size:13px;">${it ? escapeHtml(it.unit || '') : ''}</td>
-              <td style="text-align:center; font-size:13.5px; font-weight:700;">${it ? qty : ''}</td>
-              <td style="text-align:right; font-size:13.5px; font-weight:700;">${it ? price.toLocaleString('zh-TW') : ''}</td>
-              <td style="text-align:right; font-size:13.5px; font-weight:700;">${it ? sub.toLocaleString('zh-TW') : ''}</td>
-              ${purposeCell}
+          <div class="fl-paste-line">憑 &nbsp; 證 &nbsp; 粘 &nbsp; 貼 &nbsp; 線</div>
+          <div class="fl-eco-row"><span>${policyStr || '請優先採購環保標章產品'}</span><span>(請經手人於憑證粘貼處背面加蓋齊縫章)</span></div>
+          <div class="fl-req-title-wrap"><span class="fl-req-title">請購（修）單</span></div>
+          <div class="fl-req-date">填單日期 ${escapeHtml(toROCDate(c.date))}</div>
+          <table class="fl-table">
+            <tr><th style="width:28%;">品名</th><th style="width:10%;">數量</th><th style="width:13%;">單價</th><th style="width:13%;">總價</th><th style="width:36%;">用途說明</th></tr>
+            ${(c.items||[]).map((it,idx)=>`<tr><td>${escapeHtml(it.name||'')}</td><td style="text-align:center;">${it.qty||0}</td><td style="text-align:right;">${Number(it.price||0).toLocaleString()}</td><td style="text-align:right;">${((it.qty||0)*(it.price||0)).toLocaleString()}</td>${idx===0?`<td rowspan="${Math.max(1,(c.items||[]).length)}" style="vertical-align:top;">${escapeHtml(botPurpose)}</td>`:''}</tr>`).join('')}
+          </table>
+          <table class="fl-table" style="margin-top:6px;">
+            <tr><th colspan="2">請購單位</th><th colspan="2">經辦單位</th><th colspan="2">會計室</th><th>校長</th></tr>
+            <tr>
+              <td style="width:10%; text-align:center;">請購人</td><td class="fl-sig-eq" style="width:15%;"></td>
+              <td style="width:10%; text-align:center;">經手人</td><td class="fl-sig-eq" style="width:15%;"></td>
+              <td style="width:10%; text-align:center;">審核</td><td class="fl-sig-eq" style="width:15%;"></td>
+              <td rowspan="2" style="width:15%;"></td>
             </tr>
-          `);
-        }
-
-        const fundingLabel = srcLabel + (catLabel ? '（' + catLabel + '）' : '');
-
-        sheet.innerHTML = `
-          <div class="fl-sheet-wrap">
-            <!-- Top: 粘貼憑證用紙 -->
-            <div class="fl-top-head">
-              <div><span class="fl-org-title">${org ? escapeHtml(org) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</span></div>
-              <div><span class="fl-doc-title">粘貼憑證用紙</span></div>
-              <table class="fl-petty-box">
-                <tr><td>零用金付訖<br/>年 &nbsp; 月 &nbsp; 日</td></tr>
-                <tr><td style="height:24px;"></td></tr>
-              </table>
-            </div>
-
-            <div class="fl-subline">
-              &nbsp;&nbsp;年 &nbsp; 月 &nbsp; 日（付款憑單、支出傳票）第 &nbsp;&nbsp;&nbsp; 號 &nbsp; 憑證共 &nbsp; 張
-            </div>
-
-            <table class="fl-table">
-              <colgroup>
-                <col style="width:11%;" />
-                <col style="width:31%;" />
-                <col style="width:3.55%;" /><col style="width:3.55%;" /><col style="width:3.55%;" />
-                <col style="width:3.55%;" /><col style="width:3.55%;" /><col style="width:3.55%;" />
-                <col style="width:3.55%;" /><col style="width:3.55%;" /><col style="width:3.55%;" />
-                <col style="width:26.05%;" />
-              </colgroup>
-              <tr style="height:26px;">
-                <th rowspan="2" style="font-size:13.5px;">憑證編號</th>
-                <th rowspan="2" style="font-size:14px;">預 &nbsp; 算 &nbsp; 科 &nbsp; 目</th>
-                <th colspan="9" style="font-size:14px;">金 &nbsp;&nbsp;&nbsp;&nbsp; 額</th>
-                <th rowspan="2" style="font-size:14px;">用 途 說 明</th>
-              </tr>
-              <tr style="height:30px;">
-                <th class="fl-digit-th">億</th>
-                <th class="fl-digit-th">千<br/>萬</th>
-                <th class="fl-digit-th">百<br/>萬</th>
-                <th class="fl-digit-th">十<br/>萬</th>
-                <th class="fl-digit-th">萬</th>
-                <th class="fl-digit-th">千</th>
-                <th class="fl-digit-th">百</th>
-                <th class="fl-digit-th">十</th>
-                <th class="fl-digit-th">元</th>
-              </tr>
-              <tr style="height:112px;">
-                <td style="text-align:center; font-size:14px;">第 &nbsp; 號</td>
-                <td style="font-size:13px; line-height:2.05; vertical-align:middle; padding:5px 7px;">
-                  業務計畫：_________________<br/>
-                  工作計畫：_________________<br/>
-                  用途別：___________________
-                </td>
-                ${digits.map(d => `<td class="fl-digit-td">${d}</td>`).join('')}
-                <td style="vertical-align:top; text-align:left; font-size:13px; padding:6px; line-height:1.45;">
-                  ${escapeHtml(purposeTop)}
-                </td>
-              </tr>
-            </table>
-
-            <!-- Top Signature Block (Clean Flat 7-Row Grid, Zero Nested Table Bugs) -->
-            <table class="fl-table" style="margin-top:8px;">
-              <colgroup>
-                <col style="width:6.5%;" /><col style="width:19.5%;" />
-                <col style="width:6.5%;" /><col style="width:20.5%;" />
-                <col style="width:6.5%;" /><col style="width:20.5%;" />
-                <col style="width:20%;" />
-              </colgroup>
-              <tr style="height:28px;">
-                <th colspan="2">經 辦 單 位</th>
-                <td rowspan="3" style="text-align:center; font-size:12.5px;">保<br/>管</td>
-                <td rowspan="3"></td>
-                <th colspan="2">會 &nbsp; 計 &nbsp; 室</th>
-                <th>校 &nbsp;&nbsp; 長</th>
-              </tr>
-              <tr style="height:26px;">
-                <td rowspan="3" style="text-align:center; font-size:12.5px;">經手<br/>人</td>
-                <td rowspan="3"></td>
-                <td rowspan="3" style="text-align:center; font-size:12.5px;">審核</td>
-                <td rowspan="3"></td>
-                <td rowspan="6"></td>
-              </tr>
-              <tr style="height:26px;"></tr>
-              <tr style="height:26px;">
-                <td rowspan="2" style="text-align:center; font-size:12px;">財務<br/>登記</td>
-                <td rowspan="2"></td>
-              </tr>
-              <tr style="height:26px;">
-                <td rowspan="3" style="text-align:center; font-size:12.5px;">總務<br/>主任</td>
-                <td rowspan="3"></td>
-                <td rowspan="3" style="text-align:center; font-size:12.5px;">主任</td>
-                <td rowspan="3"></td>
-              </tr>
-              <tr style="height:26px;">
-                <td rowspan="2" style="text-align:center; font-size:12px;">驗收<br/>或<br/>證明</td>
-                <td rowspan="2"></td>
-              </tr>
-              <tr style="height:26px;"></tr>
-            </table>
-
-            <!-- Paste Line -->
-            <div class="fl-paste-line">
-              <span class="fl-paste-line-label">憑 &nbsp; 證 &nbsp; 粘 &nbsp; 貼 &nbsp; 線</span>
-            </div>
-            <div class="fl-eco-row">
-              <span>請優先採購環保標章產品</span>
-              <span>(請經手人於憑證粘貼處背面加蓋齊縫章)</span>
-              <span></span>
-            </div>
-
-            <!-- Bottom: 請購（修）單 -->
-            <div class="fl-req-title-wrap">
-              <span class="fl-req-title">請購（修）單</span>
-            </div>
-            <div class="fl-req-date">填單日期 ${escapeHtml(rocDateText)}</div>
-
-            <table class="fl-table">
-              <colgroup>
-                <col style="width:24%;" />
-                <col style="width:12%;" />
-                <col style="width:7%;" />
-                <col style="width:8%;" />
-                <col style="width:10%;" />
-                <col style="width:12%;" />
-                <col style="width:27%;" />
-              </colgroup>
-              <tr style="height:26px;">
-                <th rowspan="2">品 &nbsp; 名</th>
-                <th rowspan="2">規 &nbsp; 格</th>
-                <th rowspan="2">單<br/>位</th>
-                <th rowspan="2">數<br/>量</th>
-                <th colspan="2">估（詢）價</th>
-                <th rowspan="2">用 途 說 明</th>
-              </tr>
-              <tr style="height:26px;">
-                <th>單 &nbsp; 價</th>
-                <th>總 &nbsp; 價</th>
-              </tr>
-              ${itemRowsHtml.join('')}
-              <tr style="height:32px;">
-                <td colspan="5" style="text-align:center; font-weight:700; letter-spacing:10px; font-size:14px;">合計</td>
-                <td style="text-align:right; font-weight:800; font-size:14px;">${effAmt > 0 ? effAmt.toLocaleString('zh-TW') : ''}</td>
-              </tr>
-            </table>
-
-            <!-- Bottom Signature Block -->
-            <table class="fl-table" style="margin-top:8px;">
-              <colgroup>
-                <col style="width:6.5%;" /><col style="width:19.5%;" />
-                <col style="width:6.5%;" /><col style="width:19.5%;" />
-                <col style="width:6.5%;" /><col style="width:19.5%;" />
-                <col style="width:22%;" />
-              </colgroup>
-              <tr style="height:28px;">
-                <th colspan="2">請 購 單 位</th>
-                <th colspan="2">經 辦 單 位</th>
-                <th colspan="2">會 &nbsp; 計 &nbsp; 室</th>
-                <th>校 &nbsp;&nbsp; 長</th>
-              </tr>
-              <tr style="height:48px;">
-                <td style="text-align:center; font-size:12px;">請購<br/>人</td>
-                <td></td>
-                <td rowspan="2" style="text-align:center; font-size:12.5px;">經手<br/>人</td>
-                <td rowspan="2"></td>
-                <td rowspan="2" style="text-align:center; font-size:12.5px;">審核</td>
-                <td rowspan="2"></td>
-                <td rowspan="3"></td>
-              </tr>
-              <tr style="height:48px;">
-                <td style="text-align:center; font-size:12px;">單位<br/>主管</td>
-                <td></td>
-              </tr>
-              <tr style="height:60px;">
-                <td style="text-align:center; font-size:12px;">經費<br/>來源</td>
-                <td style="font-size:11.5px; line-height:1.4; padding:4px 5px;">${escapeHtml(fundingLabel)}<br/>需用日期： &nbsp; 月 &nbsp; 日</td>
-                <td style="text-align:center; font-size:12.5px;">總務<br/>主任</td>
-                <td></td>
-                <td style="text-align:center; font-size:12.5px;">主任</td>
-                <td></td>
-              </tr>
-            </table>
-
-            <div class="fl-footer-note">
-              【已於 &nbsp; 年 &nbsp; 月 &nbsp; 日查詢政府電子採購網非屬拒絕往來戶---查詢結果無符合條件資料】
+            <tr>
+              <td style="text-align:center;">單位主管</td><td class="fl-sig-eq"></td>
+              <td style="text-align:center;">總務主任</td><td class="fl-sig-eq"></td>
+              <td style="text-align:center;">主任</td><td class="fl-sig-eq"></td>
+            </tr>
+          </table>
+          <div class="fl-footer-note">
+            【已於 ${escapeHtml(pccDateText)} 查詢政府電子採購網非屬拒絕往來戶---查詢結果無符合條件資料】
+            <div class="no-print" style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap;">
+              <a href="https://web.pcc.gov.tw/" target="_blank" rel="noopener" style="color:var(--blue-dark); font-weight:700;">開啟政府電子採購網查詢</a>
+              <button type="button" class="btn btn-outline btn-sm" onclick="fillPccDateToday()">一鍵填入今日民國日期</button>
             </div>
           </div>
-        `;
+        </div>`;
       }
       requestAnimationFrame(scaleA4Preview);
     }
-
     function scaleA4Preview() {
-      const vp = document.getElementById('a4-viewport');
-      const box = document.getElementById('a4-scale-box');
-      const sheet = document.getElementById('a4-sheet');
-      if (!vp || !sheet || vp.offsetWidth === 0) return;
-      const availW = vp.clientWidth - 24;
-      const sheetW = sheet.offsetWidth;
-      const sheetH = sheet.offsetHeight;
-      const scale = Math.min(1, availW / sheetW);
-      box.style.transform = `scale(${scale})`;
-      box.style.width = sheetW + 'px';
-      box.style.height = (sheetH * scale) + 'px';
+      const vp = document.getElementById('a4-viewport'), box = document.getElementById('a4-scale-box'), sh = document.getElementById('a4-sheet');
+      if (!vp || !sh || !vp.offsetWidth) return;
+      const s = Math.min(1, (vp.clientWidth - 24) / sh.offsetWidth);
+      box.style.transform = `scale(${s})`; box.style.width = sh.offsetWidth + 'px'; box.style.height = (sh.offsetHeight * s) + 'px';
     }
-
-
     function exportWordDoc() {
-      syncCurrentCase();
-      const c = currentCase;
-      const org = (document.getElementById('voucher-org-input').value || '').trim();
-      const srcLabel = c.source === 'grant' ? '場地獎勵金' : '一般校內經費';
-      const catLabel = c.category === 'current' ? '經常門' : '資本門';
-      const fundingLabel = srcLabel + (catLabel ? '（' + catLabel + '）' : '');
-      const effAmt = Math.round(getCaseEffectiveAmount(c));
-      const amtStr = effAmt > 0 ? '$' + String(effAmt) : '';
-      const digits = new Array(9).fill('');
-      if (amtStr) {
-        for (let i = 0; i < amtStr.length && i < 9; i++) {
-          digits[8 - i] = amtStr[amtStr.length - 1 - i];
-        }
-      }
-      const rocDateText = c.date ? toROCDate(c.date) : '   年   月   日';
-      const purposeTop = [(c.vendor || ''), (c.item || '')].filter(Boolean).join('');
-      const purposeReqParts = [];
-      if (c.item) purposeReqParts.push(c.item);
-      if (c.reason) purposeReqParts.push('（' + c.reason + '）');
-      else if (c.location) purposeReqParts.push('（' + c.location + '）');
-      const purposeReq = purposeReqParts.join('');
-
-      const filledItems = (c.items || []).filter(it => (it.name || '').trim() || Number(it.price) > 0);
-      const totalRows = Math.max(4, filledItems.length);
-      const rowPt = totalRows > 5 ? 19 : 23;
-      const itemRowsHtml = [];
-      for (let i = 0; i < totalRows; i++) {
-        const it = filledItems[i];
-        const qty = it ? (Number(it.qty) || 0) : '';
-        const price = it ? (Number(it.price) || 0) : '';
-        const sub = it ? (qty * price) : '';
-        const purposeCell = i === 0
-          ? `<td width="27%" rowspan="${totalRows + 1}" valign="top" style="width:27%; border:1px solid #000; padding:3pt 4pt; font-size:10.5pt; text-align:left;">${escapeHtml(purposeReq)}</td>`
-          : '';
-        itemRowsHtml.push(`
-          <tr style="height:${rowPt}pt;">
-            <td width="24%" style="width:24%; border:1px solid #000; padding:1.5pt 3pt; font-size:10.5pt;">${it ? escapeHtml(it.name || '') : '&nbsp;'}</td>
-            <td width="12%" style="width:12%; border:1px solid #000; padding:1.5pt 3pt; font-size:10.5pt; text-align:center;">${it ? escapeHtml(it.spec || '') : '&nbsp;'}</td>
-            <td width="7%" style="width:7%; border:1px solid #000; padding:1.5pt 2pt; font-size:10.5pt; text-align:center;">${it ? escapeHtml(it.unit || '') : '&nbsp;'}</td>
-            <td width="8%" style="width:8%; border:1px solid #000; padding:1.5pt 2pt; font-size:10.5pt; text-align:center; font-weight:bold;">${it ? qty : '&nbsp;'}</td>
-            <td width="10%" style="width:10%; border:1px solid #000; padding:1.5pt 3pt; font-size:10.5pt; text-align:right; font-weight:bold;">${it ? price.toLocaleString('zh-TW') : '&nbsp;'}</td>
-            <td width="12%" style="width:12%; border:1px solid #000; padding:1.5pt 3pt; font-size:10.5pt; text-align:right; font-weight:bold;">${it ? sub.toLocaleString('zh-TW') : '&nbsp;'}</td>
-            ${purposeCell}
-          </tr>
-        `);
-      }
-
-      const wordDoc = `
-        <html xmlns:o="urn:schemas-microsoft-com:office:office"
-              xmlns:w="urn:schemas-microsoft-com:office:word"
-              xmlns="http://www.w3.org/TR/REC-html40">
-        <head>
-          <meta charset="utf-8" />
-          <title>粘貼憑證用紙</title>
-          <style>
-            @page WordSection1 {
-              size: 210mm 297mm;
-              margin: 7mm 9mm 6mm 9mm;
-              mso-header-margin: 0mm;
-              mso-footer-margin: 0mm;
-            }
-            div.WordSection1 { page: WordSection1; }
-            body {
-              font-family: "仿宋", "FangSong", "仿宋_GB2312", "STFangsong", "華文仿宋", "標楷體", "DFKai-SB", serif;
-              color: #000;
-              margin: 0;
-              padding: 0;
-            }
-            p, div { margin: 0; padding: 0; }
-            table { border-collapse: collapse; width: 100%; table-layout: fixed; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
-          </style>
-        </head>
-        <body>
-          <div class="WordSection1">
-            <!-- Header table -->
-            <table width="100%" style="border:none; width:100%; margin-bottom:2pt;">
-              <tr>
-                <td width="22%" style="border:none; width:22%;">&nbsp;</td>
-                <td width="56%" style="border:none; width:56%; text-align:center; vertical-align:top;">
-                  <div style="font-size:18pt; font-weight:bold; letter-spacing:2pt; text-decoration:underline; line-height:1.2;">${org ? escapeHtml(org) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</div>
-                  <div style="font-size:17pt; font-weight:bold; letter-spacing:4pt; text-decoration:underline; line-height:1.2; margin-top:2pt;">粘貼憑證用紙</div>
-                </td>
-                <td width="22%" style="border:none; width:22%; vertical-align:top; text-align:right;">
-                  <table width="100%" style="width:100%; border-collapse:collapse;">
-                    <tr><td style="border:1px solid #000; text-align:center; font-size:9pt; padding:1.5pt;">零用金付訖<br/>年 &nbsp; 月 &nbsp; 日</td></tr>
-                    <tr><td style="border:1px solid #000; height:16pt;">&nbsp;</td></tr>
-                  </table>
-                </td>
-              </tr>
-            </table>
-
-            <div style="font-size:10.5pt; margin:3pt 0 2pt 2pt;">
-              &nbsp;&nbsp;年 &nbsp; 月 &nbsp; 日（付款憑單、支出傳票）第 &nbsp;&nbsp;&nbsp; 號 &nbsp; 憑證共 &nbsp; 張
-            </div>
-
-            <!-- Main Voucher Table -->
-            <table width="100%">
-              <tr style="height:18pt;">
-                <th width="11%" rowspan="2" style="width:11%; border:1px solid #000; font-size:10.5pt; text-align:center;">憑證編號</th>
-                <th width="31%" rowspan="2" style="width:31%; border:1px solid #000; font-size:11pt; text-align:center;">預 &nbsp; 算 &nbsp; 科 &nbsp; 目</th>
-                <th width="32%" colspan="9" style="width:32%; border:1px solid #000; font-size:11pt; text-align:center;">金 &nbsp;&nbsp;&nbsp;&nbsp; 額</th>
-                <th width="26%" rowspan="2" style="width:26%; border:1px solid #000; font-size:11pt; text-align:center;">用 途 說 明</th>
-              </tr>
-              <tr style="height:22pt;">
-                <th width="3.55%" style="width:3.55%; border:1px solid #000; font-size:8pt; text-align:center;">億</th>
-                <th width="3.55%" style="width:3.55%; border:1px solid #000; font-size:7.5pt; text-align:center;">千<br/>萬</th>
-                <th width="3.55%" style="width:3.55%; border:1px solid #000; font-size:7.5pt; text-align:center;">百<br/>萬</th>
-                <th width="3.55%" style="width:3.55%; border:1px solid #000; font-size:7.5pt; text-align:center;">十<br/>萬</th>
-                <th width="3.55%" style="width:3.55%; border:1px solid #000; font-size:8pt; text-align:center;">萬</th>
-                <th width="3.55%" style="width:3.55%; border:1px solid #000; font-size:8pt; text-align:center;">千</th>
-                <th width="3.55%" style="width:3.55%; border:1px solid #000; font-size:8pt; text-align:center;">百</th>
-                <th width="3.55%" style="width:3.55%; border:1px solid #000; font-size:8pt; text-align:center;">十</th>
-                <th width="3.55%" style="width:3.55%; border:1px solid #000; font-size:8pt; text-align:center;">元</th>
-              </tr>
-              <tr style="height:78pt;">
-                <td width="11%" style="width:11%; border:1px solid #000; text-align:center; font-size:11pt;">第 &nbsp; 號</td>
-                <td width="31%" style="width:31%; border:1px solid #000; font-size:10.5pt; line-height:1.85; padding:3pt 5pt;">
-                  業務計畫：_________________<br/>
-                  工作計畫：_________________<br/>
-                  用途別：___________________
-                </td>
-                ${digits.map(d => `<td width="3.55%" style="width:3.55%; border:1px solid #000; text-align:center; font-size:12.5pt; font-weight:bold;">${d || '&nbsp;'}</td>`).join('')}
-                <td width="26%" valign="top" style="width:26%; border:1px solid #000; font-size:10.5pt; padding:4pt; line-height:1.4;">${escapeHtml(purposeTop)}</td>
-              </tr>
-            </table>
-
-            <div style="height:5pt; font-size:5pt; line-height:5pt;">&nbsp;</div>
-
-            <!-- Top Signature Table (Explicit cell widths for Word!) -->
-            <table width="100%">
-              <tr style="height:19pt;">
-                <th width="26%" colspan="2" style="width:26%; border:1px solid #000; font-size:10.5pt; text-align:center; background:#fff;">經 辦 單 位</th>
-                <td width="7%" rowspan="3" style="width:7%; border:1px solid #000; text-align:center; font-size:9.5pt; vertical-align:middle;">保<br/>管</td>
-                <td width="20%" rowspan="3" style="width:20%; border:1px solid #000;">&nbsp;</td>
-                <th width="27%" colspan="2" style="width:27%; border:1px solid #000; font-size:10.5pt; text-align:center; background:#fff;">會 &nbsp; 計 &nbsp; 室</th>
-                <th width="20%" style="width:20%; border:1px solid #000; font-size:10.5pt; text-align:center; background:#fff;">校 &nbsp;&nbsp; 長</th>
-              </tr>
-              <tr style="height:19pt;">
-                <td width="7%" rowspan="3" style="width:7%; border:1px solid #000; text-align:center; font-size:10pt;">經手<br/>人</td>
-                <td width="19%" rowspan="3" style="width:19%; border:1px solid #000;">&nbsp;</td>
-                <td width="7%" rowspan="3" style="width:7%; border:1px solid #000; text-align:center; font-size:10pt;">審核</td>
-                <td width="20%" rowspan="3" style="width:20%; border:1px solid #000;">&nbsp;</td>
-                <td width="20%" rowspan="6" style="width:20%; border:1px solid #000;">&nbsp;</td>
-              </tr>
-              <tr style="height:19pt;"></tr>
-              <tr style="height:19pt;">
-                <td width="7%" rowspan="2" style="width:7%; border:1px solid #000; text-align:center; font-size:9.5pt;">財務<br/>登記</td>
-                <td width="20%" rowspan="2" style="width:20%; border:1px solid #000;">&nbsp;</td>
-              </tr>
-              <tr style="height:19pt;">
-                <td width="7%" rowspan="3" style="width:7%; border:1px solid #000; text-align:center; font-size:10pt;">總務<br/>主任</td>
-                <td width="19%" rowspan="3" style="width:19%; border:1px solid #000;">&nbsp;</td>
-                <td width="7%" rowspan="3" style="width:7%; border:1px solid #000; text-align:center; font-size:10pt;">主任</td>
-                <td width="20%" rowspan="3" style="width:20%; border:1px solid #000;">&nbsp;</td>
-              </tr>
-              <tr style="height:19pt;">
-                <td width="7%" rowspan="2" style="width:7%; border:1px solid #000; text-align:center; font-size:9.5pt;">驗收<br/>或<br/>證明</td>
-                <td width="20%" rowspan="2" style="width:20%; border:1px solid #000;">&nbsp;</td>
-              </tr>
-              <tr style="height:19pt;"></tr>
-            </table>
-
-            <div style="border-top:1px dashed #000; text-align:center; font-size:9.5pt; letter-spacing:4pt; margin-top:5pt; padding-top:2pt;">
-              憑 &nbsp; 證 &nbsp; 粘 &nbsp; 貼 &nbsp; 線
-            </div>
-            <table width="100%" style="border:none; width:100%; margin:1pt 0 7pt 0;">
-              <tr>
-                <td width="45%" style="border:none; font-size:9.5pt; width:45%;">請優先採購環保標章產品</td>
-                <td width="55%" style="border:none; font-size:9.5pt; width:55%;">(請經手人於憑證粘貼處背面加蓋齊縫章)</td>
-              </tr>
-            </table>
-
-            <!-- Bottom: 請購（修）單 -->
-            <div style="text-align:center; font-size:16.5pt; font-weight:bold; letter-spacing:4pt; text-decoration:underline; margin-bottom:1pt;">
-              請購（修）單
-            </div>
-            <div style="text-align:center; font-size:11pt; margin-bottom:3pt;">
-              填單日期 ${escapeHtml(rocDateText)}
-            </div>
-
-            <table width="100%">
-              <tr style="height:18pt;">
-                <th width="24%" rowspan="2" style="width:24%; border:1px solid #000; font-size:10.5pt; text-align:center;">品 &nbsp; 名</th>
-                <th width="12%" rowspan="2" style="width:12%; border:1px solid #000; font-size:10.5pt; text-align:center;">規 &nbsp; 格</th>
-                <th width="7%" rowspan="2" style="width:7%; border:1px solid #000; font-size:10pt; text-align:center;">單<br/>位</th>
-                <th width="8%" rowspan="2" style="width:8%; border:1px solid #000; font-size:10pt; text-align:center;">數<br/>量</th>
-                <th width="22%" colspan="2" style="width:22%; border:1px solid #000; font-size:10.5pt; text-align:center;">估（詢）價</th>
-                <th width="27%" rowspan="2" style="width:27%; border:1px solid #000; font-size:10.5pt; text-align:center;">用 途 說 明</th>
-              </tr>
-              <tr style="height:18pt;">
-                <th width="10%" style="width:10%; border:1px solid #000; font-size:10pt; text-align:center;">單 &nbsp; 價</th>
-                <th width="12%" style="width:12%; border:1px solid #000; font-size:10pt; text-align:center;">總 &nbsp; 價</th>
-              </tr>
-              ${itemRowsHtml.join('')}
-              <tr style="height:22pt;">
-                <td colspan="5" style="border:1px solid #000; text-align:center; font-weight:bold; letter-spacing:8pt; font-size:11pt;">合計</td>
-                <td width="12%" style="width:12%; border:1px solid #000; text-align:right; font-weight:bold; font-size:11pt;">${effAmt > 0 ? effAmt.toLocaleString('zh-TW') : '&nbsp;'}</td>
-              </tr>
-            </table>
-
-            <div style="height:5pt; font-size:5pt; line-height:5pt;">&nbsp;</div>
-
-            <!-- Bottom Signature Table (Explicit cell widths for Word!) -->
-            <table width="100%">
-              <tr style="height:19pt;">
-                <th width="26%" colspan="2" style="width:26%; border:1px solid #000; font-size:10.5pt; text-align:center;">請 購 單 位</th>
-                <th width="26%" colspan="2" style="width:26%; border:1px solid #000; font-size:10.5pt; text-align:center;">經 辦 單 位</th>
-                <th width="26%" colspan="2" style="width:26%; border:1px solid #000; font-size:10.5pt; text-align:center;">會 &nbsp; 計 &nbsp; 室</th>
-                <th width="22%" style="width:22%; border:1px solid #000; font-size:10.5pt; text-align:center;">校 &nbsp;&nbsp; 長</th>
-              </tr>
-              <tr style="height:31pt;">
-                <td width="7%" style="width:7%; border:1px solid #000; text-align:center; font-size:9.5pt;">請購<br/>人</td>
-                <td width="19%" style="width:19%; border:1px solid #000;">&nbsp;</td>
-                <td width="7%" rowspan="2" style="width:7%; border:1px solid #000; text-align:center; font-size:10pt;">經手<br/>人</td>
-                <td width="19%" rowspan="2" style="width:19%; border:1px solid #000;">&nbsp;</td>
-                <td width="7%" rowspan="2" style="width:7%; border:1px solid #000; text-align:center; font-size:10pt;">審核</td>
-                <td width="19%" rowspan="2" style="width:19%; border:1px solid #000;">&nbsp;</td>
-                <td width="22%" rowspan="3" style="width:22%; border:1px solid #000;">&nbsp;</td>
-              </tr>
-              <tr style="height:31pt;">
-                <td width="7%" style="width:7%; border:1px solid #000; text-align:center; font-size:9.5pt;">單位<br/>主管</td>
-                <td width="19%" style="width:19%; border:1px solid #000;">&nbsp;</td>
-              </tr>
-              <tr style="height:40pt;">
-                <td width="7%" style="width:7%; border:1px solid #000; text-align:center; font-size:9.5pt;">經費<br/>來源</td>
-                <td width="19%" style="width:19%; border:1px solid #000; font-size:9pt; line-height:1.35; padding:2pt 3pt;">${escapeHtml(fundingLabel)}<br/>需用日期： &nbsp; 月 &nbsp; 日</td>
-                <td width="7%" style="width:7%; border:1px solid #000; text-align:center; font-size:10pt;">總務<br/>主任</td>
-                <td width="19%" style="width:19%; border:1px solid #000;">&nbsp;</td>
-                <td width="7%" style="width:7%; border:1px solid #000; text-align:center; font-size:10pt;">主任</td>
-                <td width="19%" style="width:19%; border:1px solid #000;">&nbsp;</td>
-              </tr>
-            </table>
-
-            <div style="font-size:9.5pt; font-weight:bold; margin-top:4pt;">
-              【已於 &nbsp; 年 &nbsp; 月 &nbsp; 日查詢政府電子採購網非屬拒絕往來戶---查詢結果無符合條件資料】
-            </div>
-          </div>
-        </body>
-        </html>
-      `;
-
-      const blob = new Blob(['\uFEFF' + wordDoc], { type: 'application/msword;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      const fnameItem = sanitizeFilenamePart(c.item, '修繕請購');
-      const fnameVendor = sanitizeFilenamePart(c.vendor, '');
-      a.download = `${toROCCompact(c.date)}_粘貼憑證_${fnameVendor}${fnameItem}.doc`;
-      a.click();
-      showToast('📄 已下載 Word 檔（單頁 A4 滿版，可直接列印）');
+      renderPrintSheet();
+      const clone = document.getElementById('a4-sheet').cloneNode(true);
+      clone.querySelectorAll('.no-print').forEach(el => el.remove());
+      const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"/><style>body{font-family:"仿宋","FangSong","DFKai-SB",serif;}table{border-collapse:collapse;width:100%;}th,td{border:1px solid #000;padding:4px;font-size:11pt;}</style></head><body>${clone.innerHTML}</body></html>`;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF'+html], {type:'application/msword;charset=utf-8'}));
+      a.download = `${toROCCompact(currentCase.date)}_粘貼憑證_${sanitizeFilenamePart(currentCase.item,'請購')}.doc`; a.click();
     }
-
-    /* ==================== HISTORY ==================== */
-    function setFilter(type, val) {
-      if (type === 'src') {
-        filterSrc = val;
-        document.querySelectorAll('[data-fsrc]').forEach(b => b.classList.toggle('active', b.dataset.fsrc === val));
-      } else {
-        filterCat = val;
-        document.querySelectorAll('[data-fcat]').forEach(b => b.classList.toggle('active', b.dataset.fcat === val));
-      }
+    function setFilter(t, v) {
+      if (t==='src') { filterSrc=v; document.querySelectorAll('[data-fsrc]').forEach(b=>b.classList.toggle('active', b.dataset.fsrc===v)); }
+      else { filterCat=v; document.querySelectorAll('[data-fcat]').forEach(b=>b.classList.toggle('active', b.dataset.fcat===v)); }
       renderHistory();
     }
-
     function renderHistory() {
-      const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
-      const wrap = document.getElementById('history-list');
-      const filtered = cases.filter(c => {
-        if (filterSrc !== 'all' && c.source !== filterSrc) return false;
-        if (filterCat !== 'all' && c.category !== filterCat) return false;
-        if (q) {
-          const blob = [c.date, toROCDate(c.date), c.location, c.item, c.vendor, c.reason, c.notes, c.invoiceNumber].join(' ').toLowerCase();
-          if (!blob.includes(q)) return false;
-        }
-        return true;
-      });
-
-      if (!filtered.length) {
-        wrap.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted); padding:28px;">找不到符合條件的紀錄</div>`;
-        return;
-      }
-
-      wrap.innerHTML = filtered.map(c => {
-        const eff = getCaseEffectiveAmount(c);
-        const hasInv = Number(c.invoiceAmount) > 0;
-        const photoCount = (c.photos || []).filter(p => p.dataUrl || p.driveFileId).length;
-        return `
-          <div class="history-item">
-            <div style="margin-bottom:6px;">
-              <span class="badge ${c.source === 'grant' ? 'badge-grant' : 'badge-school'}">${c.source === 'grant' ? '場地獎勵金' : '一般校內經費'}</span>
-              <span class="badge ${c.category === 'capital' ? 'badge-cap' : 'badge-cur'}">${c.category === 'capital' ? '資本門' : '經常門'}</span>
-              <span style="font-size:0.84em; color:var(--text-muted); font-weight:700;">${escapeHtml(toROCDate(c.date))}</span>
-            </div>
-            <div style="font-size:1.08em; font-weight:800; margin-bottom:4px;">${escapeHtml(c.item || '未命名案件')}</div>
-            <div style="font-size:0.88em; color:var(--text-muted); margin-bottom:8px;">
-              地點：${escapeHtml(c.location || '未填')} ｜ 廠商：${escapeHtml(c.vendor || '未填')} ｜ 照片：${photoCount} 張<br/>
-              金額：<strong style="color:var(--text);">${formatMoney(eff)}</strong>（${hasInv ? '發票實支' : '估價預扣'}）${c.invoiceNumber ? ' ｜ 發票：' + escapeHtml(c.invoiceNumber) : ''}
-            </div>
-            <div class="btn-group">
-              <button type="button" class="btn btn-blue btn-sm" onclick="loadCaseById('${c.id}', 'case')">✏️ 載入編輯</button>
-              <button type="button" class="btn btn-rose btn-sm" onclick="loadCaseById('${c.id}', 'print')">🖨️ 單頁輸出</button>
-              <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteCaseById('${c.id}')">🗑️ 刪除</button>
-            </div>
-          </div>
-        `;
-      }).join('');
+      const q = (document.getElementById('search-input').value||'').toLowerCase();
+      const list = cases.filter(c => (filterSrc==='all'||c.source===filterSrc) && (filterCat==='all'||c.category===filterCat) && (!q || [c.item,c.vendor,c.location,c.purposeTop,c.purposeBottom,getPolicyTagText(c)].join(' ').toLowerCase().includes(q)));
+      document.getElementById('history-list').innerHTML = list.length ? list.map(c => `<div class="history-item">
+        <div style="margin-bottom:6px;">
+          <span class="badge ${c.source==='grant'?'badge-grant':'badge-school'}">${c.source==='grant'?'幼兒園獎勵金':'一般校內經費'}</span>
+          <span class="badge ${c.mode==='handle'?'badge-handle':c.mode==='direct'?'badge-direct':'badge-school'}">${c.mode==='handle'?'經手新增':c.mode==='direct'?'直接核銷':'主辦'}</span>
+          ${c.priorityBuy?'<span class="badge badge-grant">優先採購</span>':''}
+          ${c.greenBuy?'<span class="badge badge-direct">綠色採購</span>':''}
+        </div>
+        <strong>${escapeHtml(c.item||'未命名')}</strong>｜${escapeHtml(c.vendor||'')}｜${formatMoney(getCaseEffectiveAmount(c))}
+        <div class="btn-group" style="margin-top:8px;">
+          <button type="button" class="btn btn-blue btn-sm" onclick="loadCaseById('${c.id}','case')">✏️ 編輯</button>
+          <button type="button" class="btn btn-rose btn-sm" onclick="loadCaseById('${c.id}','print')">🖨️ 輸出</button>
+        </div>
+      </div>`).join('') : '<div class="card">尚無符合條件紀錄</div>';
     }
-
-    function loadCaseById(id, targetTab) {
-      const found = cases.find(c => c.id === id);
-      if (!found) return;
-      currentCase = JSON.parse(JSON.stringify(found));
-      currentCase.isNew = false;
-      populateFormFromCase();
-      switchTab(targetTab);
-      showToast('已載入案件：' + (currentCase.item || ''));
-      fetchCasePhotosFromCloud(currentCase, targetTab);
+    function loadCaseById(id, tab) { const f = cases.find(c => c.id === id); if (!f) return; currentCase = JSON.parse(JSON.stringify(f)); currentCase.isNew = false; populateFormFromCase(); switchTab(tab); }
+    function getCloudUrl() { return (localStorage.getItem(CLOUD_URL_KEY)||'').trim(); }
+    function updateCloudUI() { const u = getCloudUrl(); document.getElementById('cloud-url-input').value = u; document.getElementById('cloud-status-badge').textContent = u ? '已連線設定' : '未設定'; }
+    async function cloudPost(p) { const r = await fetch(getCloudUrl(), { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(Object.assign({token:LOCK_SHA256},p)) }); return r.json(); }
+    async function saveAndTestCloudUrl() { const u = document.getElementById('cloud-url-input').value.trim(); localStorage.setItem(CLOUD_URL_KEY, u); updateCloudUI(); const res = await cloudPost({action:'ping'}); showToast(res&&res.ok?`連線成功（${res.count}筆）`:'連線失敗'); }
+    function clearCloudUrl() { localStorage.removeItem(CLOUD_URL_KEY); updateCloudUI(); }
+    async function pushSingleCaseToCloud(c) { try { const r = await cloudPost({action:'save',caseData:c}); return !!(r&&r.ok); } catch (e) { return false; } }
+    async function pushAllLocalToCloud() { let ok=0; for (const c of cases) if (await pushSingleCaseToCloud(c)) ok++; showToast(`已上傳 ${ok}/${cases.length} 筆`); }
+    async function pullFromCloud(silent=false) {
+      if (!getCloudUrl()) { if (!silent) openSettings(); return; }
+      try { const r = await cloudPost({action:'list'}); if (r&&r.ok&&Array.isArray(r.cases)){ cases=r.cases; persistCases(); renderHistory(); renderBudget(); if(!silent)showToast(`已同步 ${cases.length} 筆`); } } catch(e){ if(!silent)showToast('同步失敗'); }
     }
-
-    function deleteCaseById(id) {
-      if (!confirm('確定要刪除這筆紀錄嗎？刪除後無法復原（建議先備份）。')) return;
-      cases = cases.filter(c => c.id !== id);
-      persistCases();
-      renderHistory();
-      if (getCloudUrl() && navigator.onLine) {
-        cloudPost({ action: 'delete', id: id }).then(res => {
-          if (res && res.ok) showToast('☁️ 已同步刪除雲端案件');
-        }).catch(() => {});
-      } else {
-        showToast('已刪除本機案件');
-      }
-    }
-
-    /* ==================== GOOGLE CLOUD SYNC ==================== */
-    function getCloudUrl() {
-      return (localStorage.getItem(CLOUD_URL_KEY) || '').trim();
-    }
-
-    function updateCloudUI() {
-      const url = getCloudUrl();
-      const hdrBtn = document.getElementById('hdr-sync-btn');
-      const badge = document.getElementById('cloud-status-badge');
-      const inp = document.getElementById('cloud-url-input');
-      if (hdrBtn) hdrBtn.style.display = url ? 'inline-flex' : 'none';
-      if (badge) {
-        badge.textContent = url ? '已連線設定' : '未設定';
-        badge.style.background = url ? 'var(--green-soft)' : 'var(--blue-soft)';
-        badge.style.color = url ? 'var(--green-dark)' : 'var(--blue-dark)';
-      }
-      if (inp && document.activeElement !== inp) inp.value = url;
-      const gKey = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
-      const gBadge = document.getElementById('gemini-key-badge');
-      const gInp = document.getElementById('gemini-api-key-input');
-      if (gBadge) {
-        gBadge.textContent = gKey ? '已設定' : '未設定';
-        gBadge.style.background = gKey ? 'var(--green-soft)' : 'var(--blue-soft)';
-        gBadge.style.color = gKey ? 'var(--green-dark)' : 'var(--blue-dark)';
-      }
-      if (gInp && document.activeElement !== gInp) gInp.value = gKey;
-    }
-
-    async function cloudPost(payload) {
-      const url = getCloudUrl();
-      if (!url) throw new Error('尚未設定雲端網址');
-      const body = Object.assign({ token: LOCK_SHA256 }, payload);
-      const resp = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(body)
-      });
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      return await resp.json();
-    }
-
-    async function saveAndTestCloudUrl() {
-      const inp = document.getElementById('cloud-url-input');
-      const url = (inp.value || '').trim();
-      if (!url || !url.startsWith('https://script.google.com/')) {
-        showToast('❌ 請貼上正確的 Google Apps Script 網址（https://script.google.com/...）');
-        return;
-      }
-      localStorage.setItem(CLOUD_URL_KEY, url);
-      const gKeyInp = document.getElementById('gemini-api-key-input');
-      if (gKeyInp) {
-        const gKey = (gKeyInp.value || '').trim();
-        if (gKey) localStorage.setItem(GEMINI_KEY_STORAGE, gKey);
-        else localStorage.removeItem(GEMINI_KEY_STORAGE);
-      }
-      updateCloudUI();
-      showToast('🔄 正在測試 Google 雲端連線...');
-      try {
-        const res = await cloudPost({ action: 'ping' });
-        if (res && res.ok) {
-          showToast(`✅ 雲端連線成功！目前試算表內有 ${res.count} 筆案件`);
-          if (res.count > 0) await pullFromCloud(false);
-        } else {
-          showToast('❌ 連線失敗：' + (res && res.error ? res.error : '請確認部署權限為「所有人」'));
-        }
-      } catch (err) {
-        showToast('❌ 無法連線，請檢查網址與網路狀態');
-      }
-    }
-
-    function clearCloudUrl() {
-      if (!confirm('確定要解除雲端同步嗎？（不會刪除本機或試算表內的資料）')) return;
-      localStorage.removeItem(CLOUD_URL_KEY);
-      document.getElementById('cloud-url-input').value = '';
-      updateCloudUI();
-      showToast('已切換回純本機離線模式');
-    }
-
-    async function pushSingleCaseToCloud(caseObj) {
-      try {
-        const res = await cloudPost({ action: 'save', caseData: caseObj });
-        if (res && res.ok && res.savedCase) {
-          // Record returned driveFileIds back into local copy while keeping dataUrls
-          const sc = res.savedCase;
-          const localIdx = cases.findIndex(x => x.id === sc.id);
-          if (localIdx >= 0) {
-            if (sc.quotePhotoId) cases[localIdx].quotePhotoId = sc.quotePhotoId;
-            if (sc.invoicePhotoId) cases[localIdx].invoicePhotoId = sc.invoicePhotoId;
-            if (Array.isArray(sc.photos) && Array.isArray(cases[localIdx].photos)) {
-              sc.photos.forEach((sp, i) => {
-                if (cases[localIdx].photos[i] && sp.driveFileId) {
-                  cases[localIdx].photos[i].driveFileId = sp.driveFileId;
-                }
-              });
-            }
-            persistCases();
-          }
-          if (currentCase && currentCase.id === sc.id) {
-            if (sc.quotePhotoId) currentCase.quotePhotoId = sc.quotePhotoId;
-            if (sc.invoicePhotoId) currentCase.invoicePhotoId = sc.invoicePhotoId;
-            if (Array.isArray(sc.photos) && Array.isArray(currentCase.photos)) {
-              sc.photos.forEach((sp, i) => {
-                if (currentCase.photos[i] && sp.driveFileId) {
-                  currentCase.photos[i].driveFileId = sp.driveFileId;
-                }
-              });
-            }
-          }
-          return true;
-        }
-      } catch (e) {}
-      return false;
-    }
-
-    async function pushAllLocalToCloud() {
-      if (!getCloudUrl()) {
-        showToast('請先貼上並儲存 Google 雲端同步網址');
-        return;
-      }
-      const list = cases.filter(c => c.id !== 'sample-1' && c.id !== 'sample-2');
-      if (!list.length) {
-        showToast('本機目前沒有需要上傳的自建案件');
-        return;
-      }
-      if (!confirm(`確定要把本機的 ${list.length} 筆案件（含照片）全部上傳到 Google 雲端嗎？`)) return;
-      let okCount = 0;
-      for (let i = 0; i < list.length; i++) {
-        showToast(`☁️ 正在上傳第 ${i + 1} / ${list.length} 筆...`);
-        const ok = await pushSingleCaseToCloud(list[i]);
-        if (ok) okCount++;
-      }
-      showToast(`✅ 上傳完成！成功同步 ${okCount} / ${list.length} 筆案件`);
-    }
-
-    async function pullFromCloud(silent = false) {
-      if (!getCloudUrl()) {
-        if (!silent) showToast('請先到「☁️ 雲端／備份」設定同步網址');
-        return;
-      }
-      if (!navigator.onLine) {
-        if (!silent) showToast('目前離線中，無法從雲端拉取');
-        return;
-      }
-      if (!silent) showToast('🔄 正在從 Google 雲端同步最新案件...');
-      try {
-        const res = await cloudPost({ action: 'list' });
-        if (!res || !res.ok || !Array.isArray(res.cases)) {
-          if (!silent) showToast('❌ 同步失敗：' + (res && res.error ? res.error : '未知錯誤'));
-          return;
-        }
-        const cloudCases = res.cases;
-        if (cloudCases.length === 0) {
-          if (!silent) showToast('雲端目前沒有案件，可按「本機案件上傳雲端」');
-          return;
-        }
-        // Merge: preserve locally cached photo dataUrls when driveFileId matches
-        const localMap = {};
-        cases.forEach(lc => { localMap[lc.id] = lc; });
-        const merged = cloudCases.map(cc => {
-          const lc = localMap[cc.id];
-          if (lc) {
-            if (!cc.quotePhoto && cc.quotePhotoId && lc.quotePhotoId === cc.quotePhotoId && lc.quotePhoto) {
-              cc.quotePhoto = lc.quotePhoto;
-            }
-            if (!cc.invoicePhoto && cc.invoicePhotoId && lc.invoicePhotoId === cc.invoicePhotoId && lc.invoicePhoto) {
-              cc.invoicePhoto = lc.invoicePhoto;
-            }
-            if (Array.isArray(cc.photos) && Array.isArray(lc.photos)) {
-              const lpByFid = {};
-              lc.photos.forEach(p => { if (p.driveFileId && p.dataUrl) lpByFid[p.driveFileId] = p.dataUrl; });
-              cc.photos.forEach(p => {
-                if (!p.dataUrl && p.driveFileId && lpByFid[p.driveFileId]) p.dataUrl = lpByFid[p.driveFileId];
-              });
-            }
-          }
-          return cc;
-        });
-        cases = merged;
-        persistCases();
-        renderHistory();
-        renderBudget();
-        if (!silent) showToast(`☁️ 同步完成！已載入 ${cases.length} 筆最新案件`);
-      } catch (err) {
-        if (!silent) showToast('❌ 雲端同步失敗，請稍後再試');
-      }
-    }
-
-    async function fetchCasePhotosFromCloud(c, targetTab) {
-      if (!getCloudUrl() || !navigator.onLine || !c) return;
-      const needIds = [];
-      if (c.quotePhotoId && !c.quotePhoto) needIds.push(c.quotePhotoId);
-      if (c.invoicePhotoId && !c.invoicePhoto) needIds.push(c.invoicePhotoId);
-      (c.photos || []).forEach(p => {
-        if (p.driveFileId && !p.dataUrl) needIds.push(p.driveFileId);
-      });
-      if (!needIds.length) return;
-      showToast('🖼️ 正在從雲端載入此案照片...');
-      try {
-        const res = await cloudPost({ action: 'getPhotos', fileIds: needIds });
-        if (res && res.ok && res.photos) {
-          const map = res.photos;
-          if (c.quotePhotoId && map[c.quotePhotoId]) c.quotePhoto = map[c.quotePhotoId];
-          if (c.invoicePhotoId && map[c.invoicePhotoId]) c.invoicePhoto = map[c.invoicePhotoId];
-          (c.photos || []).forEach(p => {
-            if (p.driveFileId && map[p.driveFileId]) p.dataUrl = map[p.driveFileId];
-          });
-          if (currentCase && currentCase.id === c.id) {
-            renderDocPreview('quote', currentCase.quotePhoto);
-            renderDocPreview('invoice', currentCase.invoicePhoto);
-            renderPhotoList();
-            if (targetTab === 'print') renderPrintSheet();
-          }
-          showToast('✅ 雲端照片已載入完成');
-        }
-      } catch (e) {}
-    }
-
-
-    /* ==================== QUOTE OCR TO VOUCHER ==================== */
-    let pendingOcrItems = [];
-
-    function setQuoteOcrStatus(msg, type = 'info') {
-      const el = document.getElementById('quote-ocr-status');
-      if (!el) return;
-      el.className = 'alert alert-' + type;
-      el.textContent = msg;
-      el.style.display = msg ? 'flex' : 'none';
-    }
-
-    function openOcrModal() {
-      document.getElementById('ocr-modal').classList.add('open');
-    }
-
-    function closeOcrModal() {
-      document.getElementById('ocr-modal').classList.remove('open');
-    }
-
-    function parseLinesToItems(text) {
-      const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const parsed = [];
-      for (const line of lines) {
-        const clean = line.replace(/^[-*•\d.、]+\s*/, '');
-        const parts = clean.split(/[,，|\t]+/).map(s => s.trim()).filter(Boolean);
-        if (parts.length >= 3) {
-          const qty = Number(parts[1].replace(/[^\d.]/g, '')) || 1;
-          const price = Number(parts[2].replace(/[^\d.]/g, '')) || 0;
-          parsed.push({ name: parts[0], qty, price });
-        } else if (parts.length === 2) {
-          const price = Number(parts[1].replace(/[^\d.]/g, '')) || 0;
-          parsed.push({ name: parts[0], qty: 1, price });
-        } else if (parts.length === 1) {
-          parsed.push({ name: parts[0], qty: 1, price: 0 });
-        }
-      }
-      return parsed;
-    }
-
-    async function recognizeQuoteToVoucher() {
-      syncCurrentCase();
-      const dataUrl = currentCase.quotePhoto || '';
-      const apiKey = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
-
-      if (!dataUrl) {
-        showToast('請先拍照或從相簿選擇「估價單」照片');
-        return;
-      }
-
-      if (!apiKey) {
-        setQuoteOcrStatus('尚未設定 Gemini API Key：已開啟手動核對窗，可貼上估價單文字或直接填寫後帶入黏貼憑證。', 'warn');
-        document.getElementById('ocr-vendor-input').value = currentCase.vendor || '';
-        document.getElementById('ocr-item-input').value = currentCase.item || '';
-        document.getElementById('ocr-amount-input').value = currentCase.invoiceAmount || '';
-        document.getElementById('ocr-raw-text').value = (currentCase.items || [])
-          .filter(it => it.name || it.price)
-          .map(it => `${it.name || ''}, ${it.qty || 1}, ${it.price || 0}`)
-          .join('\n');
-        pendingOcrItems = [];
-        openOcrModal();
-        return;
-      }
-
-      if (!navigator.onLine) {
-        showToast('目前離線中，無法呼叫 AI 辨識估價單');
-        return;
-      }
-
-      const btn = document.getElementById('btn-ocr-quote');
-      if (btn) btn.disabled = true;
-      setQuoteOcrStatus('🔍 正在辨識估價單文字與明細，請稍候...', 'info');
-
-      try {
-        const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
-        if (!match) throw new Error('圖片格式無效');
-        const mimeType = match[1];
-        const base64Data = match[2];
-
-        const prompt = [
-          '你是台灣學校總務採購助理。請辨識這張估價單圖片，並只回傳純 JSON（不要用 markdown code block），格式如下：',
-          '{"vendor":"廠商名稱","item":"採購或修繕項目簡稱","totalAmount":0,"items":[{"name":"品名規格","qty":1,"price":0}]}',
-          '規則：1. 若有稅額或含稅總價，totalAmount 填含稅合計；2. items 每列盡量拆出 name、qty、price（未稅或單價）；3. 看不清楚的欄位留空字串或 0。'
-        ].join('\n');
-
-        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{
-              parts: [
-                { text: prompt },
-                { inline_data: { mime_type: mimeType, data: base64Data } }
-              ]
-            }]
-          })
-        });
-
-        if (!resp.ok) throw new Error('API HTTP ' + resp.status);
-        const json = await resp.json();
-        const rawText = (((json.candidates || [])[0] || {}).content || {}).parts
-          ? json.candidates[0].content.parts.map(p => p.text || '').join('\n')
-          : '';
-
-        const jsonMatch = rawText.match(/\{[\s\S]*\}/);
-        if (!jsonMatch) throw new Error('無法解析辨識結果');
-        const parsed = JSON.parse(jsonMatch[0]);
-
-        const vendor = String(parsed.vendor || '').trim();
-        const item = String(parsed.item || '').trim();
-        const totalAmount = Number(parsed.totalAmount) || 0;
-        const items = Array.isArray(parsed.items)
-          ? parsed.items.map(it => ({
-              name: String(it.name || '').trim(),
-              qty: Number(it.qty) || 1,
-              price: Number(it.price) || 0
-            })).filter(it => it.name || it.price)
-          : [];
-
-        pendingOcrItems = items;
-        document.getElementById('ocr-vendor-input').value = vendor || currentCase.vendor || '';
-        document.getElementById('ocr-item-input').value = item || currentCase.item || '';
-        document.getElementById('ocr-amount-input').value = totalAmount > 0 ? totalAmount : '';
-        document.getElementById('ocr-raw-text').value = items
-          .map(it => `${it.name}, ${it.qty}, ${it.price}`)
-          .join('\n');
-
-        setQuoteOcrStatus(`✅ 辨識完成（共 ${items.length} 項明細），請核對後按下方按鈕帶入黏貼憑證。`, 'info');
-        openOcrModal();
-      } catch (err) {
-        setQuoteOcrStatus('⚠️ 自動辨識失敗（' + (err && err.message ? err.message : '網路或金鑰問題') + '），可改用下方手動貼上帶入。', 'warn');
-        document.getElementById('ocr-vendor-input').value = currentCase.vendor || '';
-        document.getElementById('ocr-item-input').value = currentCase.item || '';
-        document.getElementById('ocr-amount-input').value = currentCase.invoiceAmount || '';
-        document.getElementById('ocr-raw-text').value = '';
-        openOcrModal();
-      } finally {
-        if (btn) btn.disabled = false;
-      }
-    }
-
-    function applyOcrToVoucher(goPrint) {
-      const vendor = (document.getElementById('ocr-vendor-input').value || '').trim();
-      const item = (document.getElementById('ocr-item-input').value || '').trim();
-      const rawText = document.getElementById('ocr-raw-text').value || '';
-      const parsedItems = parseLinesToItems(rawText);
-
-      if (vendor) currentCase.vendor = vendor;
-      if (item) currentCase.item = item;
-      if (parsedItems.length > 0) {
-        currentCase.items = parsedItems;
-      }
-
-      populateFormFromCase();
-      closeOcrModal();
-      setQuoteOcrStatus('✅ 已將估價單明細帶入請購明細與黏貼憑證！', 'info');
-      showToast('✅ 已帶入黏貼憑證，請再核對金額');
-
-      if (goPrint) {
-        setOutputMode('voucher');
-        switchTab('print');
-      }
-    }
-
-    /* ==================== SETTINGS & BACKUP ==================== */
-    function openSettings() {
-      updateCloudUI();
-      document.getElementById('settings-modal').classList.add('open');
-    }
-    function closeSettings() {
-      document.getElementById('settings-modal').classList.remove('open');
-    }
-
-    function exportBackupJSON() {
-      const payload = { version: 2, exportedAt: new Date().toISOString(), cases };
-      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `總務小助手_完整備份_${toROCCompact(todayStr())}.json`;
-      a.click();
-      showToast('✅ 完整備份檔已下載');
-    }
-
-    function importBackupJSON(ev) {
-      const file = ev.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const data = JSON.parse(e.target.result);
-          const arr = Array.isArray(data) ? data : data.cases;
-          if (!Array.isArray(arr)) throw new Error('格式不符');
-          if (!confirm(`即將匯入 ${arr.length} 筆案件並覆蓋目前本機資料，確定嗎？`)) return;
-          cases = arr;
-          persistCases();
-          renderHistory();
-          renderBudget();
-          closeSettings();
-          showToast(`✅ 已成功還原 ${cases.length} 筆案件！`);
-        } catch (err) {
-          showToast('❌ 備份檔格式錯誤，無法匯入');
-        }
-      };
-      reader.readAsText(file);
-      ev.target.value = '';
-    }
-
-    /* Escape helpers */
-    function escapeHtml(s) {
-      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-    function escapeAttr(s) {
-      return escapeHtml(s).replace(/'/g, '&#39;');
-    }
+    function openSettings() { updateCloudUI(); document.getElementById('settings-modal').classList.add('open'); }
+    function closeSettings() { document.getElementById('settings-modal').classList.remove('open'); }
+    function exportBackupJSON() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({version:2,cases})],{type:'application/json'})); a.download=`總務小助手_備份_${toROCCompact(todayStr())}.json`; a.click(); }
+    function importBackupJSON(ev) { const f = ev.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = e => { const d = JSON.parse(e.target.result); cases = Array.isArray(d)?d:(d.cases||[]); persistCases(); renderHistory(); renderBudget(); closeSettings(); showToast('已還原'); }; r.readAsText(f); }
+    function escapeHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+    function escapeAttr(s) { return escapeHtml(s).replace(/'/g,'&#39;'); }
   </script>
 </body>
-<!-- ga-helper-v9.1-print-word-fix -->
+<!-- ga-helper-v9.5-complete -->
 </html>
