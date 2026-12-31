@@ -967,13 +967,14 @@
       line-height: 1.35;
     }
 
-    /* Print Styles: Exact Single-Page A4 */
+    /* Print Styles: Exact Single-Page A4 Full-Width */
     @page {
       size: A4 portrait;
-      margin: 0;
+      margin: 6mm 8mm 6mm 8mm;
     }
     @media print {
-      body {
+      html, body {
+        width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
         background: #fff !important;
@@ -986,9 +987,11 @@
         display: block !important;
         margin: 0 !important;
         padding: 0 !important;
+        width: 100% !important;
       }
       .container {
         max-width: none !important;
+        width: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
       }
@@ -997,21 +1000,25 @@
         padding: 0 !important;
         display: block !important;
         border-radius: 0 !important;
+        width: 100% !important;
+        overflow: visible !important;
       }
       .a4-scale-box {
         transform: none !important;
         height: auto !important;
-        width: auto !important;
+        width: 100% !important;
       }
       .a4-sheet {
-        width: 210mm !important;
-        height: 296mm !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
         box-shadow: none !important;
         page-break-after: avoid !important;
         break-after: avoid !important;
+        overflow: visible !important;
       }
       .a4-sheet.fl-mode {
-        padding: 8mm 10mm 7mm 10mm !important;
+        padding: 0 !important;
       }
     }
   </style>
@@ -1064,6 +1071,8 @@
         <div>
           <h1 class="brand-title">總務小助手</h1>
           <div class="brand-sub">
+            <span id="app-version-badge" style="font-weight:800; color:var(--blue-dark); background:var(--blue-soft); padding:1px 7px; border-radius:999px;">v9.2</span>
+            <span id="update-notice-pill" style="display:none; font-weight:800; color:var(--warn); background:var(--warn-soft); border:1px solid #E9C29A; padding:1px 8px; border-radius:999px; cursor:pointer;" onclick="applyAppUpdate()">有新版本</span>
             <span>估價請購・經費控管・單頁輸出</span>
             <span id="net-status" class="net-pill online">● 連線中</span>
           </div>
@@ -1428,6 +1437,21 @@
         </div>
       </div>
 
+      <!-- Version & Update Check Section -->
+      <div class="form-group" style="padding-bottom:12px; border-bottom:1.5px solid var(--border); margin-bottom:14px;">
+        <div class="label-row">
+          <label>系統版本與更新狀態</label>
+          <span id="modal-version-text" style="font-size:0.84em; font-weight:800; color:var(--blue-dark);">v9.2（2026-12-31.2）</span>
+        </div>
+        <div id="update-status-desc" style="font-size:0.8em; color:var(--text-muted); margin:4px 0 8px;">
+          目前使用 v9.2。可隨時檢查 GitHub 是否有較新版本，或一鍵更新。
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn btn-outline btn-sm" onclick="checkForAppUpdate(false)">🔎 檢查更新</button>
+          <button type="button" id="btn-apply-update" class="btn btn-rose btn-sm" style="display:none;" onclick="applyAppUpdate()">⚡ 立即更新至新版</button>
+        </div>
+      </div>
+
       <!-- Offline Backup Section -->
       <div class="form-group" style="margin-bottom:0;">
         <label>本機離線備份與還原（JSON 檔）</label>
@@ -1445,6 +1469,8 @@
 
   <script>
     /* ==================== CONSTANTS & STATE ==================== */
+    const APP_VERSION = 'v9.2';
+    const APP_BUILD = '2026-12-31.2';
     const STORAGE_KEY = 'ga_helper_cases_v2';
     const FONT_STORAGE = 'ga_helper_font_size';
     const CLOUD_URL_KEY = 'ga_helper_cloud_url';
@@ -1494,7 +1520,95 @@
       window.addEventListener('online', updateNetStatus);
       window.addEventListener('offline', updateNetStatus);
       window.addEventListener('resize', scaleA4Preview);
+      renderVersionInfo();
+      if (navigator.onLine) {
+        setTimeout(() => checkForAppUpdate(true), 1200);
+      }
     });
+
+    function parseVersionTuple(v) {
+      const m = String(v || '').match(/v?(\d+)\.(\d+)(?:\.(\d+))?/i);
+      if (!m) return [0, 0, 0];
+      return [Number(m[1]) || 0, Number(m[2]) || 0, Number(m[3]) || 0];
+    }
+
+    function compareVersions(remoteV, localV) {
+      const a = parseVersionTuple(remoteV);
+      const b = parseVersionTuple(localV);
+      for (let i = 0; i < 3; i++) {
+        if (a[i] > b[i]) return 1;
+        if (a[i] < b[i]) return -1;
+      }
+      return 0;
+    }
+
+    function renderVersionInfo() {
+      const badge = document.getElementById('app-version-badge');
+      const modalVer = document.getElementById('modal-version-text');
+      if (badge) badge.textContent = APP_VERSION;
+      if (modalVer) modalVer.textContent = `${APP_VERSION}（${APP_BUILD}）`;
+    }
+
+    async function checkForAppUpdate(silent = false) {
+      const desc = document.getElementById('update-status-desc');
+      const applyBtn = document.getElementById('btn-apply-update');
+      const pill = document.getElementById('update-notice-pill');
+      if (!navigator.onLine) {
+        if (!silent) showToast('目前離線中，無法檢查更新');
+        return;
+      }
+      if (!silent && desc) desc.textContent = '正在檢查 GitHub 最新版本...';
+      try {
+        const res = await fetch(`./index.html?ver_check=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        const verMatch = text.match(/const APP_VERSION = '([^']+)'/);
+        const buildMatch = text.match(/const APP_BUILD = '([^']+)'/);
+        const remoteVer = verMatch ? verMatch[1] : '';
+        const remoteBuild = buildMatch ? buildMatch[1] : '';
+
+        const hasNewer = remoteVer
+          ? (compareVersions(remoteVer, APP_VERSION) > 0 || (remoteVer === APP_VERSION && remoteBuild && remoteBuild !== APP_BUILD))
+          : false;
+
+        if (hasNewer) {
+          if (pill) {
+            pill.textContent = `有新版本 ${remoteVer}`;
+            pill.style.display = 'inline-block';
+          }
+          if (applyBtn) applyBtn.style.display = 'inline-flex';
+          if (desc) desc.textContent = `發現新版本 ${remoteVer}（${remoteBuild}），目前為 ${APP_VERSION}（${APP_BUILD}）。`;
+          if (!silent) showToast(`🆕 發現新版本 ${remoteVer}！`);
+        } else {
+          if (pill) pill.style.display = 'none';
+          if (applyBtn) applyBtn.style.display = 'none';
+          if (desc) desc.textContent = `目前已是最新版本 ${APP_VERSION}（${APP_BUILD}）。`;
+          if (!silent) showToast(`✅ 已是最新版本（${APP_VERSION}）`);
+        }
+      } catch (e) {
+        if (!silent) {
+          if (desc) desc.textContent = `目前為 ${APP_VERSION}（${APP_BUILD}），暫時無法連線檢查。`;
+          showToast('⚠️ 無法檢查更新，請稍後再試');
+        }
+      }
+    }
+
+    async function applyAppUpdate() {
+      showToast('⚡ 正在更新至最新版本...');
+      try {
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map(r => r.update().catch(() => {})));
+        }
+      } catch (e) {}
+      const url = new URL(window.location.href);
+      url.searchParams.set('v', Date.now());
+      window.location.replace(url.toString());
+    }
 
     /* ==================== PASSWORD LOCK ==================== */
     function checkInitialLock() {
@@ -2559,6 +2673,7 @@
 
       const filledItems = (c.items || []).filter(it => (it.name || '').trim() || Number(it.price) > 0);
       const totalRows = Math.max(4, filledItems.length);
+      const rowPt = totalRows > 5 ? 19 : 23;
       const itemRowsHtml = [];
       for (let i = 0; i < totalRows; i++) {
         const it = filledItems[i];
@@ -2566,16 +2681,16 @@
         const price = it ? (Number(it.price) || 0) : '';
         const sub = it ? (qty * price) : '';
         const purposeCell = i === 0
-          ? `<td rowspan="${totalRows + 1}" valign="top" style="border:1px solid #000; padding:4pt 5pt; font-size:11pt; text-align:left;">${escapeHtml(purposeReq)}</td>`
+          ? `<td width="27%" rowspan="${totalRows + 1}" valign="top" style="width:27%; border:1px solid #000; padding:3pt 4pt; font-size:10.5pt; text-align:left;">${escapeHtml(purposeReq)}</td>`
           : '';
         itemRowsHtml.push(`
-          <tr style="height:28pt;">
-            <td style="border:1px solid #000; padding:2pt 4pt; font-size:11pt;">${it ? escapeHtml(it.name || '') : ''}</td>
-            <td style="border:1px solid #000; padding:2pt 4pt; font-size:11pt; text-align:center;">${it ? escapeHtml(it.spec || '') : ''}</td>
-            <td style="border:1px solid #000; padding:2pt 4pt; font-size:11pt; text-align:center;">${it ? escapeHtml(it.unit || '') : ''}</td>
-            <td style="border:1px solid #000; padding:2pt 4pt; font-size:11pt; text-align:center; font-weight:bold;">${it ? qty : ''}</td>
-            <td style="border:1px solid #000; padding:2pt 4pt; font-size:11pt; text-align:right; font-weight:bold;">${it ? price.toLocaleString('zh-TW') : ''}</td>
-            <td style="border:1px solid #000; padding:2pt 4pt; font-size:11pt; text-align:right; font-weight:bold;">${it ? sub.toLocaleString('zh-TW') : ''}</td>
+          <tr style="height:${rowPt}pt;">
+            <td width="24%" style="width:24%; border:1px solid #000; padding:1.5pt 3pt; font-size:10.5pt;">${it ? escapeHtml(it.name || '') : '&nbsp;'}</td>
+            <td width="12%" style="width:12%; border:1px solid #000; padding:1.5pt 3pt; font-size:10.5pt; text-align:center;">${it ? escapeHtml(it.spec || '') : '&nbsp;'}</td>
+            <td width="7%" style="width:7%; border:1px solid #000; padding:1.5pt 2pt; font-size:10.5pt; text-align:center;">${it ? escapeHtml(it.unit || '') : '&nbsp;'}</td>
+            <td width="8%" style="width:8%; border:1px solid #000; padding:1.5pt 2pt; font-size:10.5pt; text-align:center; font-weight:bold;">${it ? qty : '&nbsp;'}</td>
+            <td width="10%" style="width:10%; border:1px solid #000; padding:1.5pt 3pt; font-size:10.5pt; text-align:right; font-weight:bold;">${it ? price.toLocaleString('zh-TW') : '&nbsp;'}</td>
+            <td width="12%" style="width:12%; border:1px solid #000; padding:1.5pt 3pt; font-size:10.5pt; text-align:right; font-weight:bold;">${it ? sub.toLocaleString('zh-TW') : '&nbsp;'}</td>
             ${purposeCell}
           </tr>
         `);
@@ -2591,7 +2706,7 @@
           <style>
             @page WordSection1 {
               size: 210mm 297mm;
-              margin: 8mm 10mm 7mm 10mm;
+              margin: 7mm 9mm 6mm 9mm;
               mso-header-margin: 0mm;
               mso-footer-margin: 0mm;
             }
@@ -2602,206 +2717,177 @@
               margin: 0;
               padding: 0;
             }
-            table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+            p, div { margin: 0; padding: 0; }
+            table { border-collapse: collapse; width: 100%; table-layout: fixed; mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
           </style>
         </head>
         <body>
           <div class="WordSection1">
-            <!-- Header table (zero app name) -->
-            <table style="border:none; width:100%; margin-bottom:2pt;">
+            <!-- Header table -->
+            <table width="100%" style="border:none; width:100%; margin-bottom:2pt;">
               <tr>
-                <td style="border:none; width:22%;"></td>
-                <td style="border:none; width:56%; text-align:center; vertical-align:top;">
-                  <div style="font-size:19pt; font-weight:bold; letter-spacing:2pt; text-decoration:underline; line-height:1.25;">${org ? escapeHtml(org) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</div>
-                  <div style="font-size:18pt; font-weight:bold; letter-spacing:4pt; text-decoration:underline; line-height:1.25; margin-top:2pt;">粘貼憑證用紙</div>
+                <td width="22%" style="border:none; width:22%;">&nbsp;</td>
+                <td width="56%" style="border:none; width:56%; text-align:center; vertical-align:top;">
+                  <div style="font-size:18pt; font-weight:bold; letter-spacing:2pt; text-decoration:underline; line-height:1.2;">${org ? escapeHtml(org) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</div>
+                  <div style="font-size:17pt; font-weight:bold; letter-spacing:4pt; text-decoration:underline; line-height:1.2; margin-top:2pt;">粘貼憑證用紙</div>
                 </td>
-                <td style="border:none; width:22%; vertical-align:top; text-align:right;">
-                  <table style="width:100%; border-collapse:collapse;">
-                    <tr><td style="border:1px solid #000; text-align:center; font-size:9.5pt; padding:2pt;">零用金付訖<br/>年 &nbsp; 月 &nbsp; 日</td></tr>
-                    <tr><td style="border:1px solid #000; height:18pt;"></td></tr>
+                <td width="22%" style="border:none; width:22%; vertical-align:top; text-align:right;">
+                  <table width="100%" style="width:100%; border-collapse:collapse;">
+                    <tr><td style="border:1px solid #000; text-align:center; font-size:9pt; padding:1.5pt;">零用金付訖<br/>年 &nbsp; 月 &nbsp; 日</td></tr>
+                    <tr><td style="border:1px solid #000; height:16pt;">&nbsp;</td></tr>
                   </table>
                 </td>
               </tr>
             </table>
 
-            <div style="font-size:11pt; margin:4pt 0 3pt 2pt;">
+            <div style="font-size:10.5pt; margin:3pt 0 2pt 2pt;">
               &nbsp;&nbsp;年 &nbsp; 月 &nbsp; 日（付款憑單、支出傳票）第 &nbsp;&nbsp;&nbsp; 號 &nbsp; 憑證共 &nbsp; 張
             </div>
 
             <!-- Main Voucher Table -->
-            <table>
-              <colgroup>
-                <col style="width:11%;" />
-                <col style="width:31%;" />
-                <col style="width:3.55%;" /><col style="width:3.55%;" /><col style="width:3.55%;" />
-                <col style="width:3.55%;" /><col style="width:3.55%;" /><col style="width:3.55%;" />
-                <col style="width:3.55%;" /><col style="width:3.55%;" /><col style="width:3.55%;" />
-                <col style="width:26.05%;" />
-              </colgroup>
-              <tr style="height:20pt;">
-                <th rowspan="2" style="border:1px solid #000; font-size:11pt; text-align:center;">憑證編號</th>
-                <th rowspan="2" style="border:1px solid #000; font-size:11.5pt; text-align:center;">預 &nbsp; 算 &nbsp; 科 &nbsp; 目</th>
-                <th colspan="9" style="border:1px solid #000; font-size:11.5pt; text-align:center;">金 &nbsp;&nbsp;&nbsp;&nbsp; 額</th>
-                <th rowspan="2" style="border:1px solid #000; font-size:11.5pt; text-align:center;">用 途 說 明</th>
+            <table width="100%">
+              <tr style="height:18pt;">
+                <th width="11%" rowspan="2" style="width:11%; border:1px solid #000; font-size:10.5pt; text-align:center;">憑證編號</th>
+                <th width="31%" rowspan="2" style="width:31%; border:1px solid #000; font-size:11pt; text-align:center;">預 &nbsp; 算 &nbsp; 科 &nbsp; 目</th>
+                <th width="32%" colspan="9" style="width:32%; border:1px solid #000; font-size:11pt; text-align:center;">金 &nbsp;&nbsp;&nbsp;&nbsp; 額</th>
+                <th width="26%" rowspan="2" style="width:26%; border:1px solid #000; font-size:11pt; text-align:center;">用 途 說 明</th>
               </tr>
-              <tr style="height:24pt;">
-                <th style="border:1px solid #000; font-size:8.5pt; text-align:center;">億</th>
-                <th style="border:1px solid #000; font-size:8pt; text-align:center;">千<br/>萬</th>
-                <th style="border:1px solid #000; font-size:8pt; text-align:center;">百<br/>萬</th>
-                <th style="border:1px solid #000; font-size:8pt; text-align:center;">十<br/>萬</th>
-                <th style="border:1px solid #000; font-size:8.5pt; text-align:center;">萬</th>
-                <th style="border:1px solid #000; font-size:8.5pt; text-align:center;">千</th>
-                <th style="border:1px solid #000; font-size:8.5pt; text-align:center;">百</th>
-                <th style="border:1px solid #000; font-size:8.5pt; text-align:center;">十</th>
-                <th style="border:1px solid #000; font-size:8.5pt; text-align:center;">元</th>
-              </tr>
-              <tr style="height:92pt;">
-                <td style="border:1px solid #000; text-align:center; font-size:11.5pt;">第 &nbsp; 號</td>
-                <td style="border:1px solid #000; font-size:11pt; line-height:1.95; padding:4pt 6pt;">
-                  業務計畫：__________________<br/>
-                  工作計畫：__________________<br/>
-                  用途別：____________________
-                </td>
-                ${digits.map(d => `<td style="border:1px solid #000; text-align:center; font-size:13pt; font-weight:bold;">${d}</td>`).join('')}
-                <td valign="top" style="border:1px solid #000; font-size:11pt; padding:5pt; line-height:1.45;">${escapeHtml(purposeTop)}</td>
-              </tr>
-            </table>
-
-            <div style="height:7pt;"></div>
-
-            <!-- Top Signature Table -->
-            <table>
-              <colgroup>
-                <col style="width:6.5%;" /><col style="width:19.5%;" />
-                <col style="width:6.5%;" /><col style="width:20.5%;" />
-                <col style="width:6.5%;" /><col style="width:20.5%;" />
-                <col style="width:20%;" />
-              </colgroup>
               <tr style="height:22pt;">
-                <th colspan="2" style="border:1px solid #000; font-size:11pt; text-align:center; background:#fff;">經 辦 單 位</th>
-                <td rowspan="3" style="border:1px solid #000; text-align:center; font-size:10pt; vertical-align:middle;">保<br/>管</td>
-                <td rowspan="3" style="border:1px solid #000;"></td>
-                <th colspan="2" style="border:1px solid #000; font-size:11pt; text-align:center; background:#fff;">會 &nbsp; 計 &nbsp; 室</th>
-                <th style="border:1px solid #000; font-size:11pt; text-align:center; background:#fff;">校 &nbsp;&nbsp; 長</th>
+                <th width="3.55%" style="width:3.55%; border:1px solid #000; font-size:8pt; text-align:center;">億</th>
+                <th width="3.55%" style="width:3.55%; border:1px solid #000; font-size:7.5pt; text-align:center;">千<br/>萬</th>
+                <th width="3.55%" style="width:3.55%; border:1px solid #000; font-size:7.5pt; text-align:center;">百<br/>萬</th>
+                <th width="3.55%" style="width:3.55%; border:1px solid #000; font-size:7.5pt; text-align:center;">十<br/>萬</th>
+                <th width="3.55%" style="width:3.55%; border:1px solid #000; font-size:8pt; text-align:center;">萬</th>
+                <th width="3.55%" style="width:3.55%; border:1px solid #000; font-size:8pt; text-align:center;">千</th>
+                <th width="3.55%" style="width:3.55%; border:1px solid #000; font-size:8pt; text-align:center;">百</th>
+                <th width="3.55%" style="width:3.55%; border:1px solid #000; font-size:8pt; text-align:center;">十</th>
+                <th width="3.55%" style="width:3.55%; border:1px solid #000; font-size:8pt; text-align:center;">元</th>
               </tr>
-              <tr style="height:24pt;">
-                <td rowspan="3" style="border:1px solid #000; text-align:center; font-size:10.5pt;">經手<br/>人</td>
-                <td rowspan="3" style="border:1px solid #000;"></td>
-                <td rowspan="3" style="border:1px solid #000; text-align:center; font-size:10.5pt;">審核</td>
-                <td rowspan="3" style="border:1px solid #000;"></td>
-                <td rowspan="6" style="border:1px solid #000;"></td>
+              <tr style="height:78pt;">
+                <td width="11%" style="width:11%; border:1px solid #000; text-align:center; font-size:11pt;">第 &nbsp; 號</td>
+                <td width="31%" style="width:31%; border:1px solid #000; font-size:10.5pt; line-height:1.85; padding:3pt 5pt;">
+                  業務計畫：_________________<br/>
+                  工作計畫：_________________<br/>
+                  用途別：___________________
+                </td>
+                ${digits.map(d => `<td width="3.55%" style="width:3.55%; border:1px solid #000; text-align:center; font-size:12.5pt; font-weight:bold;">${d || '&nbsp;'}</td>`).join('')}
+                <td width="26%" valign="top" style="width:26%; border:1px solid #000; font-size:10.5pt; padding:4pt; line-height:1.4;">${escapeHtml(purposeTop)}</td>
               </tr>
-              <tr style="height:22pt;"></tr>
-              <tr style="height:24pt;">
-                <td rowspan="2" style="border:1px solid #000; text-align:center; font-size:10pt;">財務<br/>登記</td>
-                <td rowspan="2" style="border:1px solid #000;"></td>
-              </tr>
-              <tr style="height:24pt;">
-                <td rowspan="3" style="border:1px solid #000; text-align:center; font-size:10.5pt;">總務<br/>主任</td>
-                <td rowspan="3" style="border:1px solid #000;"></td>
-                <td rowspan="3" style="border:1px solid #000; text-align:center; font-size:10.5pt;">主任</td>
-                <td rowspan="3" style="border:1px solid #000;"></td>
-              </tr>
-              <tr style="height:24pt;">
-                <td rowspan="2" style="border:1px solid #000; text-align:center; font-size:10pt;">驗收<br/>或<br/>證明</td>
-                <td rowspan="2" style="border:1px solid #000;"></td>
-              </tr>
-              <tr style="height:24pt;"></tr>
             </table>
 
-            <div style="border-top:1px dashed #000; text-align:center; font-size:10pt; letter-spacing:4pt; margin-top:6pt; padding-top:2pt;">
+            <div style="height:5pt; font-size:5pt; line-height:5pt;">&nbsp;</div>
+
+            <!-- Top Signature Table (Explicit cell widths for Word!) -->
+            <table width="100%">
+              <tr style="height:19pt;">
+                <th width="26%" colspan="2" style="width:26%; border:1px solid #000; font-size:10.5pt; text-align:center; background:#fff;">經 辦 單 位</th>
+                <td width="7%" rowspan="3" style="width:7%; border:1px solid #000; text-align:center; font-size:9.5pt; vertical-align:middle;">保<br/>管</td>
+                <td width="20%" rowspan="3" style="width:20%; border:1px solid #000;">&nbsp;</td>
+                <th width="27%" colspan="2" style="width:27%; border:1px solid #000; font-size:10.5pt; text-align:center; background:#fff;">會 &nbsp; 計 &nbsp; 室</th>
+                <th width="20%" style="width:20%; border:1px solid #000; font-size:10.5pt; text-align:center; background:#fff;">校 &nbsp;&nbsp; 長</th>
+              </tr>
+              <tr style="height:19pt;">
+                <td width="7%" rowspan="3" style="width:7%; border:1px solid #000; text-align:center; font-size:10pt;">經手<br/>人</td>
+                <td width="19%" rowspan="3" style="width:19%; border:1px solid #000;">&nbsp;</td>
+                <td width="7%" rowspan="3" style="width:7%; border:1px solid #000; text-align:center; font-size:10pt;">審核</td>
+                <td width="20%" rowspan="3" style="width:20%; border:1px solid #000;">&nbsp;</td>
+                <td width="20%" rowspan="6" style="width:20%; border:1px solid #000;">&nbsp;</td>
+              </tr>
+              <tr style="height:19pt;"></tr>
+              <tr style="height:19pt;">
+                <td width="7%" rowspan="2" style="width:7%; border:1px solid #000; text-align:center; font-size:9.5pt;">財務<br/>登記</td>
+                <td width="20%" rowspan="2" style="width:20%; border:1px solid #000;">&nbsp;</td>
+              </tr>
+              <tr style="height:19pt;">
+                <td width="7%" rowspan="3" style="width:7%; border:1px solid #000; text-align:center; font-size:10pt;">總務<br/>主任</td>
+                <td width="19%" rowspan="3" style="width:19%; border:1px solid #000;">&nbsp;</td>
+                <td width="7%" rowspan="3" style="width:7%; border:1px solid #000; text-align:center; font-size:10pt;">主任</td>
+                <td width="20%" rowspan="3" style="width:20%; border:1px solid #000;">&nbsp;</td>
+              </tr>
+              <tr style="height:19pt;">
+                <td width="7%" rowspan="2" style="width:7%; border:1px solid #000; text-align:center; font-size:9.5pt;">驗收<br/>或<br/>證明</td>
+                <td width="20%" rowspan="2" style="width:20%; border:1px solid #000;">&nbsp;</td>
+              </tr>
+              <tr style="height:19pt;"></tr>
+            </table>
+
+            <div style="border-top:1px dashed #000; text-align:center; font-size:9.5pt; letter-spacing:4pt; margin-top:5pt; padding-top:2pt;">
               憑 &nbsp; 證 &nbsp; 粘 &nbsp; 貼 &nbsp; 線
             </div>
-            <table style="border:none; width:100%; margin:2pt 0 10pt 0;">
+            <table width="100%" style="border:none; width:100%; margin:1pt 0 7pt 0;">
               <tr>
-                <td style="border:none; font-size:10pt; width:45%;">請優先採購環保標章產品</td>
-                <td style="border:none; font-size:10pt; width:55%;">(請經手人於憑證粘貼處背面加蓋齊縫章)</td>
+                <td width="45%" style="border:none; font-size:9.5pt; width:45%;">請優先採購環保標章產品</td>
+                <td width="55%" style="border:none; font-size:9.5pt; width:55%;">(請經手人於憑證粘貼處背面加蓋齊縫章)</td>
               </tr>
             </table>
 
             <!-- Bottom: 請購（修）單 -->
-            <div style="text-align:center; font-size:17.5pt; font-weight:bold; letter-spacing:4pt; text-decoration:underline; margin-bottom:2pt;">
+            <div style="text-align:center; font-size:16.5pt; font-weight:bold; letter-spacing:4pt; text-decoration:underline; margin-bottom:1pt;">
               請購（修）單
             </div>
-            <div style="text-align:center; font-size:11.5pt; margin-bottom:4pt;">
+            <div style="text-align:center; font-size:11pt; margin-bottom:3pt;">
               填單日期 ${escapeHtml(rocDateText)}
             </div>
 
-            <table>
-              <colgroup>
-                <col style="width:24%;" />
-                <col style="width:12%;" />
-                <col style="width:7%;" />
-                <col style="width:8%;" />
-                <col style="width:10%;" />
-                <col style="width:12%;" />
-                <col style="width:27%;" />
-              </colgroup>
-              <tr style="height:20pt;">
-                <th rowspan="2" style="border:1px solid #000; font-size:11pt; text-align:center;">品 &nbsp; 名</th>
-                <th rowspan="2" style="border:1px solid #000; font-size:11pt; text-align:center;">規 &nbsp; 格</th>
-                <th rowspan="2" style="border:1px solid #000; font-size:10.5pt; text-align:center;">單<br/>位</th>
-                <th rowspan="2" style="border:1px solid #000; font-size:10.5pt; text-align:center;">數<br/>量</th>
-                <th colspan="2" style="border:1px solid #000; font-size:11pt; text-align:center;">估（詢）價</th>
-                <th rowspan="2" style="border:1px solid #000; font-size:11pt; text-align:center;">用 途 說 明</th>
+            <table width="100%">
+              <tr style="height:18pt;">
+                <th width="24%" rowspan="2" style="width:24%; border:1px solid #000; font-size:10.5pt; text-align:center;">品 &nbsp; 名</th>
+                <th width="12%" rowspan="2" style="width:12%; border:1px solid #000; font-size:10.5pt; text-align:center;">規 &nbsp; 格</th>
+                <th width="7%" rowspan="2" style="width:7%; border:1px solid #000; font-size:10pt; text-align:center;">單<br/>位</th>
+                <th width="8%" rowspan="2" style="width:8%; border:1px solid #000; font-size:10pt; text-align:center;">數<br/>量</th>
+                <th width="22%" colspan="2" style="width:22%; border:1px solid #000; font-size:10.5pt; text-align:center;">估（詢）價</th>
+                <th width="27%" rowspan="2" style="width:27%; border:1px solid #000; font-size:10.5pt; text-align:center;">用 途 說 明</th>
               </tr>
-              <tr style="height:20pt;">
-                <th style="border:1px solid #000; font-size:10.5pt; text-align:center;">單 &nbsp; 價</th>
-                <th style="border:1px solid #000; font-size:10.5pt; text-align:center;">總 &nbsp; 價</th>
+              <tr style="height:18pt;">
+                <th width="10%" style="width:10%; border:1px solid #000; font-size:10pt; text-align:center;">單 &nbsp; 價</th>
+                <th width="12%" style="width:12%; border:1px solid #000; font-size:10pt; text-align:center;">總 &nbsp; 價</th>
               </tr>
               ${itemRowsHtml.join('')}
-              <tr style="height:26pt;">
-                <td colspan="5" style="border:1px solid #000; text-align:center; font-weight:bold; letter-spacing:8pt; font-size:11.5pt;">合計</td>
-                <td style="border:1px solid #000; text-align:right; font-weight:bold; font-size:11.5pt;">${effAmt > 0 ? effAmt.toLocaleString('zh-TW') : ''}</td>
-              </tr>
-            </table>
-
-            <div style="height:7pt;"></div>
-
-            <!-- Bottom Signature Table -->
-            <table>
-              <colgroup>
-                <col style="width:6.5%;" /><col style="width:19.5%;" />
-                <col style="width:6.5%;" /><col style="width:19.5%;" />
-                <col style="width:6.5%;" /><col style="width:19.5%;" />
-                <col style="width:22%;" />
-              </colgroup>
               <tr style="height:22pt;">
-                <th colspan="2" style="border:1px solid #000; font-size:11pt; text-align:center;">請 購 單 位</th>
-                <th colspan="2" style="border:1px solid #000; font-size:11pt; text-align:center;">經 辦 單 位</th>
-                <th colspan="2" style="border:1px solid #000; font-size:11pt; text-align:center;">會 &nbsp; 計 &nbsp; 室</th>
-                <th style="border:1px solid #000; font-size:11pt; text-align:center;">校 &nbsp;&nbsp; 長</th>
-              </tr>
-              <tr style="height:40pt;">
-                <td style="border:1px solid #000; text-align:center; font-size:10pt;">請購<br/>人</td>
-                <td style="border:1px solid #000;"></td>
-                <td rowspan="2" style="border:1px solid #000; text-align:center; font-size:10.5pt;">經手<br/>人</td>
-                <td rowspan="2" style="border:1px solid #000;"></td>
-                <td rowspan="2" style="border:1px solid #000; text-align:center; font-size:10.5pt;">審核</td>
-                <td rowspan="2" style="border:1px solid #000;"></td>
-                <td rowspan="3" style="border:1px solid #000;"></td>
-              </tr>
-              <tr style="height:40pt;">
-                <td style="border:1px solid #000; text-align:center; font-size:10pt;">單位<br/>主管</td>
-                <td style="border:1px solid #000;"></td>
-              </tr>
-              <tr style="height:50pt;">
-                <td style="border:1px solid #000; text-align:center; font-size:10pt;">經費<br/>來源</td>
-                <td style="border:1px solid #000; font-size:9.5pt; line-height:1.4; padding:3pt;">${escapeHtml(fundingLabel)}<br/>需用日期： &nbsp; 月 &nbsp; 日</td>
-                <td style="border:1px solid #000; text-align:center; font-size:10.5pt;">總務<br/>主任</td>
-                <td style="border:1px solid #000;"></td>
-                <td style="border:1px solid #000; text-align:center; font-size:10.5pt;">主任</td>
-                <td style="border:1px solid #000;"></td>
+                <td colspan="5" style="border:1px solid #000; text-align:center; font-weight:bold; letter-spacing:8pt; font-size:11pt;">合計</td>
+                <td width="12%" style="width:12%; border:1px solid #000; text-align:right; font-weight:bold; font-size:11pt;">${effAmt > 0 ? effAmt.toLocaleString('zh-TW') : '&nbsp;'}</td>
               </tr>
             </table>
 
-            <div style="font-size:10pt; font-weight:bold; margin-top:5pt;">
+            <div style="height:5pt; font-size:5pt; line-height:5pt;">&nbsp;</div>
+
+            <!-- Bottom Signature Table (Explicit cell widths for Word!) -->
+            <table width="100%">
+              <tr style="height:19pt;">
+                <th width="26%" colspan="2" style="width:26%; border:1px solid #000; font-size:10.5pt; text-align:center;">請 購 單 位</th>
+                <th width="26%" colspan="2" style="width:26%; border:1px solid #000; font-size:10.5pt; text-align:center;">經 辦 單 位</th>
+                <th width="26%" colspan="2" style="width:26%; border:1px solid #000; font-size:10.5pt; text-align:center;">會 &nbsp; 計 &nbsp; 室</th>
+                <th width="22%" style="width:22%; border:1px solid #000; font-size:10.5pt; text-align:center;">校 &nbsp;&nbsp; 長</th>
+              </tr>
+              <tr style="height:31pt;">
+                <td width="7%" style="width:7%; border:1px solid #000; text-align:center; font-size:9.5pt;">請購<br/>人</td>
+                <td width="19%" style="width:19%; border:1px solid #000;">&nbsp;</td>
+                <td width="7%" rowspan="2" style="width:7%; border:1px solid #000; text-align:center; font-size:10pt;">經手<br/>人</td>
+                <td width="19%" rowspan="2" style="width:19%; border:1px solid #000;">&nbsp;</td>
+                <td width="7%" rowspan="2" style="width:7%; border:1px solid #000; text-align:center; font-size:10pt;">審核</td>
+                <td width="19%" rowspan="2" style="width:19%; border:1px solid #000;">&nbsp;</td>
+                <td width="22%" rowspan="3" style="width:22%; border:1px solid #000;">&nbsp;</td>
+              </tr>
+              <tr style="height:31pt;">
+                <td width="7%" style="width:7%; border:1px solid #000; text-align:center; font-size:9.5pt;">單位<br/>主管</td>
+                <td width="19%" style="width:19%; border:1px solid #000;">&nbsp;</td>
+              </tr>
+              <tr style="height:40pt;">
+                <td width="7%" style="width:7%; border:1px solid #000; text-align:center; font-size:9.5pt;">經費<br/>來源</td>
+                <td width="19%" style="width:19%; border:1px solid #000; font-size:9pt; line-height:1.35; padding:2pt 3pt;">${escapeHtml(fundingLabel)}<br/>需用日期： &nbsp; 月 &nbsp; 日</td>
+                <td width="7%" style="width:7%; border:1px solid #000; text-align:center; font-size:10pt;">總務<br/>主任</td>
+                <td width="19%" style="width:19%; border:1px solid #000;">&nbsp;</td>
+                <td width="7%" style="width:7%; border:1px solid #000; text-align:center; font-size:10pt;">主任</td>
+                <td width="19%" style="width:19%; border:1px solid #000;">&nbsp;</td>
+              </tr>
+            </table>
+
+            <div style="font-size:9.5pt; font-weight:bold; margin-top:4pt;">
               【已於 &nbsp; 年 &nbsp; 月 &nbsp; 日查詢政府電子採購網非屬拒絕往來戶---查詢結果無符合條件資料】
             </div>
           </div>
         </body>
-        <!-- ga-helper-v9-cloud -->
-</html>
+        </html>
       `;
 
       const blob = new Blob(['\uFEFF' + wordDoc], { type: 'application/msword;charset=utf-8' });
@@ -2811,7 +2897,7 @@
       const fnameVendor = sanitizeFilenamePart(c.vendor, '');
       a.download = `${toROCCompact(c.date)}_粘貼憑證_${fnameVendor}${fnameItem}.doc`;
       a.click();
-      showToast('📄 已下載 Word 檔（可直接用 Word 編輯列印）');
+      showToast('📄 已下載 Word 檔（單頁 A4 滿版，可直接列印）');
     }
 
     /* ==================== HISTORY ==================== */
@@ -3149,5 +3235,5 @@
     }
   </script>
 </body>
-<!-- ga-helper-v9-cloud -->
+<!-- ga-helper-v9.1-print-word-fix -->
 </html>

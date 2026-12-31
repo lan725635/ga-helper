@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ga-helper-offline-v9';
+const CACHE_NAME = 'ga-helper-offline-v9.2';
 const ASSETS = [
   './',
   './index.html',
@@ -42,4 +42,4 @@ self.addEventListener('fetch', (event) => {
     }).catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
   );
 });
-// ga-helper-v9-cloud
+// ga-helper-v9.2-versioning
