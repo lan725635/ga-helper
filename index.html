@@ -967,14 +967,15 @@
       line-height: 1.35;
     }
 
-    /* Print Styles: Exact Single-Page A4 Full-Width */
+    /* Print Styles: Exact Single-Page A4 Full-Width & Full-Height */
     @page {
       size: A4 portrait;
-      margin: 6mm 8mm 6mm 8mm;
+      margin: 4mm 5mm 4mm 5mm;
     }
     @media print {
       html, body {
         width: 100% !important;
+        height: 100% !important;
         margin: 0 !important;
         padding: 0 !important;
         background: #fff !important;
@@ -1010,16 +1011,37 @@
       }
       .a4-sheet {
         width: 100% !important;
-        height: auto !important;
-        min-height: 0 !important;
+        height: 286mm !important;
+        min-height: 286mm !important;
+        max-height: 286mm !important;
         box-shadow: none !important;
         page-break-after: avoid !important;
         break-after: avoid !important;
-        overflow: visible !important;
+        overflow: hidden !important;
       }
       .a4-sheet.fl-mode {
         padding: 0 !important;
+        display: flex !important;
+        flex-direction: column !important;
       }
+      .a4-sheet.fl-mode .fl-sheet-wrap {
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        height: 100% !important;
+      }
+      .a4-sheet.fl-mode .fl-org-title { font-size: 26px !important; }
+      .a4-sheet.fl-mode .fl-doc-title { font-size: 25px !important; }
+      .a4-sheet.fl-mode .fl-subline { font-size: 14.5px !important; }
+      .a4-sheet.fl-mode .fl-table { font-size: 14.5px !important; }
+      .a4-sheet.fl-mode .fl-table th,
+      .a4-sheet.fl-mode .fl-table td { padding: 4px 6px !important; }
+      .a4-sheet.fl-mode .fl-digit-th { font-size: 12px !important; }
+      .a4-sheet.fl-mode .fl-digit-td { font-size: 18px !important; }
+      .a4-sheet.fl-mode .fl-req-title { font-size: 24px !important; }
+      .a4-sheet.fl-mode .fl-req-date { font-size: 14.5px !important; }
+      .a4-sheet.fl-mode .fl-footer-note { font-size: 13px !important; }
     }
   </style>
 </head>
@@ -1071,7 +1093,7 @@
         <div>
           <h1 class="brand-title">總務小助手</h1>
           <div class="brand-sub">
-            <span id="app-version-badge" style="font-weight:800; color:var(--blue-dark); background:var(--blue-soft); padding:1px 7px; border-radius:999px;">v9.2</span>
+            <span id="app-version-badge" style="font-weight:800; color:var(--blue-dark); background:var(--blue-soft); padding:1px 7px; border-radius:999px;">v9.3</span>
             <span id="update-notice-pill" style="display:none; font-weight:800; color:var(--warn); background:var(--warn-soft); border:1px solid #E9C29A; padding:1px 8px; border-radius:999px; cursor:pointer;" onclick="applyAppUpdate()">有新版本</span>
             <span>估價請購・經費控管・單頁輸出</span>
             <span id="net-status" class="net-pill online">● 連線中</span>
@@ -1441,10 +1463,10 @@
       <div class="form-group" style="padding-bottom:12px; border-bottom:1.5px solid var(--border); margin-bottom:14px;">
         <div class="label-row">
           <label>系統版本與更新狀態</label>
-          <span id="modal-version-text" style="font-size:0.84em; font-weight:800; color:var(--blue-dark);">v9.2（2026-12-31.2）</span>
+          <span id="modal-version-text" style="font-size:0.84em; font-weight:800; color:var(--blue-dark);">v9.3（2026-12-31.3）</span>
         </div>
         <div id="update-status-desc" style="font-size:0.8em; color:var(--text-muted); margin:4px 0 8px;">
-          目前使用 v9.2。可隨時檢查 GitHub 是否有較新版本，或一鍵更新。
+          目前使用 v9.3。可隨時檢查 GitHub 是否有較新版本，或一鍵更新。
         </div>
         <div class="btn-group">
           <button type="button" class="btn btn-outline btn-sm" onclick="checkForAppUpdate(false)">🔎 檢查更新</button>
@@ -1469,8 +1491,8 @@
 
   <script>
     /* ==================== CONSTANTS & STATE ==================== */
-    const APP_VERSION = 'v9.2';
-    const APP_BUILD = '2026-12-31.2';
+    const APP_VERSION = 'v9.3';
+    const APP_BUILD = '2026-12-31.3';
     const STORAGE_KEY = 'ga_helper_cases_v2';
     const FONT_STORAGE = 'ga_helper_font_size';
     const CLOUD_URL_KEY = 'ga_helper_cloud_url';
