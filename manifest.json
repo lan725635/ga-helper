@@ -1,0 +1,25 @@
+{
+  "name": "總務小助手",
+  "short_name": "總務小助手",
+  "description": "修繕請購、130萬經費控管與單頁A4輸出（離線版）",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F2EE",
+  "theme_color": "#5A7180",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
