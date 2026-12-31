@@ -834,6 +834,135 @@
       accent-color: var(--blue);
     }
 
+    /* Fenglin Official Voucher + Purchase Requisition (Single-Page A4) */
+    .fl-sheet-wrap {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      font-family: "DFKai-SB", "BiauKai", "Microsoft JhengHei", "PingFang TC", serif;
+      color: #000;
+    }
+    .fl-top-head {
+      position: relative;
+      text-align: center;
+      margin-bottom: 4px;
+      padding-top: 2px;
+    }
+    .fl-org-title {
+      display: inline-block;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      border-bottom: 1.5px solid #000;
+      line-height: 1.25;
+      padding: 0 4px;
+    }
+    .fl-doc-title {
+      display: inline-block;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 5px;
+      border-bottom: 1.5px solid #000;
+      line-height: 1.25;
+      padding: 0 6px;
+      margin-top: 2px;
+    }
+    .fl-petty-box {
+      position: absolute;
+      top: 0;
+      right: 0;
+      border-collapse: collapse;
+      font-size: 11px;
+      width: 34mm;
+    }
+    .fl-petty-box td {
+      border: 1px solid #000;
+      text-align: center;
+      padding: 2px 3px;
+      line-height: 1.25;
+    }
+    .fl-subline {
+      font-size: 12px;
+      margin: 5px 0 3px 2px;
+      letter-spacing: 0.5px;
+    }
+    .fl-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 12px;
+    }
+    .fl-table th, .fl-table td {
+      border: 1px solid #000;
+      padding: 3px 4px;
+      vertical-align: middle;
+      line-height: 1.35;
+    }
+    .fl-table th {
+      font-weight: 700;
+      text-align: center;
+      background: #fff;
+    }
+    .fl-digit-th {
+      font-size: 10px;
+      padding: 2px 1px !important;
+      line-height: 1.15;
+    }
+    .fl-digit-td {
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 2px 0 !important;
+    }
+    .fl-paste-line {
+      margin: 4px 0 2px;
+      text-align: center;
+      font-size: 11.5px;
+      letter-spacing: 4px;
+      position: relative;
+      border-top: 1px dashed #333;
+      padding-top: 2px;
+    }
+    .fl-paste-line-label {
+      position: relative;
+      top: -10px;
+      background: #fff;
+      padding: 0 8px;
+      display: inline-block;
+    }
+    .fl-eco-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 11.5px;
+      margin-top: -6px;
+      margin-bottom: 10px;
+    }
+    .fl-req-title-wrap {
+      text-align: center;
+      margin: 6px 0 3px;
+    }
+    .fl-req-title {
+      display: inline-block;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      border-bottom: 1.5px solid #000;
+      line-height: 1.25;
+      padding: 0 4px;
+    }
+    .fl-req-date {
+      text-align: center;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    .fl-footer-note {
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 5px;
+      line-height: 1.3;
+    }
+
     /* Print Styles: Exact Single-Page A4 */
     @page {
       size: A4 portrait;
@@ -941,7 +1070,6 @@
           <button type="button" data-font="xl" onclick="setFontSize('xl')">特大</button>
         </div>
         <button type="button" class="icon-btn" onclick="openSettings()">💾 備份</button>
-        <button type="button" class="icon-btn" onclick="lockApp()">🔒 鎖定</button>
       </div>
     </div>
 
@@ -1219,7 +1347,7 @@
 
         <div id="voucher-org-control" class="form-group" style="display:none; margin-bottom:12px;">
           <label for="voucher-org-input">機關／單位名稱（選填，留空即空白抬頭）</label>
-          <input type="text" id="voucher-org-input" placeholder="留空不顯示任何名稱，可自行輸入" oninput="renderPrintSheet()" />
+          <input type="text" id="voucher-org-input" value="高雄市立鳳林國民中學" placeholder="留空不顯示校名，可自行修改" oninput="renderPrintSheet()" />
         </div>
 
         <button type="button" class="btn btn-rose" style="width:100%; padding:14px;" onclick="window.print()">🖨️ 列印 / 存成單頁 A4 PDF</button>
@@ -2114,82 +2242,234 @@
         `;
       } else {
         const org = (document.getElementById('voucher-org-input').value || '').trim();
-        const effAmt = getCaseEffectiveAmount(c);
-        const itemsHtml = (c.items || []).map((it, i) => `
-          <tr>
-            <td style="text-align:center;">${i + 1}</td>
-            <td>${escapeHtml(it.name || '')}</td>
-            <td style="text-align:right;">${Number(it.qty) || 0}</td>
-            <td style="text-align:right;">${(Number(it.price) || 0).toLocaleString('zh-TW')}</td>
-            <td style="text-align:right;">${((Number(it.qty) || 0) * (Number(it.price) || 0)).toLocaleString('zh-TW')}</td>
-          </tr>
-        `).join('');
+        const effAmt = Math.round(getCaseEffectiveAmount(c));
+        const amtStr = effAmt > 0 ? '$' + String(effAmt) : '';
+        const digits = new Array(9).fill('');
+        if (amtStr) {
+          for (let i = 0; i < amtStr.length && i < 9; i++) {
+            digits[8 - i] = amtStr[amtStr.length - 1 - i];
+          }
+        }
+        const rocDateText = c.date ? toROCDate(c.date) : '   年   月   日';
+        const purposeTop = [(c.vendor || ''), (c.item || '')].filter(Boolean).join('');
+        const purposeReqParts = [];
+        if (c.item) purposeReqParts.push(c.item);
+        if (c.reason) purposeReqParts.push('（' + c.reason + '）');
+        else if (c.location) purposeReqParts.push('（' + c.location + '）');
+        const purposeReq = purposeReqParts.join('');
+
+        const filledItems = (c.items || []).filter(it => (it.name || '').trim() || Number(it.price) > 0);
+        const totalRows = Math.max(4, filledItems.length);
+        const itemRowsHtml = [];
+        for (let i = 0; i < totalRows; i++) {
+          const it = filledItems[i];
+          const qty = it ? (Number(it.qty) || 0) : '';
+          const price = it ? (Number(it.price) || 0) : '';
+          const sub = it ? (qty * price) : '';
+          const purposeCell = i === 0
+            ? `<td rowspan="${totalRows + 1}" style="vertical-align:top; text-align:left; font-size:11.5px; padding:5px;">${escapeHtml(purposeReq)}</td>`
+            : '';
+          itemRowsHtml.push(`
+            <tr style="height:24px;">
+              <td style="text-align:left;">${it ? escapeHtml(it.name || '') : ''}</td>
+              <td style="text-align:center;">${it ? escapeHtml(it.spec || '') : ''}</td>
+              <td style="text-align:center;">${it ? escapeHtml(it.unit || '') : ''}</td>
+              <td style="text-align:center;">${it ? qty : ''}</td>
+              <td style="text-align:right;">${it ? price.toLocaleString('zh-TW') : ''}</td>
+              <td style="text-align:right;">${it ? sub.toLocaleString('zh-TW') : ''}</td>
+              ${purposeCell}
+            </tr>
+          `);
+        }
+
+        const fundingLabel = srcLabel + (catLabel ? '（' + catLabel + '）' : '');
 
         sheet.innerHTML = `
-          ${org ? `<div style="text-align:center; font-size:17px; font-weight:800; letter-spacing:2px; margin-bottom:2px;">${escapeHtml(org)}</div>` : ''}
-          <div class="a4-title">支出憑證黏存單（請購核銷用）</div>
-          <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:5px;">
-            <span><strong>經費來源：</strong>${srcLabel}（${catLabel}）</span>
-            <span><strong>日期：</strong>${escapeHtml(toROCDate(c.date))}</span>
-          </div>
-          <table class="a4-voucher-table">
-            <tr>
-              <th style="width:16%;">事由／用途</th>
-              <td colspan="3">${escapeHtml((c.location ? c.location + '－' : '') + (c.item || ''))}${c.reason ? '（' + escapeHtml(c.reason) + '）' : ''}</td>
-            </tr>
-            <tr>
-              <th>金額（大寫）</th>
-              <td style="width:44%; font-weight:700;">新台幣 ${numberToChineseCurrency(effAmt)}</td>
-              <th style="width:16%;">金額（小寫）</th>
-              <td style="width:24%; font-weight:700;">NT$ ${effAmt.toLocaleString('zh-TW')} 元</td>
-            </tr>
-            <tr>
-              <th>廠商名稱</th>
-              <td>${escapeHtml(c.vendor || '')}</td>
-              <th>發票號碼</th>
-              <td>${escapeHtml(c.invoiceNumber || '（請購階段未填）')}</td>
-            </tr>
-          </table>
+          <div class="fl-sheet-wrap">
+            <!-- Top: 粘貼憑證用紙 -->
+            <div class="fl-top-head">
+              <div><span class="fl-org-title">${org ? escapeHtml(org) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</span></div>
+              <div><span class="fl-doc-title">粘貼憑證用紙</span></div>
+              <table class="fl-petty-box">
+                <tr><td>零用金付訖<br/>年 &nbsp; 月 &nbsp; 日</td></tr>
+                <tr><td style="height:18px;"></td></tr>
+              </table>
+            </div>
 
-          <div style="font-weight:700; margin:4px 0 3px; font-size:12.5px;">請購／估價明細：</div>
-          <table class="a4-voucher-table">
-            <thead>
-              <tr>
-                <th style="width:8%;">項次</th>
-                <th style="width:46%;">品名及規格</th>
-                <th style="width:12%;">數量</th>
-                <th style="width:16%;">單價</th>
-                <th style="width:18%;">複價</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${itemsHtml}
-              <tr>
-                <td colspan="4" style="text-align:right; font-weight:700;">合計金額</td>
-                <td style="text-align:right; font-weight:800;">${effAmt.toLocaleString('zh-TW')}</td>
-              </tr>
-            </tbody>
-          </table>
+            <div class="fl-subline">
+              &nbsp;&nbsp;年 &nbsp; 月 &nbsp; 日（付款憑單、支出傳票）第 &nbsp;&nbsp;&nbsp; 號 &nbsp; 憑證共 &nbsp; 張
+            </div>
 
-          <div class="voucher-receipt-box">
-            <div>
-              <strong>【原始憑證（發票／收據／估價單）黏貼處】</strong><br/>
-              <span style="font-size:12px;">請將單據由左至右、對齊上緣整齊浮貼於此框內</span>
+            <table class="fl-table">
+              <colgroup>
+                <col style="width:11%;" />
+                <col style="width:32%;" />
+                <col style="width:3.4%;" /><col style="width:3.4%;" /><col style="width:3.4%;" />
+                <col style="width:3.4%;" /><col style="width:3.4%;" /><col style="width:3.4%;" />
+                <col style="width:3.4%;" /><col style="width:3.4%;" /><col style="width:3.4%;" />
+                <col style="width:26.4%;" />
+              </colgroup>
+              <tr>
+                <th rowspan="2">憑證編號</th>
+                <th rowspan="2">預 &nbsp; 算 &nbsp; 科 &nbsp; 目</th>
+                <th colspan="9">金 &nbsp;&nbsp;&nbsp;&nbsp; 額</th>
+                <th rowspan="2">用 途 說 明</th>
+              </tr>
+              <tr>
+                <th class="fl-digit-th">億</th>
+                <th class="fl-digit-th">千<br/>萬</th>
+                <th class="fl-digit-th">百<br/>萬</th>
+                <th class="fl-digit-th">十<br/>萬</th>
+                <th class="fl-digit-th">萬</th>
+                <th class="fl-digit-th">千</th>
+                <th class="fl-digit-th">百</th>
+                <th class="fl-digit-th">十</th>
+                <th class="fl-digit-th">元</th>
+              </tr>
+              <tr style="height:64px;">
+                <td style="text-align:center;">第 &nbsp; 號</td>
+                <td style="font-size:11.5px; line-height:1.75; vertical-align:middle;">
+                  業務計畫：______________<br/>
+                  工作計畫：______________<br/>
+                  用途別：________________
+                </td>
+                ${digits.map(d => `<td class="fl-digit-td">${d}</td>`).join('')}
+                <td style="vertical-align:top; text-align:left; font-size:11.5px; padding:5px;">
+                  ${escapeHtml(purposeTop)}
+                </td>
+              </tr>
+            </table>
+
+            <!-- Top Signature Block -->
+            <table class="fl-table" style="margin-top:8px;">
+              <colgroup>
+                <col style="width:6%;" /><col style="width:20%;" />
+                <col style="width:6%;" /><col style="width:21%;" />
+                <col style="width:6%;" /><col style="width:21%;" />
+                <col style="width:20%;" />
+              </colgroup>
+              <tr>
+                <th colspan="2">經 辦 單 位</th>
+                <td rowspan="7" style="text-align:center; padding:0;">
+                  <table style="width:100%; height:100%; border-collapse:collapse; font-size:11px;">
+                    <tr><td style="border:none; border-bottom:1px solid #000; height:33%;">保<br/>管</td></tr>
+                    <tr><td style="border:none; border-bottom:1px solid #000; height:33%;">財<br/>登</td></tr>
+                    <tr><td style="border:none; height:34%;">驗收<br/>或<br/>證明</td></tr>
+                  </table>
+                </td>
+                <td rowspan="7" style="padding:0;">
+                  <table style="width:100%; height:100%; border-collapse:collapse;">
+                    <tr><td style="border:none; border-bottom:1px solid #000; height:33%;"></td></tr>
+                    <tr><td style="border:none; border-bottom:1px solid #000; height:33%;"></td></tr>
+                    <tr><td style="border:none; height:34%;"></td></tr>
+                  </table>
+                </td>
+                <th colspan="2">會 &nbsp; 計 &nbsp; 室</th>
+                <th>校 &nbsp;&nbsp; 長</th>
+              </tr>
+              <tr style="height:44px;">
+                <td style="text-align:center; font-size:11px;">經手<br/>人</td>
+                <td></td>
+                <td style="text-align:center; font-size:11px;">審核</td>
+                <td></td>
+                <td rowspan="2" style="height:96px;"></td>
+              </tr>
+              <tr style="height:52px;">
+                <td style="text-align:center; font-size:11px;">總務<br/>主任</td>
+                <td></td>
+                <td style="text-align:center; font-size:11px;">主任</td>
+                <td></td>
+              </tr>
+            </table>
+
+            <div class="fl-paste-line">
+              <span class="fl-paste-line-label">憑 &nbsp; 證 &nbsp; 粘 &nbsp; 貼 &nbsp; 線</span>
+            </div>
+            <div class="fl-eco-row">
+              <span>請優先採購環保標章產品</span>
+              <span>(請經手人於憑證粘貼處背面加蓋齊縫章)</span>
+              <span></span>
+            </div>
+
+            <!-- Spacer for actual receipt pasting -->
+            <div style="flex:1; min-height:24mm;"></div>
+
+            <!-- Bottom: 請購（修）單 -->
+            <div class="fl-req-title-wrap">
+              <span class="fl-req-title">請購（修）單</span>
+            </div>
+            <div class="fl-req-date">填單日期 ${escapeHtml(rocDateText)}</div>
+
+            <table class="fl-table">
+              <colgroup>
+                <col style="width:24%;" />
+                <col style="width:12%;" />
+                <col style="width:7%;" />
+                <col style="width:8%;" />
+                <col style="width:10%;" />
+                <col style="width:12%;" />
+                <col style="width:27%;" />
+              </colgroup>
+              <tr>
+                <th rowspan="2">品 &nbsp; 名</th>
+                <th rowspan="2">規 &nbsp; 格</th>
+                <th rowspan="2">單<br/>位</th>
+                <th rowspan="2">數<br/>量</th>
+                <th colspan="2">估（詢）價</th>
+                <th rowspan="2">用 途 說 明</th>
+              </tr>
+              <tr>
+                <th>單 &nbsp; 價</th>
+                <th>總 &nbsp; 價</th>
+              </tr>
+              ${itemRowsHtml.join('')}
+              <tr style="height:24px;">
+                <td colspan="5" style="text-align:center; font-weight:700; letter-spacing:8px;">合計</td>
+                <td style="text-align:right; font-weight:800;">${effAmt > 0 ? effAmt.toLocaleString('zh-TW') : ''}</td>
+              </tr>
+            </table>
+
+            <!-- Bottom Signature Block -->
+            <table class="fl-table" style="margin-top:8px;">
+              <colgroup>
+                <col style="width:6%;" /><col style="width:20%;" />
+                <col style="width:6%;" /><col style="width:20%;" />
+                <col style="width:6%;" /><col style="width:20%;" />
+                <col style="width:22%;" />
+              </colgroup>
+              <tr>
+                <th colspan="2">請 購 單 位</th>
+                <th colspan="2">經 辦 單 位</th>
+                <th colspan="2">會 &nbsp; 計 &nbsp; 室</th>
+                <th>校 &nbsp;&nbsp; 長</th>
+              </tr>
+              <tr style="height:30px;">
+                <td style="text-align:center; font-size:10.5px;">請購<br/>人</td>
+                <td></td>
+                <td rowspan="2" style="text-align:center; font-size:11px;">經手<br/>人</td>
+                <td rowspan="2"></td>
+                <td rowspan="2" style="text-align:center; font-size:11px;">審核</td>
+                <td rowspan="2"></td>
+                <td rowspan="3" style="height:90px;"></td>
+              </tr>
+              <tr style="height:30px;">
+                <td style="text-align:center; font-size:10.5px;">單位<br/>主管</td>
+                <td></td>
+              </tr>
+              <tr style="height:32px;">
+                <td style="text-align:center; font-size:10.5px;">經費<br/>來源</td>
+                <td style="font-size:10.5px; line-height:1.25;">${escapeHtml(fundingLabel)}<br/>需用日期： &nbsp; 月 &nbsp; 日</td>
+                <td style="text-align:center; font-size:11px;">總務<br/>主任</td>
+                <td></td>
+                <td style="text-align:center; font-size:11px;">主任</td>
+                <td></td>
+              </tr>
+            </table>
+
+            <div class="fl-footer-note">
+              【已於 &nbsp; 年 &nbsp; 月 &nbsp; 日查詢政府電子採購網非屬拒絕往來戶---查詢結果無符合條件資料】
             </div>
           </div>
-
-          <table class="sig-table">
-            <tr>
-              <th>經辦人</th>
-              <th>驗收／證明人</th>
-              <th>單位主管</th>
-              <th>會計室</th>
-              <th>機關首長</th>
-            </tr>
-            <tr>
-              <td></td><td></td><td></td><td></td><td></td>
-            </tr>
-          </table>
         `;
       }
       requestAnimationFrame(scaleA4Preview);

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ga-helper-offline-v3';
+const CACHE_NAME = 'ga-helper-offline-v5';
 const ASSETS = [
   './',
   './index.html',
