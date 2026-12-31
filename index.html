@@ -1093,7 +1093,7 @@
         <div>
           <h1 class="brand-title">總務小助手</h1>
           <div class="brand-sub">
-            <span id="app-version-badge" style="font-weight:800; color:var(--blue-dark); background:var(--blue-soft); padding:1px 7px; border-radius:999px;">v9.3</span>
+            <span id="app-version-badge" style="font-weight:800; color:var(--blue-dark); background:var(--blue-soft); padding:1px 7px; border-radius:999px;">v9.4</span>
             <span id="update-notice-pill" style="display:none; font-weight:800; color:var(--warn); background:var(--warn-soft); border:1px solid #E9C29A; padding:1px 8px; border-radius:999px; cursor:pointer;" onclick="applyAppUpdate()">有新版本</span>
             <span>估價請購・經費控管・單頁輸出</span>
             <span id="net-status" class="net-pill online">● 連線中</span>
@@ -1195,7 +1195,9 @@
         <div class="btn-group" style="margin-bottom:12px;">
           <button type="button" class="btn btn-blue" onclick="triggerFile('quote-camera')">📸 拍估價單</button>
           <button type="button" class="btn btn-outline" onclick="triggerFile('quote-gallery')">🖼️ 相簿選擇</button>
+          <button type="button" id="btn-ocr-quote" class="btn btn-green" onclick="recognizeQuoteToVoucher()">🔍 辨識估價單並帶入</button>
         </div>
+        <div id="quote-ocr-status" class="alert alert-info" style="display:none; margin-bottom:12px;"></div>
         <input type="file" id="quote-camera" accept="image/*" capture="environment" style="display:none;" onchange="handleDocUpload(event,'quote')" />
         <input type="file" id="quote-gallery" accept="image/*" style="display:none;" onchange="handleDocUpload(event,'quote')" />
 
@@ -1433,6 +1435,39 @@
     </div>
   </div>
 
+
+  <!-- Quote OCR Review Modal -->
+  <div id="ocr-modal" class="modal-backdrop" onclick="if(event.target===this) closeOcrModal()">
+    <div class="modal-card">
+      <div class="card-title" style="margin-bottom:12px;">
+        <span>🔍 估價單辨識結果（確認後帶入黏貼憑證）</span>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeOcrModal()">✕ 關閉</button>
+      </div>
+      <div class="form-group">
+        <label for="ocr-vendor-input">廠商名稱</label>
+        <input type="text" id="ocr-vendor-input" />
+      </div>
+      <div class="form-row form-row-2">
+        <div class="form-group">
+          <label for="ocr-item-input">採購／修繕項目</label>
+          <input type="text" id="ocr-item-input" />
+        </div>
+        <div class="form-group">
+          <label for="ocr-amount-input">估價總金額（元）</label>
+          <input type="number" id="ocr-amount-input" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="ocr-raw-text">辨識明細／原始文字（可手動修改，每行格式：品名, 數量, 單價）</label>
+        <textarea id="ocr-raw-text" style="min-height:150px; font-size:0.88em;"></textarea>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn btn-green" style="flex:1;" onclick="applyOcrToVoucher(false)">✅ 帶入明細並留在本頁</button>
+        <button type="button" class="btn btn-rose" style="flex:1;" onclick="applyOcrToVoucher(true)">🧾 帶入並前往黏貼憑證</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Cloud Sync & Offline Backup Modal -->
   <div id="settings-modal" class="modal-backdrop" onclick="if(event.target===this) closeSettings()">
     <div class="modal-card">
@@ -1451,6 +1486,11 @@
           貼上你的 Google Apps Script 網頁應用程式網址後，手機存檔會自動同步到你自己的 Google 試算表與雲端硬碟，回辦公室開電腦就能直接列印 Word。
         </div>
         <input type="text" id="cloud-url-input" placeholder="https://script.google.com/macros/s/....../exec" style="margin-bottom:10px; font-size:0.85em;" />
+        <div class="label-row" style="margin-top:4px;">
+          <label for="gemini-api-key-input">Gemini API Key（選填，用於精準辨識估價單明細）</label>
+          <span id="gemini-key-badge" class="stage-badge">未設定</span>
+        </div>
+        <input type="password" id="gemini-api-key-input" placeholder="AIza...（留空則改用本機文字/貼上解析）" style="margin-bottom:10px; font-size:0.85em;" />
         <div class="btn-group">
           <button type="button" class="btn btn-blue btn-sm" onclick="saveAndTestCloudUrl()">🔗 儲存並測試連線</button>
           <button type="button" class="btn btn-green btn-sm" onclick="pullFromCloud(false)">⬇️ 從雲端拉取最新</button>
@@ -1463,10 +1503,10 @@
       <div class="form-group" style="padding-bottom:12px; border-bottom:1.5px solid var(--border); margin-bottom:14px;">
         <div class="label-row">
           <label>系統版本與更新狀態</label>
-          <span id="modal-version-text" style="font-size:0.84em; font-weight:800; color:var(--blue-dark);">v9.3（2026-12-31.3）</span>
+          <span id="modal-version-text" style="font-size:0.84em; font-weight:800; color:var(--blue-dark);">v9.4（2026-12-31.4）</span>
         </div>
         <div id="update-status-desc" style="font-size:0.8em; color:var(--text-muted); margin:4px 0 8px;">
-          目前使用 v9.3。可隨時檢查 GitHub 是否有較新版本，或一鍵更新。
+          目前使用 v9.4。可隨時檢查 GitHub 是否有較新版本，或一鍵更新。
         </div>
         <div class="btn-group">
           <button type="button" class="btn btn-outline btn-sm" onclick="checkForAppUpdate(false)">🔎 檢查更新</button>
@@ -1491,11 +1531,12 @@
 
   <script>
     /* ==================== CONSTANTS & STATE ==================== */
-    const APP_VERSION = 'v9.3';
-    const APP_BUILD = '2026-12-31.3';
+    const APP_VERSION = 'v9.4';
+    const APP_BUILD = '2026-12-31.4';
     const STORAGE_KEY = 'ga_helper_cases_v2';
     const FONT_STORAGE = 'ga_helper_font_size';
     const CLOUD_URL_KEY = 'ga_helper_cloud_url';
+    const GEMINI_KEY_STORAGE = 'ga_helper_gemini_api_key';
     const LOCK_SHA256 = '3c9e21c31d599837b8c3f20619780b472d01a055047557085da063ac293875a6';
     const LOCK_FNV64 = 'ab5d2a2cea064991';
     const UNLOCK_SESSION_KEY = 'ga_helper_unlocked_session';
@@ -3020,6 +3061,15 @@
         badge.style.color = url ? 'var(--green-dark)' : 'var(--blue-dark)';
       }
       if (inp && document.activeElement !== inp) inp.value = url;
+      const gKey = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+      const gBadge = document.getElementById('gemini-key-badge');
+      const gInp = document.getElementById('gemini-api-key-input');
+      if (gBadge) {
+        gBadge.textContent = gKey ? '已設定' : '未設定';
+        gBadge.style.background = gKey ? 'var(--green-soft)' : 'var(--blue-soft)';
+        gBadge.style.color = gKey ? 'var(--green-dark)' : 'var(--blue-dark)';
+      }
+      if (gInp && document.activeElement !== gInp) gInp.value = gKey;
     }
 
     async function cloudPost(payload) {
@@ -3043,6 +3093,12 @@
         return;
       }
       localStorage.setItem(CLOUD_URL_KEY, url);
+      const gKeyInp = document.getElementById('gemini-api-key-input');
+      if (gKeyInp) {
+        const gKey = (gKeyInp.value || '').trim();
+        if (gKey) localStorage.setItem(GEMINI_KEY_STORAGE, gKey);
+        else localStorage.removeItem(GEMINI_KEY_STORAGE);
+      }
       updateCloudUI();
       showToast('🔄 正在測試 Google 雲端連線...');
       try {
@@ -3203,6 +3259,170 @@
           showToast('✅ 雲端照片已載入完成');
         }
       } catch (e) {}
+    }
+
+
+    /* ==================== QUOTE OCR TO VOUCHER ==================== */
+    let pendingOcrItems = [];
+
+    function setQuoteOcrStatus(msg, type = 'info') {
+      const el = document.getElementById('quote-ocr-status');
+      if (!el) return;
+      el.className = 'alert alert-' + type;
+      el.textContent = msg;
+      el.style.display = msg ? 'flex' : 'none';
+    }
+
+    function openOcrModal() {
+      document.getElementById('ocr-modal').classList.add('open');
+    }
+
+    function closeOcrModal() {
+      document.getElementById('ocr-modal').classList.remove('open');
+    }
+
+    function parseLinesToItems(text) {
+      const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const parsed = [];
+      for (const line of lines) {
+        const clean = line.replace(/^[-*•\d.、]+\s*/, '');
+        const parts = clean.split(/[,，|\t]+/).map(s => s.trim()).filter(Boolean);
+        if (parts.length >= 3) {
+          const qty = Number(parts[1].replace(/[^\d.]/g, '')) || 1;
+          const price = Number(parts[2].replace(/[^\d.]/g, '')) || 0;
+          parsed.push({ name: parts[0], qty, price });
+        } else if (parts.length === 2) {
+          const price = Number(parts[1].replace(/[^\d.]/g, '')) || 0;
+          parsed.push({ name: parts[0], qty: 1, price });
+        } else if (parts.length === 1) {
+          parsed.push({ name: parts[0], qty: 1, price: 0 });
+        }
+      }
+      return parsed;
+    }
+
+    async function recognizeQuoteToVoucher() {
+      syncCurrentCase();
+      const dataUrl = currentCase.quotePhoto || '';
+      const apiKey = (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+
+      if (!dataUrl) {
+        showToast('請先拍照或從相簿選擇「估價單」照片');
+        return;
+      }
+
+      if (!apiKey) {
+        setQuoteOcrStatus('尚未設定 Gemini API Key：已開啟手動核對窗，可貼上估價單文字或直接填寫後帶入黏貼憑證。', 'warn');
+        document.getElementById('ocr-vendor-input').value = currentCase.vendor || '';
+        document.getElementById('ocr-item-input').value = currentCase.item || '';
+        document.getElementById('ocr-amount-input').value = currentCase.invoiceAmount || '';
+        document.getElementById('ocr-raw-text').value = (currentCase.items || [])
+          .filter(it => it.name || it.price)
+          .map(it => `${it.name || ''}, ${it.qty || 1}, ${it.price || 0}`)
+          .join('\n');
+        pendingOcrItems = [];
+        openOcrModal();
+        return;
+      }
+
+      if (!navigator.onLine) {
+        showToast('目前離線中，無法呼叫 AI 辨識估價單');
+        return;
+      }
+
+      const btn = document.getElementById('btn-ocr-quote');
+      if (btn) btn.disabled = true;
+      setQuoteOcrStatus('🔍 正在辨識估價單文字與明細，請稍候...', 'info');
+
+      try {
+        const match = dataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
+        if (!match) throw new Error('圖片格式無效');
+        const mimeType = match[1];
+        const base64Data = match[2];
+
+        const prompt = [
+          '你是台灣學校總務採購助理。請辨識這張估價單圖片，並只回傳純 JSON（不要用 markdown code block），格式如下：',
+          '{"vendor":"廠商名稱","item":"採購或修繕項目簡稱","totalAmount":0,"items":[{"name":"品名規格","qty":1,"price":0}]}',
+          '規則：1. 若有稅額或含稅總價，totalAmount 填含稅合計；2. items 每列盡量拆出 name、qty、price（未稅或單價）；3. 看不清楚的欄位留空字串或 0。'
+        ].join('\n');
+
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: prompt },
+                { inline_data: { mime_type: mimeType, data: base64Data } }
+              ]
+            }]
+          })
+        });
+
+        if (!resp.ok) throw new Error('API HTTP ' + resp.status);
+        const json = await resp.json();
+        const rawText = (((json.candidates || [])[0] || {}).content || {}).parts
+          ? json.candidates[0].content.parts.map(p => p.text || '').join('\n')
+          : '';
+
+        const jsonMatch = rawText.match(/\{[\s\S]*\}/);
+        if (!jsonMatch) throw new Error('無法解析辨識結果');
+        const parsed = JSON.parse(jsonMatch[0]);
+
+        const vendor = String(parsed.vendor || '').trim();
+        const item = String(parsed.item || '').trim();
+        const totalAmount = Number(parsed.totalAmount) || 0;
+        const items = Array.isArray(parsed.items)
+          ? parsed.items.map(it => ({
+              name: String(it.name || '').trim(),
+              qty: Number(it.qty) || 1,
+              price: Number(it.price) || 0
+            })).filter(it => it.name || it.price)
+          : [];
+
+        pendingOcrItems = items;
+        document.getElementById('ocr-vendor-input').value = vendor || currentCase.vendor || '';
+        document.getElementById('ocr-item-input').value = item || currentCase.item || '';
+        document.getElementById('ocr-amount-input').value = totalAmount > 0 ? totalAmount : '';
+        document.getElementById('ocr-raw-text').value = items
+          .map(it => `${it.name}, ${it.qty}, ${it.price}`)
+          .join('\n');
+
+        setQuoteOcrStatus(`✅ 辨識完成（共 ${items.length} 項明細），請核對後按下方按鈕帶入黏貼憑證。`, 'info');
+        openOcrModal();
+      } catch (err) {
+        setQuoteOcrStatus('⚠️ 自動辨識失敗（' + (err && err.message ? err.message : '網路或金鑰問題') + '），可改用下方手動貼上帶入。', 'warn');
+        document.getElementById('ocr-vendor-input').value = currentCase.vendor || '';
+        document.getElementById('ocr-item-input').value = currentCase.item || '';
+        document.getElementById('ocr-amount-input').value = currentCase.invoiceAmount || '';
+        document.getElementById('ocr-raw-text').value = '';
+        openOcrModal();
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function applyOcrToVoucher(goPrint) {
+      const vendor = (document.getElementById('ocr-vendor-input').value || '').trim();
+      const item = (document.getElementById('ocr-item-input').value || '').trim();
+      const rawText = document.getElementById('ocr-raw-text').value || '';
+      const parsedItems = parseLinesToItems(rawText);
+
+      if (vendor) currentCase.vendor = vendor;
+      if (item) currentCase.item = item;
+      if (parsedItems.length > 0) {
+        currentCase.items = parsedItems;
+      }
+
+      populateFormFromCase();
+      closeOcrModal();
+      setQuoteOcrStatus('✅ 已將估價單明細帶入請購明細與黏貼憑證！', 'info');
+      showToast('✅ 已帶入黏貼憑證，請再核對金額');
+
+      if (goPrint) {
+        setOutputMode('voucher');
+        switchTab('print');
+      }
     }
 
     /* ==================== SETTINGS & BACKUP ==================== */
