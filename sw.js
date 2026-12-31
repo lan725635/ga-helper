@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ga-helper-offline-v1';
+const CACHE_NAME = 'ga-helper-offline-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -26,10 +26,6 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  // Do not cache Gemini API requests
-  if (event.request.url.includes('generativelanguage.googleapis.com')) {
-    return;
-  }
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
