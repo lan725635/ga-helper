@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ga-helper-offline-v5';
+const CACHE_NAME = 'ga-helper-offline-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -26,16 +26,20 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  // Never intercept cross-origin requests (e.g. Google Apps Script cloud sync) or non-GET
+  if (req.method !== 'GET' || !req.url.startsWith(self.location.origin)) {
+    return;
+  }
+  // Network-First: always fetch latest version when online; fallback to cache offline
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        if (response && response.status === 200 && response.type === 'basic') {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        }
-        return response;
-      }).catch(() => caches.match('./index.html'));
-    })
+    fetch(req).then((response) => {
+      if (response && response.status === 200 && response.type === 'basic') {
+        const clone = response.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+      }
+      return response;
+    }).catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
   );
 });
+// ga-helper-v9-cloud

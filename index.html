@@ -610,7 +610,7 @@
       color: #000;
       padding: 12mm 14mm;
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
-      font-family: "DFKai-SB", "BiauKai", "PingFang TC", "Microsoft JhengHei", serif;
+      font-family: "仿宋", "FangSong", "仿宋_GB2312", "STFangsong", "華文仿宋", "DFKai-SB", "BiauKai", serif;
       font-size: 13px;
       line-height: 1.4;
       display: flex;
@@ -834,12 +834,15 @@
       accent-color: var(--blue);
     }
 
-    /* Fenglin Official Voucher + Purchase Requisition (Single-Page A4) */
+    /* Fenglin Official Voucher + Purchase Requisition (Single-Page A4 Full) */
+    .a4-sheet.fl-mode {
+      padding: 8mm 10mm 7mm 10mm;
+      display: block;
+    }
     .fl-sheet-wrap {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      font-family: "DFKai-SB", "BiauKai", "Microsoft JhengHei", "PingFang TC", serif;
+      display: block;
+      width: 100%;
+      font-family: "仿宋", "FangSong", "仿宋_GB2312", "STFangsong", "華文仿宋", "DFKai-SB", "BiauKai", serif;
       color: #000;
     }
     .fl-top-head {
@@ -847,56 +850,57 @@
       text-align: center;
       margin-bottom: 4px;
       padding-top: 2px;
+      min-height: 68px;
     }
     .fl-org-title {
       display: inline-block;
-      font-size: 21px;
+      font-size: 24px;
       font-weight: 800;
       letter-spacing: 3px;
       border-bottom: 1.5px solid #000;
       line-height: 1.25;
-      padding: 0 4px;
+      padding: 0 6px;
     }
     .fl-doc-title {
       display: inline-block;
-      font-size: 20px;
+      font-size: 23px;
       font-weight: 800;
-      letter-spacing: 5px;
+      letter-spacing: 6px;
       border-bottom: 1.5px solid #000;
       line-height: 1.25;
-      padding: 0 6px;
-      margin-top: 2px;
+      padding: 0 8px;
+      margin-top: 3px;
     }
     .fl-petty-box {
       position: absolute;
       top: 0;
       right: 0;
       border-collapse: collapse;
-      font-size: 11px;
-      width: 34mm;
+      font-size: 12px;
+      width: 38mm;
     }
     .fl-petty-box td {
       border: 1px solid #000;
       text-align: center;
-      padding: 2px 3px;
-      line-height: 1.25;
+      padding: 2px 4px;
+      line-height: 1.3;
     }
     .fl-subline {
-      font-size: 12px;
-      margin: 5px 0 3px 2px;
+      font-size: 13.5px;
+      margin: 4px 0 4px 2px;
       letter-spacing: 0.5px;
     }
     .fl-table {
       width: 100%;
       border-collapse: collapse;
       table-layout: fixed;
-      font-size: 12px;
+      font-size: 13.5px;
     }
     .fl-table th, .fl-table td {
       border: 1px solid #000;
-      padding: 3px 4px;
+      padding: 3px 5px;
       vertical-align: middle;
-      line-height: 1.35;
+      line-height: 1.4;
     }
     .fl-table th {
       font-weight: 700;
@@ -904,63 +908,63 @@
       background: #fff;
     }
     .fl-digit-th {
-      font-size: 10px;
+      font-size: 11px;
       padding: 2px 1px !important;
       line-height: 1.15;
     }
     .fl-digit-td {
       text-align: center;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 16px;
       padding: 2px 0 !important;
     }
     .fl-paste-line {
-      margin: 4px 0 2px;
+      margin: 12px 0 2px;
       text-align: center;
-      font-size: 11.5px;
-      letter-spacing: 4px;
+      font-size: 12.5px;
+      letter-spacing: 5px;
       position: relative;
-      border-top: 1px dashed #333;
+      border-top: 1.5px dashed #222;
       padding-top: 2px;
     }
     .fl-paste-line-label {
       position: relative;
-      top: -10px;
+      top: -11px;
       background: #fff;
-      padding: 0 8px;
+      padding: 0 10px;
       display: inline-block;
     }
     .fl-eco-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      font-size: 11.5px;
+      font-size: 12.5px;
       margin-top: -6px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .fl-req-title-wrap {
       text-align: center;
-      margin: 6px 0 3px;
+      margin: 2px 0 2px;
     }
     .fl-req-title {
       display: inline-block;
-      font-size: 19px;
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: 4px;
+      letter-spacing: 5px;
       border-bottom: 1.5px solid #000;
       line-height: 1.25;
-      padding: 0 4px;
+      padding: 0 6px;
     }
     .fl-req-date {
       text-align: center;
-      font-size: 12px;
+      font-size: 13.5px;
       margin-bottom: 4px;
     }
     .fl-footer-note {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
-      margin-top: 5px;
-      line-height: 1.3;
+      margin-top: 6px;
+      line-height: 1.35;
     }
 
     /* Print Styles: Exact Single-Page A4 */
@@ -1005,6 +1009,9 @@
         box-shadow: none !important;
         page-break-after: avoid !important;
         break-after: avoid !important;
+      }
+      .a4-sheet.fl-mode {
+        padding: 8mm 10mm 7mm 10mm !important;
       }
     }
   </style>
@@ -1069,7 +1076,8 @@
           <button type="button" data-font="lg" class="active" onclick="setFontSize('lg')">大</button>
           <button type="button" data-font="xl" onclick="setFontSize('xl')">特大</button>
         </div>
-        <button type="button" class="icon-btn" onclick="openSettings()">💾 備份</button>
+        <button type="button" id="hdr-sync-btn" class="icon-btn" style="display:none;" onclick="pullFromCloud(false)">🔄 同步</button>
+        <button type="button" class="icon-btn" onclick="openSettings()">☁️ 雲端／備份</button>
       </div>
     </div>
 
@@ -1350,7 +1358,10 @@
           <input type="text" id="voucher-org-input" value="高雄市立鳳林國民中學" placeholder="留空不顯示校名，可自行修改" oninput="renderPrintSheet()" />
         </div>
 
-        <button type="button" class="btn btn-rose" style="width:100%; padding:14px;" onclick="window.print()">🖨️ 列印 / 存成單頁 A4 PDF</button>
+        <div class="btn-group" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <button type="button" class="btn btn-rose" style="width:100%; padding:14px;" onclick="window.print()">🖨️ 列印 / 存成 A4 PDF</button>
+          <button type="button" id="btn-export-word" class="btn btn-blue" style="width:100%; padding:14px;" onclick="exportWordDoc()">📄 下載 Word 檔 (.doc)</button>
+        </div>
       </div>
 
       <div class="a4-viewport" id="a4-viewport">
@@ -1391,18 +1402,37 @@
     </div>
   </div>
 
-  <!-- Offline Backup Modal -->
+  <!-- Cloud Sync & Offline Backup Modal -->
   <div id="settings-modal" class="modal-backdrop" onclick="if(event.target===this) closeSettings()">
     <div class="modal-card">
       <div class="card-title" style="margin-bottom:14px;">
-        <span>💾 離線資料備份與還原</span>
+        <span>☁️ Google 雲端同步與離線備份</span>
         <button type="button" class="btn btn-outline btn-sm" onclick="closeSettings()">✕ 關閉</button>
       </div>
 
+      <!-- Cloud Sync Section -->
+      <div class="form-group" style="padding-bottom:14px; border-bottom:1.5px solid var(--border); margin-bottom:14px;">
+        <div class="label-row">
+          <label for="cloud-url-input">Google 雲端同步網址（Apps Script）</label>
+          <span id="cloud-status-badge" class="stage-badge">未設定</span>
+        </div>
+        <div style="font-size:0.8em; color:var(--text-muted); margin:4px 0 8px;">
+          貼上你的 Google Apps Script 網頁應用程式網址後，手機存檔會自動同步到你自己的 Google 試算表與雲端硬碟，回辦公室開電腦就能直接列印 Word。
+        </div>
+        <input type="text" id="cloud-url-input" placeholder="https://script.google.com/macros/s/....../exec" style="margin-bottom:10px; font-size:0.85em;" />
+        <div class="btn-group">
+          <button type="button" class="btn btn-blue btn-sm" onclick="saveAndTestCloudUrl()">🔗 儲存並測試連線</button>
+          <button type="button" class="btn btn-green btn-sm" onclick="pullFromCloud(false)">⬇️ 從雲端拉取最新</button>
+          <button type="button" class="btn btn-rose btn-sm" onclick="pushAllLocalToCloud()">⬆️ 本機案件上傳雲端</button>
+          <button type="button" class="btn btn-danger-outline btn-sm" onclick="clearCloudUrl()">✕ 解除雲端</button>
+        </div>
+      </div>
+
+      <!-- Offline Backup Section -->
       <div class="form-group" style="margin-bottom:0;">
-        <label>完整資料備份與還原（換手機或同步電腦用）</label>
-        <div style="font-size:0.82em; color:var(--text-muted); margin:6px 0 12px;">
-          純離線版資料儲存在這台裝置的瀏覽器裡，不會上傳至任何伺服器。建議定期下載備份檔保存到雲端硬碟，換裝置時即可一鍵還原。
+        <label>本機離線備份與還原（JSON 檔）</label>
+        <div style="font-size:0.8em; color:var(--text-muted); margin:6px 0 10px;">
+          即使沒有網路也能使用；建議偶爾下載一份完整備份檔留存。
         </div>
         <div class="btn-group">
           <button type="button" class="btn btn-green btn-sm" onclick="exportBackupJSON()">💾 下載完整備份 (.json)</button>
@@ -1417,6 +1447,7 @@
     /* ==================== CONSTANTS & STATE ==================== */
     const STORAGE_KEY = 'ga_helper_cases_v2';
     const FONT_STORAGE = 'ga_helper_font_size';
+    const CLOUD_URL_KEY = 'ga_helper_cloud_url';
     const LOCK_SHA256 = '3c9e21c31d599837b8c3f20619780b472d01a055047557085da063ac293875a6';
     const LOCK_FNV64 = 'ab5d2a2cea064991';
     const UNLOCK_SESSION_KEY = 'ga_helper_unlocked_session';
@@ -1453,6 +1484,10 @@
       // Load cases or initialize generic sample data (NO school names)
       loadCases();
       createNewCase(true);
+      updateCloudUI();
+      if (getCloudUrl() && navigator.onLine) {
+        pullFromCloud(true);
+      }
 
       // Network status listeners
       updateNetStatus();
@@ -2027,8 +2062,8 @@
       const file = ev.target.files[0];
       if (!file) return;
       const dataUrl = await compressImage(file, 1400, 0.78);
-      if (type === 'quote') currentCase.quotePhoto = dataUrl;
-      else currentCase.invoicePhoto = dataUrl;
+      if (type === 'quote') { currentCase.quotePhoto = dataUrl; currentCase.quotePhotoId = ''; }
+      else { currentCase.invoicePhoto = dataUrl; currentCase.invoicePhotoId = ''; }
       renderDocPreview(type, dataUrl);
       ev.target.value = '';
       showToast(type === 'quote' ? '已上傳估價單照片' : '已上傳發票照片');
@@ -2047,8 +2082,8 @@
     }
 
     function clearDoc(type) {
-      if (type === 'quote') currentCase.quotePhoto = '';
-      else currentCase.invoicePhoto = '';
+      if (type === 'quote') { currentCase.quotePhoto = ''; currentCase.quotePhotoId = ''; }
+      else { currentCase.invoicePhoto = ''; currentCase.invoicePhotoId = ''; }
       renderDocPreview(type, '');
     }
 
@@ -2057,6 +2092,7 @@
       if (!file) return;
       const dataUrl = await compressImage(file, 1200, 0.74);
       currentCase.photos[idx].dataUrl = dataUrl;
+      currentCase.photos[idx].driveFileId = '';
       renderPhotoList();
       ev.target.value = '';
       showToast(`已上傳照片 ${idx + 1}`);
@@ -2077,7 +2113,15 @@
       currentCase.isNew = false;
       document.getElementById('editing-badge').textContent = '已儲存';
       persistCases();
-      showToast('✅ 案件已儲存至本機！');
+      if (getCloudUrl() && navigator.onLine) {
+        showToast('☁️ 已存本機，正在同步至 Google 雲端...');
+        pushSingleCaseToCloud(copy).then((ok) => {
+          if (ok) showToast('✅ 已儲存並同步至 Google 雲端！');
+          else showToast('⚠️ 本機已存檔，但雲端同步失敗（稍後可補傳）');
+        });
+      } else {
+        showToast('✅ 案件已儲存至本機！');
+      }
     }
 
     /* ==================== VOICE & GEMINI AI ==================== */
@@ -2197,6 +2241,9 @@
       const srcLabel = c.source === 'grant' ? '場地獎勵金' : '一般校內經費';
       const catLabel = c.category === 'current' ? '經常門' : '資本門';
 
+      const wordBtn = document.getElementById('btn-export-word');
+      if (wordBtn) wordBtn.style.display = (outputMode === 'voucher') ? 'inline-flex' : 'none';
+      sheet.classList.toggle('fl-mode', outputMode === 'voucher');
       if (outputMode === 'photos') {
         const slots = [];
         for (let i = 0; i < photoGridCount; i++) {
@@ -2260,6 +2307,7 @@
 
         const filledItems = (c.items || []).filter(it => (it.name || '').trim() || Number(it.price) > 0);
         const totalRows = Math.max(4, filledItems.length);
+        const rowH = totalRows > 5 ? 28 : 35;
         const itemRowsHtml = [];
         for (let i = 0; i < totalRows; i++) {
           const it = filledItems[i];
@@ -2267,16 +2315,16 @@
           const price = it ? (Number(it.price) || 0) : '';
           const sub = it ? (qty * price) : '';
           const purposeCell = i === 0
-            ? `<td rowspan="${totalRows + 1}" style="vertical-align:top; text-align:left; font-size:11.5px; padding:5px;">${escapeHtml(purposeReq)}</td>`
+            ? `<td rowspan="${totalRows + 1}" style="vertical-align:top; text-align:left; font-size:13px; padding:6px;">${escapeHtml(purposeReq)}</td>`
             : '';
           itemRowsHtml.push(`
-            <tr style="height:24px;">
-              <td style="text-align:left;">${it ? escapeHtml(it.name || '') : ''}</td>
-              <td style="text-align:center;">${it ? escapeHtml(it.spec || '') : ''}</td>
-              <td style="text-align:center;">${it ? escapeHtml(it.unit || '') : ''}</td>
-              <td style="text-align:center;">${it ? qty : ''}</td>
-              <td style="text-align:right;">${it ? price.toLocaleString('zh-TW') : ''}</td>
-              <td style="text-align:right;">${it ? sub.toLocaleString('zh-TW') : ''}</td>
+            <tr style="height:${rowH}px;">
+              <td style="text-align:left; font-size:13px;">${it ? escapeHtml(it.name || '') : ''}</td>
+              <td style="text-align:center; font-size:13px;">${it ? escapeHtml(it.spec || '') : ''}</td>
+              <td style="text-align:center; font-size:13px;">${it ? escapeHtml(it.unit || '') : ''}</td>
+              <td style="text-align:center; font-size:13.5px; font-weight:700;">${it ? qty : ''}</td>
+              <td style="text-align:right; font-size:13.5px; font-weight:700;">${it ? price.toLocaleString('zh-TW') : ''}</td>
+              <td style="text-align:right; font-size:13.5px; font-weight:700;">${it ? sub.toLocaleString('zh-TW') : ''}</td>
               ${purposeCell}
             </tr>
           `);
@@ -2292,7 +2340,7 @@
               <div><span class="fl-doc-title">粘貼憑證用紙</span></div>
               <table class="fl-petty-box">
                 <tr><td>零用金付訖<br/>年 &nbsp; 月 &nbsp; 日</td></tr>
-                <tr><td style="height:18px;"></td></tr>
+                <tr><td style="height:24px;"></td></tr>
               </table>
             </div>
 
@@ -2303,19 +2351,19 @@
             <table class="fl-table">
               <colgroup>
                 <col style="width:11%;" />
-                <col style="width:32%;" />
-                <col style="width:3.4%;" /><col style="width:3.4%;" /><col style="width:3.4%;" />
-                <col style="width:3.4%;" /><col style="width:3.4%;" /><col style="width:3.4%;" />
-                <col style="width:3.4%;" /><col style="width:3.4%;" /><col style="width:3.4%;" />
-                <col style="width:26.4%;" />
+                <col style="width:31%;" />
+                <col style="width:3.55%;" /><col style="width:3.55%;" /><col style="width:3.55%;" />
+                <col style="width:3.55%;" /><col style="width:3.55%;" /><col style="width:3.55%;" />
+                <col style="width:3.55%;" /><col style="width:3.55%;" /><col style="width:3.55%;" />
+                <col style="width:26.05%;" />
               </colgroup>
-              <tr>
-                <th rowspan="2">憑證編號</th>
-                <th rowspan="2">預 &nbsp; 算 &nbsp; 科 &nbsp; 目</th>
-                <th colspan="9">金 &nbsp;&nbsp;&nbsp;&nbsp; 額</th>
-                <th rowspan="2">用 途 說 明</th>
+              <tr style="height:26px;">
+                <th rowspan="2" style="font-size:13.5px;">憑證編號</th>
+                <th rowspan="2" style="font-size:14px;">預 &nbsp; 算 &nbsp; 科 &nbsp; 目</th>
+                <th colspan="9" style="font-size:14px;">金 &nbsp;&nbsp;&nbsp;&nbsp; 額</th>
+                <th rowspan="2" style="font-size:14px;">用 途 說 明</th>
               </tr>
-              <tr>
+              <tr style="height:30px;">
                 <th class="fl-digit-th">億</th>
                 <th class="fl-digit-th">千<br/>萬</th>
                 <th class="fl-digit-th">百<br/>萬</th>
@@ -2326,62 +2374,61 @@
                 <th class="fl-digit-th">十</th>
                 <th class="fl-digit-th">元</th>
               </tr>
-              <tr style="height:64px;">
-                <td style="text-align:center;">第 &nbsp; 號</td>
-                <td style="font-size:11.5px; line-height:1.75; vertical-align:middle;">
-                  業務計畫：______________<br/>
-                  工作計畫：______________<br/>
-                  用途別：________________
+              <tr style="height:112px;">
+                <td style="text-align:center; font-size:14px;">第 &nbsp; 號</td>
+                <td style="font-size:13px; line-height:2.05; vertical-align:middle; padding:5px 7px;">
+                  業務計畫：_________________<br/>
+                  工作計畫：_________________<br/>
+                  用途別：___________________
                 </td>
                 ${digits.map(d => `<td class="fl-digit-td">${d}</td>`).join('')}
-                <td style="vertical-align:top; text-align:left; font-size:11.5px; padding:5px;">
+                <td style="vertical-align:top; text-align:left; font-size:13px; padding:6px; line-height:1.45;">
                   ${escapeHtml(purposeTop)}
                 </td>
               </tr>
             </table>
 
-            <!-- Top Signature Block -->
+            <!-- Top Signature Block (Clean Flat 7-Row Grid, Zero Nested Table Bugs) -->
             <table class="fl-table" style="margin-top:8px;">
               <colgroup>
-                <col style="width:6%;" /><col style="width:20%;" />
-                <col style="width:6%;" /><col style="width:21%;" />
-                <col style="width:6%;" /><col style="width:21%;" />
+                <col style="width:6.5%;" /><col style="width:19.5%;" />
+                <col style="width:6.5%;" /><col style="width:20.5%;" />
+                <col style="width:6.5%;" /><col style="width:20.5%;" />
                 <col style="width:20%;" />
               </colgroup>
-              <tr>
+              <tr style="height:28px;">
                 <th colspan="2">經 辦 單 位</th>
-                <td rowspan="7" style="text-align:center; padding:0;">
-                  <table style="width:100%; height:100%; border-collapse:collapse; font-size:11px;">
-                    <tr><td style="border:none; border-bottom:1px solid #000; height:33%;">保<br/>管</td></tr>
-                    <tr><td style="border:none; border-bottom:1px solid #000; height:33%;">財<br/>登</td></tr>
-                    <tr><td style="border:none; height:34%;">驗收<br/>或<br/>證明</td></tr>
-                  </table>
-                </td>
-                <td rowspan="7" style="padding:0;">
-                  <table style="width:100%; height:100%; border-collapse:collapse;">
-                    <tr><td style="border:none; border-bottom:1px solid #000; height:33%;"></td></tr>
-                    <tr><td style="border:none; border-bottom:1px solid #000; height:33%;"></td></tr>
-                    <tr><td style="border:none; height:34%;"></td></tr>
-                  </table>
-                </td>
+                <td rowspan="3" style="text-align:center; font-size:12.5px;">保<br/>管</td>
+                <td rowspan="3"></td>
                 <th colspan="2">會 &nbsp; 計 &nbsp; 室</th>
                 <th>校 &nbsp;&nbsp; 長</th>
               </tr>
-              <tr style="height:44px;">
-                <td style="text-align:center; font-size:11px;">經手<br/>人</td>
-                <td></td>
-                <td style="text-align:center; font-size:11px;">審核</td>
-                <td></td>
-                <td rowspan="2" style="height:96px;"></td>
+              <tr style="height:26px;">
+                <td rowspan="3" style="text-align:center; font-size:12.5px;">經手<br/>人</td>
+                <td rowspan="3"></td>
+                <td rowspan="3" style="text-align:center; font-size:12.5px;">審核</td>
+                <td rowspan="3"></td>
+                <td rowspan="6"></td>
               </tr>
-              <tr style="height:52px;">
-                <td style="text-align:center; font-size:11px;">總務<br/>主任</td>
-                <td></td>
-                <td style="text-align:center; font-size:11px;">主任</td>
-                <td></td>
+              <tr style="height:26px;"></tr>
+              <tr style="height:26px;">
+                <td rowspan="2" style="text-align:center; font-size:12px;">財務<br/>登記</td>
+                <td rowspan="2"></td>
               </tr>
+              <tr style="height:26px;">
+                <td rowspan="3" style="text-align:center; font-size:12.5px;">總務<br/>主任</td>
+                <td rowspan="3"></td>
+                <td rowspan="3" style="text-align:center; font-size:12.5px;">主任</td>
+                <td rowspan="3"></td>
+              </tr>
+              <tr style="height:26px;">
+                <td rowspan="2" style="text-align:center; font-size:12px;">驗收<br/>或<br/>證明</td>
+                <td rowspan="2"></td>
+              </tr>
+              <tr style="height:26px;"></tr>
             </table>
 
+            <!-- Paste Line -->
             <div class="fl-paste-line">
               <span class="fl-paste-line-label">憑 &nbsp; 證 &nbsp; 粘 &nbsp; 貼 &nbsp; 線</span>
             </div>
@@ -2390,9 +2437,6 @@
               <span>(請經手人於憑證粘貼處背面加蓋齊縫章)</span>
               <span></span>
             </div>
-
-            <!-- Spacer for actual receipt pasting -->
-            <div style="flex:1; min-height:24mm;"></div>
 
             <!-- Bottom: 請購（修）單 -->
             <div class="fl-req-title-wrap">
@@ -2410,7 +2454,7 @@
                 <col style="width:12%;" />
                 <col style="width:27%;" />
               </colgroup>
-              <tr>
+              <tr style="height:26px;">
                 <th rowspan="2">品 &nbsp; 名</th>
                 <th rowspan="2">規 &nbsp; 格</th>
                 <th rowspan="2">單<br/>位</th>
@@ -2418,50 +2462,50 @@
                 <th colspan="2">估（詢）價</th>
                 <th rowspan="2">用 途 說 明</th>
               </tr>
-              <tr>
+              <tr style="height:26px;">
                 <th>單 &nbsp; 價</th>
                 <th>總 &nbsp; 價</th>
               </tr>
               ${itemRowsHtml.join('')}
-              <tr style="height:24px;">
-                <td colspan="5" style="text-align:center; font-weight:700; letter-spacing:8px;">合計</td>
-                <td style="text-align:right; font-weight:800;">${effAmt > 0 ? effAmt.toLocaleString('zh-TW') : ''}</td>
+              <tr style="height:32px;">
+                <td colspan="5" style="text-align:center; font-weight:700; letter-spacing:10px; font-size:14px;">合計</td>
+                <td style="text-align:right; font-weight:800; font-size:14px;">${effAmt > 0 ? effAmt.toLocaleString('zh-TW') : ''}</td>
               </tr>
             </table>
 
             <!-- Bottom Signature Block -->
             <table class="fl-table" style="margin-top:8px;">
               <colgroup>
-                <col style="width:6%;" /><col style="width:20%;" />
-                <col style="width:6%;" /><col style="width:20%;" />
-                <col style="width:6%;" /><col style="width:20%;" />
+                <col style="width:6.5%;" /><col style="width:19.5%;" />
+                <col style="width:6.5%;" /><col style="width:19.5%;" />
+                <col style="width:6.5%;" /><col style="width:19.5%;" />
                 <col style="width:22%;" />
               </colgroup>
-              <tr>
+              <tr style="height:28px;">
                 <th colspan="2">請 購 單 位</th>
                 <th colspan="2">經 辦 單 位</th>
                 <th colspan="2">會 &nbsp; 計 &nbsp; 室</th>
                 <th>校 &nbsp;&nbsp; 長</th>
               </tr>
-              <tr style="height:30px;">
-                <td style="text-align:center; font-size:10.5px;">請購<br/>人</td>
+              <tr style="height:48px;">
+                <td style="text-align:center; font-size:12px;">請購<br/>人</td>
                 <td></td>
-                <td rowspan="2" style="text-align:center; font-size:11px;">經手<br/>人</td>
+                <td rowspan="2" style="text-align:center; font-size:12.5px;">經手<br/>人</td>
                 <td rowspan="2"></td>
-                <td rowspan="2" style="text-align:center; font-size:11px;">審核</td>
+                <td rowspan="2" style="text-align:center; font-size:12.5px;">審核</td>
                 <td rowspan="2"></td>
-                <td rowspan="3" style="height:90px;"></td>
+                <td rowspan="3"></td>
               </tr>
-              <tr style="height:30px;">
-                <td style="text-align:center; font-size:10.5px;">單位<br/>主管</td>
+              <tr style="height:48px;">
+                <td style="text-align:center; font-size:12px;">單位<br/>主管</td>
                 <td></td>
               </tr>
-              <tr style="height:32px;">
-                <td style="text-align:center; font-size:10.5px;">經費<br/>來源</td>
-                <td style="font-size:10.5px; line-height:1.25;">${escapeHtml(fundingLabel)}<br/>需用日期： &nbsp; 月 &nbsp; 日</td>
-                <td style="text-align:center; font-size:11px;">總務<br/>主任</td>
+              <tr style="height:60px;">
+                <td style="text-align:center; font-size:12px;">經費<br/>來源</td>
+                <td style="font-size:11.5px; line-height:1.4; padding:4px 5px;">${escapeHtml(fundingLabel)}<br/>需用日期： &nbsp; 月 &nbsp; 日</td>
+                <td style="text-align:center; font-size:12.5px;">總務<br/>主任</td>
                 <td></td>
-                <td style="text-align:center; font-size:11px;">主任</td>
+                <td style="text-align:center; font-size:12.5px;">主任</td>
                 <td></td>
               </tr>
             </table>
@@ -2487,6 +2531,287 @@
       box.style.transform = `scale(${scale})`;
       box.style.width = sheetW + 'px';
       box.style.height = (sheetH * scale) + 'px';
+    }
+
+
+    function exportWordDoc() {
+      syncCurrentCase();
+      const c = currentCase;
+      const org = (document.getElementById('voucher-org-input').value || '').trim();
+      const srcLabel = c.source === 'grant' ? '場地獎勵金' : '一般校內經費';
+      const catLabel = c.category === 'current' ? '經常門' : '資本門';
+      const fundingLabel = srcLabel + (catLabel ? '（' + catLabel + '）' : '');
+      const effAmt = Math.round(getCaseEffectiveAmount(c));
+      const amtStr = effAmt > 0 ? '$' + String(effAmt) : '';
+      const digits = new Array(9).fill('');
+      if (amtStr) {
+        for (let i = 0; i < amtStr.length && i < 9; i++) {
+          digits[8 - i] = amtStr[amtStr.length - 1 - i];
+        }
+      }
+      const rocDateText = c.date ? toROCDate(c.date) : '   年   月   日';
+      const purposeTop = [(c.vendor || ''), (c.item || '')].filter(Boolean).join('');
+      const purposeReqParts = [];
+      if (c.item) purposeReqParts.push(c.item);
+      if (c.reason) purposeReqParts.push('（' + c.reason + '）');
+      else if (c.location) purposeReqParts.push('（' + c.location + '）');
+      const purposeReq = purposeReqParts.join('');
+
+      const filledItems = (c.items || []).filter(it => (it.name || '').trim() || Number(it.price) > 0);
+      const totalRows = Math.max(4, filledItems.length);
+      const itemRowsHtml = [];
+      for (let i = 0; i < totalRows; i++) {
+        const it = filledItems[i];
+        const qty = it ? (Number(it.qty) || 0) : '';
+        const price = it ? (Number(it.price) || 0) : '';
+        const sub = it ? (qty * price) : '';
+        const purposeCell = i === 0
+          ? `<td rowspan="${totalRows + 1}" valign="top" style="border:1px solid #000; padding:4pt 5pt; font-size:11pt; text-align:left;">${escapeHtml(purposeReq)}</td>`
+          : '';
+        itemRowsHtml.push(`
+          <tr style="height:28pt;">
+            <td style="border:1px solid #000; padding:2pt 4pt; font-size:11pt;">${it ? escapeHtml(it.name || '') : ''}</td>
+            <td style="border:1px solid #000; padding:2pt 4pt; font-size:11pt; text-align:center;">${it ? escapeHtml(it.spec || '') : ''}</td>
+            <td style="border:1px solid #000; padding:2pt 4pt; font-size:11pt; text-align:center;">${it ? escapeHtml(it.unit || '') : ''}</td>
+            <td style="border:1px solid #000; padding:2pt 4pt; font-size:11pt; text-align:center; font-weight:bold;">${it ? qty : ''}</td>
+            <td style="border:1px solid #000; padding:2pt 4pt; font-size:11pt; text-align:right; font-weight:bold;">${it ? price.toLocaleString('zh-TW') : ''}</td>
+            <td style="border:1px solid #000; padding:2pt 4pt; font-size:11pt; text-align:right; font-weight:bold;">${it ? sub.toLocaleString('zh-TW') : ''}</td>
+            ${purposeCell}
+          </tr>
+        `);
+      }
+
+      const wordDoc = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <title>粘貼憑證用紙</title>
+          <style>
+            @page WordSection1 {
+              size: 210mm 297mm;
+              margin: 8mm 10mm 7mm 10mm;
+              mso-header-margin: 0mm;
+              mso-footer-margin: 0mm;
+            }
+            div.WordSection1 { page: WordSection1; }
+            body {
+              font-family: "仿宋", "FangSong", "仿宋_GB2312", "STFangsong", "華文仿宋", "標楷體", "DFKai-SB", serif;
+              color: #000;
+              margin: 0;
+              padding: 0;
+            }
+            table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+          </style>
+        </head>
+        <body>
+          <div class="WordSection1">
+            <!-- Header table (zero app name) -->
+            <table style="border:none; width:100%; margin-bottom:2pt;">
+              <tr>
+                <td style="border:none; width:22%;"></td>
+                <td style="border:none; width:56%; text-align:center; vertical-align:top;">
+                  <div style="font-size:19pt; font-weight:bold; letter-spacing:2pt; text-decoration:underline; line-height:1.25;">${org ? escapeHtml(org) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</div>
+                  <div style="font-size:18pt; font-weight:bold; letter-spacing:4pt; text-decoration:underline; line-height:1.25; margin-top:2pt;">粘貼憑證用紙</div>
+                </td>
+                <td style="border:none; width:22%; vertical-align:top; text-align:right;">
+                  <table style="width:100%; border-collapse:collapse;">
+                    <tr><td style="border:1px solid #000; text-align:center; font-size:9.5pt; padding:2pt;">零用金付訖<br/>年 &nbsp; 月 &nbsp; 日</td></tr>
+                    <tr><td style="border:1px solid #000; height:18pt;"></td></tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+
+            <div style="font-size:11pt; margin:4pt 0 3pt 2pt;">
+              &nbsp;&nbsp;年 &nbsp; 月 &nbsp; 日（付款憑單、支出傳票）第 &nbsp;&nbsp;&nbsp; 號 &nbsp; 憑證共 &nbsp; 張
+            </div>
+
+            <!-- Main Voucher Table -->
+            <table>
+              <colgroup>
+                <col style="width:11%;" />
+                <col style="width:31%;" />
+                <col style="width:3.55%;" /><col style="width:3.55%;" /><col style="width:3.55%;" />
+                <col style="width:3.55%;" /><col style="width:3.55%;" /><col style="width:3.55%;" />
+                <col style="width:3.55%;" /><col style="width:3.55%;" /><col style="width:3.55%;" />
+                <col style="width:26.05%;" />
+              </colgroup>
+              <tr style="height:20pt;">
+                <th rowspan="2" style="border:1px solid #000; font-size:11pt; text-align:center;">憑證編號</th>
+                <th rowspan="2" style="border:1px solid #000; font-size:11.5pt; text-align:center;">預 &nbsp; 算 &nbsp; 科 &nbsp; 目</th>
+                <th colspan="9" style="border:1px solid #000; font-size:11.5pt; text-align:center;">金 &nbsp;&nbsp;&nbsp;&nbsp; 額</th>
+                <th rowspan="2" style="border:1px solid #000; font-size:11.5pt; text-align:center;">用 途 說 明</th>
+              </tr>
+              <tr style="height:24pt;">
+                <th style="border:1px solid #000; font-size:8.5pt; text-align:center;">億</th>
+                <th style="border:1px solid #000; font-size:8pt; text-align:center;">千<br/>萬</th>
+                <th style="border:1px solid #000; font-size:8pt; text-align:center;">百<br/>萬</th>
+                <th style="border:1px solid #000; font-size:8pt; text-align:center;">十<br/>萬</th>
+                <th style="border:1px solid #000; font-size:8.5pt; text-align:center;">萬</th>
+                <th style="border:1px solid #000; font-size:8.5pt; text-align:center;">千</th>
+                <th style="border:1px solid #000; font-size:8.5pt; text-align:center;">百</th>
+                <th style="border:1px solid #000; font-size:8.5pt; text-align:center;">十</th>
+                <th style="border:1px solid #000; font-size:8.5pt; text-align:center;">元</th>
+              </tr>
+              <tr style="height:92pt;">
+                <td style="border:1px solid #000; text-align:center; font-size:11.5pt;">第 &nbsp; 號</td>
+                <td style="border:1px solid #000; font-size:11pt; line-height:1.95; padding:4pt 6pt;">
+                  業務計畫：__________________<br/>
+                  工作計畫：__________________<br/>
+                  用途別：____________________
+                </td>
+                ${digits.map(d => `<td style="border:1px solid #000; text-align:center; font-size:13pt; font-weight:bold;">${d}</td>`).join('')}
+                <td valign="top" style="border:1px solid #000; font-size:11pt; padding:5pt; line-height:1.45;">${escapeHtml(purposeTop)}</td>
+              </tr>
+            </table>
+
+            <div style="height:7pt;"></div>
+
+            <!-- Top Signature Table -->
+            <table>
+              <colgroup>
+                <col style="width:6.5%;" /><col style="width:19.5%;" />
+                <col style="width:6.5%;" /><col style="width:20.5%;" />
+                <col style="width:6.5%;" /><col style="width:20.5%;" />
+                <col style="width:20%;" />
+              </colgroup>
+              <tr style="height:22pt;">
+                <th colspan="2" style="border:1px solid #000; font-size:11pt; text-align:center; background:#fff;">經 辦 單 位</th>
+                <td rowspan="3" style="border:1px solid #000; text-align:center; font-size:10pt; vertical-align:middle;">保<br/>管</td>
+                <td rowspan="3" style="border:1px solid #000;"></td>
+                <th colspan="2" style="border:1px solid #000; font-size:11pt; text-align:center; background:#fff;">會 &nbsp; 計 &nbsp; 室</th>
+                <th style="border:1px solid #000; font-size:11pt; text-align:center; background:#fff;">校 &nbsp;&nbsp; 長</th>
+              </tr>
+              <tr style="height:24pt;">
+                <td rowspan="3" style="border:1px solid #000; text-align:center; font-size:10.5pt;">經手<br/>人</td>
+                <td rowspan="3" style="border:1px solid #000;"></td>
+                <td rowspan="3" style="border:1px solid #000; text-align:center; font-size:10.5pt;">審核</td>
+                <td rowspan="3" style="border:1px solid #000;"></td>
+                <td rowspan="6" style="border:1px solid #000;"></td>
+              </tr>
+              <tr style="height:22pt;"></tr>
+              <tr style="height:24pt;">
+                <td rowspan="2" style="border:1px solid #000; text-align:center; font-size:10pt;">財務<br/>登記</td>
+                <td rowspan="2" style="border:1px solid #000;"></td>
+              </tr>
+              <tr style="height:24pt;">
+                <td rowspan="3" style="border:1px solid #000; text-align:center; font-size:10.5pt;">總務<br/>主任</td>
+                <td rowspan="3" style="border:1px solid #000;"></td>
+                <td rowspan="3" style="border:1px solid #000; text-align:center; font-size:10.5pt;">主任</td>
+                <td rowspan="3" style="border:1px solid #000;"></td>
+              </tr>
+              <tr style="height:24pt;">
+                <td rowspan="2" style="border:1px solid #000; text-align:center; font-size:10pt;">驗收<br/>或<br/>證明</td>
+                <td rowspan="2" style="border:1px solid #000;"></td>
+              </tr>
+              <tr style="height:24pt;"></tr>
+            </table>
+
+            <div style="border-top:1px dashed #000; text-align:center; font-size:10pt; letter-spacing:4pt; margin-top:6pt; padding-top:2pt;">
+              憑 &nbsp; 證 &nbsp; 粘 &nbsp; 貼 &nbsp; 線
+            </div>
+            <table style="border:none; width:100%; margin:2pt 0 10pt 0;">
+              <tr>
+                <td style="border:none; font-size:10pt; width:45%;">請優先採購環保標章產品</td>
+                <td style="border:none; font-size:10pt; width:55%;">(請經手人於憑證粘貼處背面加蓋齊縫章)</td>
+              </tr>
+            </table>
+
+            <!-- Bottom: 請購（修）單 -->
+            <div style="text-align:center; font-size:17.5pt; font-weight:bold; letter-spacing:4pt; text-decoration:underline; margin-bottom:2pt;">
+              請購（修）單
+            </div>
+            <div style="text-align:center; font-size:11.5pt; margin-bottom:4pt;">
+              填單日期 ${escapeHtml(rocDateText)}
+            </div>
+
+            <table>
+              <colgroup>
+                <col style="width:24%;" />
+                <col style="width:12%;" />
+                <col style="width:7%;" />
+                <col style="width:8%;" />
+                <col style="width:10%;" />
+                <col style="width:12%;" />
+                <col style="width:27%;" />
+              </colgroup>
+              <tr style="height:20pt;">
+                <th rowspan="2" style="border:1px solid #000; font-size:11pt; text-align:center;">品 &nbsp; 名</th>
+                <th rowspan="2" style="border:1px solid #000; font-size:11pt; text-align:center;">規 &nbsp; 格</th>
+                <th rowspan="2" style="border:1px solid #000; font-size:10.5pt; text-align:center;">單<br/>位</th>
+                <th rowspan="2" style="border:1px solid #000; font-size:10.5pt; text-align:center;">數<br/>量</th>
+                <th colspan="2" style="border:1px solid #000; font-size:11pt; text-align:center;">估（詢）價</th>
+                <th rowspan="2" style="border:1px solid #000; font-size:11pt; text-align:center;">用 途 說 明</th>
+              </tr>
+              <tr style="height:20pt;">
+                <th style="border:1px solid #000; font-size:10.5pt; text-align:center;">單 &nbsp; 價</th>
+                <th style="border:1px solid #000; font-size:10.5pt; text-align:center;">總 &nbsp; 價</th>
+              </tr>
+              ${itemRowsHtml.join('')}
+              <tr style="height:26pt;">
+                <td colspan="5" style="border:1px solid #000; text-align:center; font-weight:bold; letter-spacing:8pt; font-size:11.5pt;">合計</td>
+                <td style="border:1px solid #000; text-align:right; font-weight:bold; font-size:11.5pt;">${effAmt > 0 ? effAmt.toLocaleString('zh-TW') : ''}</td>
+              </tr>
+            </table>
+
+            <div style="height:7pt;"></div>
+
+            <!-- Bottom Signature Table -->
+            <table>
+              <colgroup>
+                <col style="width:6.5%;" /><col style="width:19.5%;" />
+                <col style="width:6.5%;" /><col style="width:19.5%;" />
+                <col style="width:6.5%;" /><col style="width:19.5%;" />
+                <col style="width:22%;" />
+              </colgroup>
+              <tr style="height:22pt;">
+                <th colspan="2" style="border:1px solid #000; font-size:11pt; text-align:center;">請 購 單 位</th>
+                <th colspan="2" style="border:1px solid #000; font-size:11pt; text-align:center;">經 辦 單 位</th>
+                <th colspan="2" style="border:1px solid #000; font-size:11pt; text-align:center;">會 &nbsp; 計 &nbsp; 室</th>
+                <th style="border:1px solid #000; font-size:11pt; text-align:center;">校 &nbsp;&nbsp; 長</th>
+              </tr>
+              <tr style="height:40pt;">
+                <td style="border:1px solid #000; text-align:center; font-size:10pt;">請購<br/>人</td>
+                <td style="border:1px solid #000;"></td>
+                <td rowspan="2" style="border:1px solid #000; text-align:center; font-size:10.5pt;">經手<br/>人</td>
+                <td rowspan="2" style="border:1px solid #000;"></td>
+                <td rowspan="2" style="border:1px solid #000; text-align:center; font-size:10.5pt;">審核</td>
+                <td rowspan="2" style="border:1px solid #000;"></td>
+                <td rowspan="3" style="border:1px solid #000;"></td>
+              </tr>
+              <tr style="height:40pt;">
+                <td style="border:1px solid #000; text-align:center; font-size:10pt;">單位<br/>主管</td>
+                <td style="border:1px solid #000;"></td>
+              </tr>
+              <tr style="height:50pt;">
+                <td style="border:1px solid #000; text-align:center; font-size:10pt;">經費<br/>來源</td>
+                <td style="border:1px solid #000; font-size:9.5pt; line-height:1.4; padding:3pt;">${escapeHtml(fundingLabel)}<br/>需用日期： &nbsp; 月 &nbsp; 日</td>
+                <td style="border:1px solid #000; text-align:center; font-size:10.5pt;">總務<br/>主任</td>
+                <td style="border:1px solid #000;"></td>
+                <td style="border:1px solid #000; text-align:center; font-size:10.5pt;">主任</td>
+                <td style="border:1px solid #000;"></td>
+              </tr>
+            </table>
+
+            <div style="font-size:10pt; font-weight:bold; margin-top:5pt;">
+              【已於 &nbsp; 年 &nbsp; 月 &nbsp; 日查詢政府電子採購網非屬拒絕往來戶---查詢結果無符合條件資料】
+            </div>
+          </div>
+        </body>
+        <!-- ga-helper-v9-cloud -->
+</html>
+      `;
+
+      const blob = new Blob(['\uFEFF' + wordDoc], { type: 'application/msword;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      const fnameItem = sanitizeFilenamePart(c.item, '修繕請購');
+      const fnameVendor = sanitizeFilenamePart(c.vendor, '');
+      a.download = `${toROCCompact(c.date)}_粘貼憑證_${fnameVendor}${fnameItem}.doc`;
+      a.click();
+      showToast('📄 已下載 Word 檔（可直接用 Word 編輯列印）');
     }
 
     /* ==================== HISTORY ==================== */
@@ -2522,7 +2847,7 @@
       wrap.innerHTML = filtered.map(c => {
         const eff = getCaseEffectiveAmount(c);
         const hasInv = Number(c.invoiceAmount) > 0;
-        const photoCount = (c.photos || []).filter(p => p.dataUrl).length;
+        const photoCount = (c.photos || []).filter(p => p.dataUrl || p.driveFileId).length;
         return `
           <div class="history-item">
             <div style="margin-bottom:6px;">
@@ -2553,6 +2878,7 @@
       populateFormFromCase();
       switchTab(targetTab);
       showToast('已載入案件：' + (currentCase.item || ''));
+      fetchCasePhotosFromCloud(currentCase, targetTab);
     }
 
     function deleteCaseById(id) {
@@ -2560,11 +2886,220 @@
       cases = cases.filter(c => c.id !== id);
       persistCases();
       renderHistory();
-      showToast('已刪除案件');
+      if (getCloudUrl() && navigator.onLine) {
+        cloudPost({ action: 'delete', id: id }).then(res => {
+          if (res && res.ok) showToast('☁️ 已同步刪除雲端案件');
+        }).catch(() => {});
+      } else {
+        showToast('已刪除本機案件');
+      }
+    }
+
+    /* ==================== GOOGLE CLOUD SYNC ==================== */
+    function getCloudUrl() {
+      return (localStorage.getItem(CLOUD_URL_KEY) || '').trim();
+    }
+
+    function updateCloudUI() {
+      const url = getCloudUrl();
+      const hdrBtn = document.getElementById('hdr-sync-btn');
+      const badge = document.getElementById('cloud-status-badge');
+      const inp = document.getElementById('cloud-url-input');
+      if (hdrBtn) hdrBtn.style.display = url ? 'inline-flex' : 'none';
+      if (badge) {
+        badge.textContent = url ? '已連線設定' : '未設定';
+        badge.style.background = url ? 'var(--green-soft)' : 'var(--blue-soft)';
+        badge.style.color = url ? 'var(--green-dark)' : 'var(--blue-dark)';
+      }
+      if (inp && document.activeElement !== inp) inp.value = url;
+    }
+
+    async function cloudPost(payload) {
+      const url = getCloudUrl();
+      if (!url) throw new Error('尚未設定雲端網址');
+      const body = Object.assign({ token: LOCK_SHA256 }, payload);
+      const resp = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body)
+      });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      return await resp.json();
+    }
+
+    async function saveAndTestCloudUrl() {
+      const inp = document.getElementById('cloud-url-input');
+      const url = (inp.value || '').trim();
+      if (!url || !url.startsWith('https://script.google.com/')) {
+        showToast('❌ 請貼上正確的 Google Apps Script 網址（https://script.google.com/...）');
+        return;
+      }
+      localStorage.setItem(CLOUD_URL_KEY, url);
+      updateCloudUI();
+      showToast('🔄 正在測試 Google 雲端連線...');
+      try {
+        const res = await cloudPost({ action: 'ping' });
+        if (res && res.ok) {
+          showToast(`✅ 雲端連線成功！目前試算表內有 ${res.count} 筆案件`);
+          if (res.count > 0) await pullFromCloud(false);
+        } else {
+          showToast('❌ 連線失敗：' + (res && res.error ? res.error : '請確認部署權限為「所有人」'));
+        }
+      } catch (err) {
+        showToast('❌ 無法連線，請檢查網址與網路狀態');
+      }
+    }
+
+    function clearCloudUrl() {
+      if (!confirm('確定要解除雲端同步嗎？（不會刪除本機或試算表內的資料）')) return;
+      localStorage.removeItem(CLOUD_URL_KEY);
+      document.getElementById('cloud-url-input').value = '';
+      updateCloudUI();
+      showToast('已切換回純本機離線模式');
+    }
+
+    async function pushSingleCaseToCloud(caseObj) {
+      try {
+        const res = await cloudPost({ action: 'save', caseData: caseObj });
+        if (res && res.ok && res.savedCase) {
+          // Record returned driveFileIds back into local copy while keeping dataUrls
+          const sc = res.savedCase;
+          const localIdx = cases.findIndex(x => x.id === sc.id);
+          if (localIdx >= 0) {
+            if (sc.quotePhotoId) cases[localIdx].quotePhotoId = sc.quotePhotoId;
+            if (sc.invoicePhotoId) cases[localIdx].invoicePhotoId = sc.invoicePhotoId;
+            if (Array.isArray(sc.photos) && Array.isArray(cases[localIdx].photos)) {
+              sc.photos.forEach((sp, i) => {
+                if (cases[localIdx].photos[i] && sp.driveFileId) {
+                  cases[localIdx].photos[i].driveFileId = sp.driveFileId;
+                }
+              });
+            }
+            persistCases();
+          }
+          if (currentCase && currentCase.id === sc.id) {
+            if (sc.quotePhotoId) currentCase.quotePhotoId = sc.quotePhotoId;
+            if (sc.invoicePhotoId) currentCase.invoicePhotoId = sc.invoicePhotoId;
+            if (Array.isArray(sc.photos) && Array.isArray(currentCase.photos)) {
+              sc.photos.forEach((sp, i) => {
+                if (currentCase.photos[i] && sp.driveFileId) {
+                  currentCase.photos[i].driveFileId = sp.driveFileId;
+                }
+              });
+            }
+          }
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    async function pushAllLocalToCloud() {
+      if (!getCloudUrl()) {
+        showToast('請先貼上並儲存 Google 雲端同步網址');
+        return;
+      }
+      const list = cases.filter(c => c.id !== 'sample-1' && c.id !== 'sample-2');
+      if (!list.length) {
+        showToast('本機目前沒有需要上傳的自建案件');
+        return;
+      }
+      if (!confirm(`確定要把本機的 ${list.length} 筆案件（含照片）全部上傳到 Google 雲端嗎？`)) return;
+      let okCount = 0;
+      for (let i = 0; i < list.length; i++) {
+        showToast(`☁️ 正在上傳第 ${i + 1} / ${list.length} 筆...`);
+        const ok = await pushSingleCaseToCloud(list[i]);
+        if (ok) okCount++;
+      }
+      showToast(`✅ 上傳完成！成功同步 ${okCount} / ${list.length} 筆案件`);
+    }
+
+    async function pullFromCloud(silent = false) {
+      if (!getCloudUrl()) {
+        if (!silent) showToast('請先到「☁️ 雲端／備份」設定同步網址');
+        return;
+      }
+      if (!navigator.onLine) {
+        if (!silent) showToast('目前離線中，無法從雲端拉取');
+        return;
+      }
+      if (!silent) showToast('🔄 正在從 Google 雲端同步最新案件...');
+      try {
+        const res = await cloudPost({ action: 'list' });
+        if (!res || !res.ok || !Array.isArray(res.cases)) {
+          if (!silent) showToast('❌ 同步失敗：' + (res && res.error ? res.error : '未知錯誤'));
+          return;
+        }
+        const cloudCases = res.cases;
+        if (cloudCases.length === 0) {
+          if (!silent) showToast('雲端目前沒有案件，可按「本機案件上傳雲端」');
+          return;
+        }
+        // Merge: preserve locally cached photo dataUrls when driveFileId matches
+        const localMap = {};
+        cases.forEach(lc => { localMap[lc.id] = lc; });
+        const merged = cloudCases.map(cc => {
+          const lc = localMap[cc.id];
+          if (lc) {
+            if (!cc.quotePhoto && cc.quotePhotoId && lc.quotePhotoId === cc.quotePhotoId && lc.quotePhoto) {
+              cc.quotePhoto = lc.quotePhoto;
+            }
+            if (!cc.invoicePhoto && cc.invoicePhotoId && lc.invoicePhotoId === cc.invoicePhotoId && lc.invoicePhoto) {
+              cc.invoicePhoto = lc.invoicePhoto;
+            }
+            if (Array.isArray(cc.photos) && Array.isArray(lc.photos)) {
+              const lpByFid = {};
+              lc.photos.forEach(p => { if (p.driveFileId && p.dataUrl) lpByFid[p.driveFileId] = p.dataUrl; });
+              cc.photos.forEach(p => {
+                if (!p.dataUrl && p.driveFileId && lpByFid[p.driveFileId]) p.dataUrl = lpByFid[p.driveFileId];
+              });
+            }
+          }
+          return cc;
+        });
+        cases = merged;
+        persistCases();
+        renderHistory();
+        renderBudget();
+        if (!silent) showToast(`☁️ 同步完成！已載入 ${cases.length} 筆最新案件`);
+      } catch (err) {
+        if (!silent) showToast('❌ 雲端同步失敗，請稍後再試');
+      }
+    }
+
+    async function fetchCasePhotosFromCloud(c, targetTab) {
+      if (!getCloudUrl() || !navigator.onLine || !c) return;
+      const needIds = [];
+      if (c.quotePhotoId && !c.quotePhoto) needIds.push(c.quotePhotoId);
+      if (c.invoicePhotoId && !c.invoicePhoto) needIds.push(c.invoicePhotoId);
+      (c.photos || []).forEach(p => {
+        if (p.driveFileId && !p.dataUrl) needIds.push(p.driveFileId);
+      });
+      if (!needIds.length) return;
+      showToast('🖼️ 正在從雲端載入此案照片...');
+      try {
+        const res = await cloudPost({ action: 'getPhotos', fileIds: needIds });
+        if (res && res.ok && res.photos) {
+          const map = res.photos;
+          if (c.quotePhotoId && map[c.quotePhotoId]) c.quotePhoto = map[c.quotePhotoId];
+          if (c.invoicePhotoId && map[c.invoicePhotoId]) c.invoicePhoto = map[c.invoicePhotoId];
+          (c.photos || []).forEach(p => {
+            if (p.driveFileId && map[p.driveFileId]) p.dataUrl = map[p.driveFileId];
+          });
+          if (currentCase && currentCase.id === c.id) {
+            renderDocPreview('quote', currentCase.quotePhoto);
+            renderDocPreview('invoice', currentCase.invoicePhoto);
+            renderPhotoList();
+            if (targetTab === 'print') renderPrintSheet();
+          }
+          showToast('✅ 雲端照片已載入完成');
+        }
+      } catch (e) {}
     }
 
     /* ==================== SETTINGS & BACKUP ==================== */
     function openSettings() {
+      updateCloudUI();
       document.getElementById('settings-modal').classList.add('open');
     }
     function closeSettings() {
@@ -2614,4 +3149,5 @@
     }
   </script>
 </body>
+<!-- ga-helper-v9-cloud -->
 </html>
