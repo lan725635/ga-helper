@@ -617,7 +617,7 @@
         </div>
       </div>
       <div class="form-group" style="padding-bottom:12px; border-bottom:1.5px solid var(--border);">
-        <div class="label-row"><label>系統版本</label><span id="modal-version-text" style="font-weight:800; color:var(--blue-dark);">v9.5（2027-01-01.07）</span></div>
+        <div class="label-row"><label>系統版本</label><span id="modal-version-text" style="font-weight:800; color:var(--blue-dark);">v9.5（2027-01-01.08）</span></div>
         <div id="update-status-desc" style="font-size:0.8em; color:var(--text-muted); margin-bottom:8px;">目前使用 v9.5。</div>
         <div class="btn-group">
           <button type="button" class="btn btn-outline btn-sm" onclick="checkForAppUpdate(false)">🔎 檢查更新</button>
@@ -637,7 +637,7 @@
 
   <script>
     const APP_VERSION = 'v9.5';
-    const APP_BUILD = '2027-01-01.07';
+    const APP_BUILD = '2027-01-01.08';
     const FIXED_ORG = '高雄市立鳳林國民中學';
     const STORAGE_KEY = 'ga_helper_cases_v2';
     const FONT_STORAGE = 'ga_helper_font_size';
@@ -1310,7 +1310,15 @@
               <td style="vertical-align:top; text-align:left; font-size:12px;">${escapeHtml(topPurpose)}</td>
             </tr>
           </table>
-          <table class="fl-table" style="margin-top:6px;">
+          <table class="fl-table" style="margin-top:4px;">
+            <tr>
+              <th style="width:18%;">款項代墊人</th>
+              <td style="width:32%; font-weight:700;">${escapeHtml(c.advancePayer || '無')}</td>
+              <th style="width:18%;">代墊人簽章</th>
+              <td style="width:32%;"></td>
+            </tr>
+          </table>
+          <table class="fl-table" style="margin-top:4px;">
             <tr>
               <th colspan="2" style="width:24%;">經 辦 單 位</th>
               <th colspan="2" style="width:28%;"></th>
@@ -1402,14 +1410,6 @@
               <td></td>
             </tr>
           </table>
-          <table class="fl-table" style="margin-top:4px;">
-            <tr>
-              <th style="width:18%;">款項代墊人</th>
-              <td style="width:32%; font-weight:700;">${escapeHtml(c.advancePayer || '無')}</td>
-              <th style="width:18%;">代墊人簽章</th>
-              <td style="width:32%;"></td>
-            </tr>
-          </table>
           <div class="fl-footer-note">
             【已於 ${escapeHtml(pccDateText)} 查詢政府電子採購網非屬拒絕往來戶---查詢結果無符合條件資料】
             <div class="no-print" style="margin-top:6px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -1451,34 +1451,203 @@
       box.style.transform = `scale(${s})`; box.style.width = sh.offsetWidth + 'px'; box.style.height = (sh.offsetHeight * s) + 'px';
     }
     function exportWordDoc() {
-      renderPrintSheet();
-      const clone = document.getElementById('a4-sheet').cloneNode(true);
-      clone.querySelectorAll('.no-print').forEach(el => el.remove());
-      const wordCss = `
-        @page WordSection1 { size: 210mm 297mm; margin: 7mm 8mm 7mm 10mm; }
-        div.WordSection1 { page: WordSection1; }
-        body { font-family: "仿宋","FangSong","DFKai-SB",serif; font-size: 10.5pt; line-height: 1.22; color: #000; margin: 0; }
-        table { border-collapse: collapse; width: 100%; table-layout: fixed; }
-        .fl-head-table, .fl-head-table td { border: none !important; padding: 0; }
-        .fl-petty-box { border-collapse: collapse; width: 100%; }
-        .fl-petty-box td { border: 1pt solid #000 !important; text-align: center; font-size: 9pt; font-weight: bold; padding: 1.5pt 2pt; }
-        .fl-org-title { font-size: 17pt; font-weight: bold; letter-spacing: 2pt; border-bottom: 1.5pt solid #000; }
-        .fl-doc-title { font-size: 15.5pt; font-weight: bold; letter-spacing: 4pt; border-bottom: 1.5pt solid #000; }
-        .fl-req-title { font-size: 15pt; font-weight: bold; letter-spacing: 4pt; border-bottom: 1.5pt solid #000; }
-        .fl-subline, .fl-req-date { font-size: 10pt; font-weight: bold; margin: 1.5pt 0; }
-        .fl-table { margin-top: 2pt !important; }
-        .fl-table th, .fl-table td { border: 1pt solid #000; padding: 1.5pt 3pt; font-size: 9.8pt; line-height: 1.2; vertical-align: middle; word-wrap: break-word; }
-        .fl-table th { font-weight: bold; text-align: center; background: #EFEFEF; }
-        .fl-digit-th { font-size: 8.5pt !important; padding: 1pt !important; font-weight: bold !important; }
-        .fl-digit-td { font-size: 11.5pt !important; font-weight: bold; text-align: center; padding: 1.5pt 0 !important; }
-        .fl-paste-line { text-align: center; font-size: 9.5pt; font-weight: bold; letter-spacing: 4pt; border-top: 1pt dashed #000; margin-top: 4pt; padding-top: 1pt; }
-        .fl-eco-row { font-size: 9pt; font-weight: bold; margin-bottom: 1.5pt; }
-        .fl-footer-note { font-size: 9pt; font-weight: bold; margin-top: 3pt; line-height: 1.25; }
-        .fl-page-break { page-break-before: always; }
-      `;
-      const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"/><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><style>${wordCss}</style></head><body><div class="WordSection1">${clone.innerHTML}</div></body></html>`;
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\uFEFF'+html], {type:'application/msword;charset=utf-8'}));
-      a.download = `${toROCCompact(currentCase.date)}_粘貼憑證_${sanitizeFilenamePart(currentCase.item,'請購')}.doc`; a.click();
+      syncCurrentCase();
+      const c = currentCase;
+      const srcLabel = c.source === 'grant' ? '115學年度獎勵無償提供場地辦理非營利幼兒園經費' : (c.source === 'principal' ? '校長特支費' : '一般校內經費');
+      const catLabel = c.category === 'current' ? '經常門' : '資本門';
+      const effAmt = Math.round(getCaseEffectiveAmount(c));
+      const amtStr = effAmt > 0 ? '$' + effAmt : '';
+      const digits = Array.from({length:9}, (_,i) => amtStr.length > 8-i ? amtStr[amtStr.length-1-(8-i)] : '');
+      const policyStr = getPolicyTagText(c);
+      const topPurpose = c.purposeTop || `${c.vendor?c.vendor+' ':''}${c.item||''}${policyStr?' '+policyStr:''}`;
+      const botPurpose = c.purposeBottom || `${c.location?'地點：'+c.location+'｜':''}${c.notes||c.item||''}${policyStr?' '+policyStr:''}`;
+      const pccDateText = c.pccQueryDate || '___ 年 ___ 月 ___ 日';
+      const itemsList = (c.items && c.items.length) ? c.items : [{ name: '', qty: 1, price: 0 }];
+      const itemsTotal = itemsList.reduce((s, it) => s + (Number(it.qty)||0)*(Number(it.price)||0), 0) || effAmt;
+
+      const digitHeaders = ['億','千<br/>萬','百<br/>萬','十<br/>萬','萬','千','百','十','元']
+        .map(h => `<th style="width:4.5%; font-size:8.5pt; padding:1pt; font-weight:bold; text-align:center; background:#EFEFEF;">${h}</th>`).join('');
+      const digitCells = digits
+        .map(d => `<td style="width:4.5%; font-size:11.5pt; font-weight:bold; text-align:center; padding:2pt 0;">${escapeHtml(d)}</td>`).join('');
+
+      const itemRows = itemsList.map((it, idx) => `<tr>
+        <td style="width:24%;">${escapeHtml(it.name||'')}</td>
+        <td style="width:10%;"></td>
+        <td style="width:7%; text-align:center;"></td>
+        <td style="width:7%; text-align:center;">${it.qty||0}</td>
+        <td style="width:11%; text-align:right;">${Number(it.price||0).toLocaleString()}</td>
+        <td style="width:11%; text-align:right;">${((it.qty||0)*(it.price||0)).toLocaleString()}</td>
+        ${idx===0?`<td rowspan="${itemsList.length+1}" style="width:26%; vertical-align:top; text-align:left; font-size:9.5pt;">${escapeHtml(botPurpose)}</td>`:''}
+      </tr>`).join('');
+
+      const pccPageHtml = c.includePccPage ? `
+        <br clear="all" style="page-break-before:always; mso-break-type:page-break;" />
+        <div style="text-align:center; font-size:16pt; font-weight:bold; margin-bottom:6pt;">${escapeHtml(FIXED_ORG)} 拒絕往來廠商查詢截圖附件</div>
+        <div style="font-size:10.5pt; margin-bottom:6pt;">查詢日期：${escapeHtml(pccDateText)}　｜　廠商名稱：${escapeHtml(c.vendor||'（未填）')}　｜　案件項目：${escapeHtml(c.item||'（未填）')}</div>
+        <div style="border:1pt solid #000; padding:6pt; text-align:center;">
+          ${c.pccProofDataUrl ? `<img src="${c.pccProofDataUrl}" style="max-width:100%; max-height:620pt;" />` : '尚未附加查證截圖'}
+        </div>` : '';
+
+      const wordDocHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="utf-8" />
+          <xml>
+            <w:WordDocument>
+              <w:View>Print</w:View>
+              <w:Zoom>100</w:Zoom>
+              <w:DoNotOptimizeForBrowser/>
+            </w:WordDocument>
+          </xml>
+          <style>
+            @page WordSection1 { size: 210mm 297mm; margin: 7mm 8mm 7mm 10mm; }
+            div.WordSection1 { page: WordSection1; }
+            body { font-family: "仿宋","FangSong","DFKai-SB",serif; color: #000; margin: 0; }
+            table.doc-tbl { width: 100%; border-collapse: collapse; mso-table-lspace:0pt; mso-table-rspace:0pt; }
+            table.doc-tbl th, table.doc-tbl td { border: 1pt solid #000; padding: 2pt 3.5pt; font-size: 9.8pt; line-height: 1.22; vertical-align: middle; }
+            table.doc-tbl th { font-weight: bold; text-align: center; background: #EFEFEF; }
+          </style>
+        </head>
+        <body>
+          <div class="WordSection1">
+            <table style="width:100%; border-collapse:collapse; margin-bottom:2pt;">
+              <tr>
+                <td style="width:20%;"></td>
+                <td style="width:58%; text-align:center;">
+                  <div style="font-size:17pt; font-weight:bold; letter-spacing:2pt; border-bottom:1.5pt solid #000; display:inline-block;">${escapeHtml(FIXED_ORG)}</div><br/>
+                  <div style="font-size:15.5pt; font-weight:bold; letter-spacing:4pt; border-bottom:1.5pt solid #000; display:inline-block; margin-top:2pt;">粘貼憑證用紙</div>
+                </td>
+                <td style="width:22%; vertical-align:top;">
+                  <table class="doc-tbl">
+                    <tr><td style="font-size:8.5pt; font-weight:bold; text-align:center; padding:1.5pt;">零用金付訖<br/>年 &nbsp; 月 &nbsp; 日</td></tr>
+                    <tr><td style="height:28pt;"></td></tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+            <div style="font-size:9.8pt; font-weight:bold; margin:2pt 0;">年 &nbsp; 月 &nbsp; 日（付款憑單、支出傳票）第 &nbsp;&nbsp;&nbsp; 號 &nbsp; 憑證共 &nbsp; 張</div>
+            <table class="doc-tbl">
+              <tr>
+                <th rowspan="2" style="width:9%;">憑證編號</th>
+                <th rowspan="2" style="width:26.5%;">預 &nbsp; 算 &nbsp; 科 &nbsp; 目</th>
+                <th colspan="9">金 &nbsp;&nbsp; 額</th>
+                <th rowspan="2" style="width:24%;">用 途 說 明</th>
+              </tr>
+              <tr>${digitHeaders}</tr>
+              <tr>
+                <td style="text-align:center; height:44pt;">第 &nbsp; 號</td>
+                <td style="font-size:9pt; line-height:1.45; vertical-align:top;">
+                  業務計畫：____________<br/>
+                  工作計畫：____________<br/>
+                  用途別：______________
+                </td>
+                ${digitCells}
+                <td style="vertical-align:top; text-align:left; font-size:9.5pt;">${escapeHtml(topPurpose)}</td>
+              </tr>
+            </table>
+            <table class="doc-tbl" style="margin-top:3pt;">
+              <tr>
+                <th style="width:18%;">款項代墊人</th>
+                <td style="width:32%; font-weight:bold;">${escapeHtml(c.advancePayer || '無')}</td>
+                <th style="width:18%;">代墊人簽章</th>
+                <td style="width:32%;"></td>
+              </tr>
+            </table>
+            <table class="doc-tbl" style="margin-top:3pt;">
+              <tr>
+                <th colspan="2" style="width:24%;">經 辦 單 位</th>
+                <th colspan="2" style="width:28%;"></th>
+                <th colspan="2" style="width:24%;">會 計 室</th>
+                <th style="width:24%;">校 &nbsp; 長</th>
+              </tr>
+              <tr>
+                <td rowspan="3" style="width:7%; text-align:center; font-weight:bold;">經<br/>手<br/>人</td>
+                <td rowspan="3" style="width:17%;"></td>
+                <td style="width:8%; text-align:center; font-weight:bold; height:16pt;">保<br/>管</td>
+                <td style="width:20%;"></td>
+                <td rowspan="3" style="width:7%; text-align:center; font-weight:bold;">審<br/>核</td>
+                <td rowspan="3" style="width:17%;"></td>
+                <td rowspan="5"></td>
+              </tr>
+              <tr>
+                <td style="text-align:center; font-weight:bold; height:16pt;">財務<br/>登記</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td rowspan="3" style="text-align:center; font-weight:bold;">驗收<br/>或<br/>證明</td>
+                <td rowspan="3"></td>
+              </tr>
+              <tr>
+                <td rowspan="2" style="text-align:center; font-weight:bold;">總務<br/>主任</td>
+                <td rowspan="2" style="height:18pt;"></td>
+                <td rowspan="2" style="text-align:center; font-weight:bold;">主<br/>任</td>
+                <td rowspan="2"></td>
+              </tr>
+              <tr></tr>
+            </table>
+            <div style="text-align:center; font-size:9.5pt; font-weight:bold; letter-spacing:4pt; border-top:1pt dashed #000; margin:5pt 0 2pt; padding-top:2pt;">憑 &nbsp; 證 &nbsp; 粘 &nbsp; 貼 &nbsp; 線</div>
+            <div style="font-size:9pt; font-weight:bold; margin-bottom:2pt;">${escapeHtml(policyStr || '請優先採購環保標章產品')}　　(請經手人於憑證粘貼處背面加蓋齊縫章)</div>
+            <div style="text-align:center; margin:1pt 0;"><span style="font-size:15pt; font-weight:bold; letter-spacing:4pt; border-bottom:1.5pt solid #000;">請購（修）單</span></div>
+            <div style="text-align:center; font-size:10pt; font-weight:bold; margin-bottom:2pt;">填單日期 ${escapeHtml(toROCDate(c.date))}</div>
+            <table class="doc-tbl">
+              <tr>
+                <th rowspan="2" style="width:24%;">品 &nbsp; 名</th>
+                <th rowspan="2" style="width:10%;">規 格</th>
+                <th rowspan="2" style="width:7%;">單<br/>位</th>
+                <th rowspan="2" style="width:7%;">數<br/>量</th>
+                <th colspan="2" style="width:22%;">估（詢）價</th>
+                <th rowspan="2" style="width:26%;">用 途 說 明</th>
+              </tr>
+              <tr>
+                <th style="width:11%;">單 價</th>
+                <th style="width:11%;">總 價</th>
+              </tr>
+              ${itemRows}
+              <tr>
+                <td colspan="5" style="text-align:center; font-weight:bold; letter-spacing:6pt;">合 計</td>
+                <td style="text-align:right; font-weight:bold;">${Number(itemsTotal||0).toLocaleString()}</td>
+              </tr>
+            </table>
+            <table class="doc-tbl" style="margin-top:3pt;">
+              <tr>
+                <th colspan="2" style="width:28%;">請 購 單 位</th>
+                <th colspan="2" style="width:24%;">經 辦 單 位</th>
+                <th colspan="2" style="width:24%;">會 計 室</th>
+                <th style="width:24%;">校 &nbsp; 長</th>
+              </tr>
+              <tr>
+                <td style="width:8%; text-align:center; font-weight:bold; height:16pt;">請購<br/>人</td>
+                <td style="width:20%;"></td>
+                <td rowspan="2" style="width:8%; text-align:center; font-weight:bold;">經手<br/>人</td>
+                <td rowspan="2" style="width:16%;"></td>
+                <td rowspan="2" style="width:8%; text-align:center; font-weight:bold;">審<br/>核</td>
+                <td rowspan="2" style="width:16%;"></td>
+                <td rowspan="3"></td>
+              </tr>
+              <tr>
+                <td style="text-align:center; font-weight:bold; height:16pt;">單位<br/>主管</td>
+                <td></td>
+              </tr>
+              <tr>
+                <td style="text-align:center; font-size:8.5pt; font-weight:bold;">經費<br/>來源</td>
+                <td style="font-size:8.5pt; line-height:1.25;">${escapeHtml(srcLabel)}（${catLabel}）<br/>需用日期：&nbsp;&nbsp;月&nbsp;&nbsp;日</td>
+                <td style="text-align:center; font-weight:bold;">總務<br/>主任</td>
+                <td style="height:18pt;"></td>
+                <td style="text-align:center; font-weight:bold;">主<br/>任</td>
+                <td></td>
+              </tr>
+            </table>
+            <div style="font-size:9pt; font-weight:bold; margin-top:3pt;">【已於 ${escapeHtml(pccDateText)} 查詢政府電子採購網非屬拒絕往來戶---查詢結果無符合條件資料】</div>
+            ${pccPageHtml}
+          </div>
+        </body>
+        </html>`;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['﻿'+wordDocHtml], {type:'application/msword;charset=utf-8'}));
+      a.download = `${toROCCompact(c.date)}_粘貼憑證_${sanitizeFilenamePart(c.item,'請購')}.doc`;
+      a.click();
     }
     function setFilter(t, v) {
       if (t==='src') { filterSrc=v; document.querySelectorAll('[data-fsrc]').forEach(b=>b.classList.toggle('active', b.dataset.fsrc===v)); }
