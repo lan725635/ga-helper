@@ -254,6 +254,46 @@
     <section id="tab-case" class="tab-panel active">
       <div id="overbudget-alert" class="alert alert-danger" style="display:none;"></div>
 
+      <!-- Stage 1: Quote -->
+      <div class="card" id="quote-section-card">
+        <div class="card-title">
+          <span>階段一：拍估價單與請購明細（最優先）</span>
+          <span class="stage-badge">預扣額度</span>
+        </div>
+        <div class="btn-group" style="margin-bottom:12px;">
+          <button type="button" class="btn btn-blue" onclick="triggerFile('quote-camera')">📸 拍估價單</button>
+          <button type="button" class="btn btn-outline" onclick="triggerFile('quote-gallery')">🖼️ 相簿選擇</button>
+          <button type="button" class="btn btn-green" onclick="toggleSmartPasteBox()">📋 貼上資料自動填入</button>
+        </div>
+        <div id="smart-paste-box" style="display:none; background:var(--blue-soft); border:1.5px dashed var(--blue); border-radius:12px; padding:12px; margin-bottom:12px;">
+          <div style="font-size:0.86em; font-weight:800; color:var(--blue-dark); margin-bottom:6px;">貼上 Gemini 整理的估價單資料（JSON 格式）</div>
+          <textarea id="smart-paste-input" rows="5" placeholder='貼上 { "vendor": "...", "taxId": "...", "items": [...] }' style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:0.82em; background:#fff; margin-bottom:8px;"></textarea>
+          <div class="btn-group">
+            <button type="button" class="btn btn-blue btn-sm" onclick="applySmartPaste()">✅ 立即帶入欄位</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="pasteFromClipboardToSmartBox()">📥 從剪貼簿貼上</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleSmartPasteBox()">收合</button>
+          </div>
+        </div>
+        <input type="file" id="quote-camera" accept="image/*" capture="environment" style="display:none;" onchange="handleDocUpload(event,'quote')" />
+        <input type="file" id="quote-gallery" accept="image/*" style="display:none;" onchange="handleDocUpload(event,'quote')" />
+        <div id="quote-preview-wrap" style="display:none; margin-bottom:12px;">
+          <img id="quote-preview-img" alt="估價單預覽" style="max-height:220px; max-width:100%; border-radius:10px; border:1px solid var(--border);" />
+          <div style="margin-top:6px;"><button type="button" class="btn btn-danger-outline btn-sm" onclick="clearDoc('quote')">✕ 移除估價單照片</button></div>
+        </div>
+        <div class="label-row">
+          <label>請購明細</label>
+          <button type="button" class="btn btn-green btn-sm" onclick="addLineItem()">＋ 新增品項</button>
+        </div>
+        <div class="items-table-wrap">
+          <table class="items-table">
+            <thead><tr><th style="width:42%;">品名／規格</th><th style="width:16%;">數量</th><th style="width:18%;">單價</th><th style="width:18%;">金額</th><th style="width:6%;"></th></tr></thead>
+            <tbody id="line-items-body"></tbody>
+          </table>
+        </div>
+        <div style="text-align:right; font-weight:900; font-size:1.1em; margin-top:10px; color:var(--blue-dark);">估價合計：<span id="quote-total-display">$0</span> 元</div>
+      </div>
+
+      
       <div class="card">
         <div class="card-title">
           <span>經費分類與基本資料</span>
@@ -350,18 +390,20 @@
               </div>
             </div>
             <div style="overflow-x:auto;">
-              <table class="items-table" style="min-width:420px;">
+              <table class="items-table" style="min-width:560px;">
                 <thead>
                   <tr>
-                    <th style="width:20%;">廠商代碼</th>
+                    <th style="width:17%;">廠商代碼</th>
                     <th>廠商名稱</th>
-                    <th style="width:24%;">查核狀態</th>
-                    <th style="width:18%;">操作</th>
+                    <th style="width:20%;">查核狀態</th>
+                    <th style="width:18%;">查證截圖</th>
+                    <th style="width:16%;">操作</th>
                   </tr>
                 </thead>
                 <tbody id="pcc-checklist-tbody"></tbody>
               </table>
             </div>
+            <input type="file" id="pcc-row-proof-input" accept="image/*" style="display:none;" onchange="handlePccRowProofUpload(event)" />
           </div>
         </div>
 
@@ -422,35 +464,6 @@
             <input type="checkbox" id="policy-green" onchange="syncCurrentCase(); autoFillPurposes(false);" style="width:18px; height:18px;" /> 綠色採購
           </label>
         </div>
-      </div>
-
-      <!-- Stage 1: Quote -->
-      <div class="card" id="quote-section-card">
-        <div class="card-title">
-          <span>階段一：廠商估價單（請購前）</span>
-          <span class="stage-badge">預扣額度</span>
-        </div>
-        <div class="btn-group" style="margin-bottom:12px;">
-          <button type="button" class="btn btn-blue" onclick="triggerFile('quote-camera')">📸 拍估價單</button>
-          <button type="button" class="btn btn-outline" onclick="triggerFile('quote-gallery')">🖼️ 相簿選擇</button>
-        </div>
-        <input type="file" id="quote-camera" accept="image/*" capture="environment" style="display:none;" onchange="handleDocUpload(event,'quote')" />
-        <input type="file" id="quote-gallery" accept="image/*" style="display:none;" onchange="handleDocUpload(event,'quote')" />
-        <div id="quote-preview-wrap" style="display:none; margin-bottom:12px;">
-          <img id="quote-preview-img" alt="估價單預覽" style="max-height:220px; max-width:100%; border-radius:10px; border:1px solid var(--border);" />
-          <div style="margin-top:6px;"><button type="button" class="btn btn-danger-outline btn-sm" onclick="clearDoc('quote')">✕ 移除估價單照片</button></div>
-        </div>
-        <div class="label-row">
-          <label>請購明細</label>
-          <button type="button" class="btn btn-green btn-sm" onclick="addLineItem()">＋ 新增品項</button>
-        </div>
-        <div class="items-table-wrap">
-          <table class="items-table">
-            <thead><tr><th style="width:42%;">品名／規格</th><th style="width:16%;">數量</th><th style="width:18%;">單價</th><th style="width:18%;">金額</th><th style="width:6%;"></th></tr></thead>
-            <tbody id="line-items-body"></tbody>
-          </table>
-        </div>
-        <div style="text-align:right; font-weight:900; font-size:1.1em; margin-top:10px; color:var(--blue-dark);">估價合計：<span id="quote-total-display">$0</span> 元</div>
       </div>
 
       <!-- Stage 2: 佐證照片區 -->
@@ -598,7 +611,7 @@
         </div>
       </div>
       <div class="form-group" style="padding-bottom:12px; border-bottom:1.5px solid var(--border);">
-        <div class="label-row"><label>系統版本</label><span id="modal-version-text" style="font-weight:800; color:var(--blue-dark);">v9.5（2026-12-31.16）</span></div>
+        <div class="label-row"><label>系統版本</label><span id="modal-version-text" style="font-weight:800; color:var(--blue-dark);">v9.5（2027-01-01.01）</span></div>
         <div id="update-status-desc" style="font-size:0.8em; color:var(--text-muted); margin-bottom:8px;">目前使用 v9.5。</div>
         <div class="btn-group">
           <button type="button" class="btn btn-outline btn-sm" onclick="checkForAppUpdate(false)">🔎 檢查更新</button>
@@ -736,16 +749,23 @@
     function createNewCase(silent = false) {
       currentCase = {
         id: 'case-' + Date.now(), isNew: true, mode: 'host', source: 'school', category: 'current',
-        categoryMenu: '水電', categoryCustom: '', date: todayStr(), location: '', item: '', reason: '', notes: '',
-        purposeTop: '', purposeBottom: '', purposeTopLocked: false, purposeBottomLocked: false,
+        categoryMenu: '防水', categoryCustom: '', date: '2026-11-13', location: '教師室與樓上',
+        item: '教師室排水管處理與樓上防水',
+        reason: '管邊緣底部打除封快乾水泥、高壓灌注、防水底漆一層面漆二層（保固二年）',
+        notes: '聯絡人：陳澔澐 0970-288-872；報價單未稅金額 28,000 元',
+        purposeTop: '明祐營造有限公司 教師室排水管處理與樓上防水',
+        purposeBottom: '地點：教師室與樓上｜管邊緣底部打除封快乾水泥、高壓灌注、防水底漆一層面漆二層（保固二年）',
+        purposeTopLocked: false, purposeBottomLocked: false,
         pccQueryDate: '', pccProofDataUrl: '', includePccPage: false, handleAmount: '',
-        materialSummary: '', materialQtyUnit: '', materialStatus: '', priorityBuy: false, greenBuy: false,
-        vendor: '', quotePhoto: '', items: [{ name: '', qty: 1, price: 0 }],
+        materialSummary: '防水底漆、面漆與快乾水泥', materialQtyUnit: '1 式', materialStatus: '',
+        priorityBuy: false, greenBuy: false,
+        vendor: '明祐營造有限公司', quotePhoto: '',
+        items: [{ name: '教師室排水管處理與樓上防水（保固二年）', qty: 1, price: 28000 }],
         photos: [
-          { id: 'ph-' + Date.now() + '-1', tag: '現況前', customTag: '', caption: '', dataUrl: '' },
-          { id: 'ph-' + Date.now() + '-2', tag: '完工後', customTag: '', caption: '', dataUrl: '' }
+          { id: 'ph-' + Date.now() + '-1', tag: '現況前', customTag: '', caption: '施工前現況', dataUrl: '' },
+          { id: 'ph-' + Date.now() + '-2', tag: '完工後', customTag: '', caption: '防水施工完成', dataUrl: '' }
         ],
-        invoicePhoto: '', invoiceNumber: '', invoiceDate: '', invoiceAmount: '', taxId: ''
+        invoicePhoto: '', invoiceNumber: '', invoiceDate: '', invoiceAmount: '28000', taxId: '84716991'
       };
       populateFormFromCase();
       if (!silent) showToast('已開啟空白新案件');
@@ -1043,17 +1063,60 @@
       if (!code && !name) { showToast('請先填寫廠商名稱或統編'); return; }
       copyText(`${code}\t${name}`);
     }
+    let _pccRowUploadIdx = -1;
+    function triggerPccRowUpload(idx) {
+      _pccRowUploadIdx = idx;
+      const inp = document.getElementById('pcc-row-proof-input');
+      if (inp) { inp.value = ''; inp.click(); }
+    }
+    async function handlePccRowProofUpload(ev) {
+      const f = ev.target.files[0];
+      if (!f || _pccRowUploadIdx < 0) return;
+      const dataUrl = await compressImage(f, 1200, 0.72);
+      const list = loadPccChecklist();
+      if (list[_pccRowUploadIdx]) {
+        list[_pccRowUploadIdx].proof = dataUrl;
+        if (list[_pccRowUploadIdx].status === '待查核') list[_pccRowUploadIdx].status = '查無符合資料';
+        savePccChecklist(list);
+        renderPccChecklist();
+        showToast('已附加此列查證截圖');
+      }
+      ev.target.value = '';
+    }
+    function applyPccRowProofToCase(idx) {
+      const list = loadPccChecklist();
+      const it = list[idx];
+      if (!it || !it.proof) { showToast('此列尚未上傳截圖'); return; }
+      currentCase.pccProofDataUrl = it.proof;
+      currentCase.includePccPage = true;
+      syncPccUI();
+      renderPrintSheet();
+      showToast('已帶入第 2 頁查證截圖');
+    }
+    function clearPccRowProof(idx) {
+      const list = loadPccChecklist();
+      if (!list[idx]) return;
+      list[idx].proof = '';
+      savePccChecklist(list);
+      renderPccChecklist();
+      showToast('已移除此列截圖');
+    }
     function addCurrentCaseVendorToChecklist() {
       syncCurrentCase();
       const code = (currentCase.taxId || '').trim();
       const name = (currentCase.vendor || '').trim();
       if (!code && !name) { showToast('請先填寫廠商名稱或統編'); return; }
       const list = loadPccChecklist();
-      const exists = list.some(x => (code && x.code === code) || (!code && name && x.name === name));
+      const exists = list.find(x => (code && x.code === code) || (!code && name && x.name === name));
       if (!exists) {
-        list.unshift({ code: code || '—', name: name || '（未填）', status: '待查核' });
+        list.unshift({ code: code || '—', name: name || '（未填）', status: '待查核', proof: currentCase.pccProofDataUrl || '' });
+        savePccChecklist(list);
+      } else if (currentCase.pccProofDataUrl && !exists.proof) {
+        exists.proof = currentCase.pccProofDataUrl;
         savePccChecklist(list);
       }
+      const panel = document.getElementById('pcc-checklist-panel');
+      if (panel) panel.style.display = 'block';
       renderPccChecklist();
       showToast('已帶入查核清單');
     }
@@ -1094,6 +1157,15 @@
               <option value="查無符合資料" ${it.status==='查無符合資料'?'selected':''}>查無符合資料</option>
               <option value="已刊登拒絕往來" ${it.status==='已刊登拒絕往來'?'selected':''}>已刊登拒絕往來</option>
             </select>
+          </td>
+          <td style="text-align:center;">
+            ${it.proof
+              ? `<img src="${it.proof}" alt="查證截圖" style="width:52px; height:38px; object-fit:cover; border-radius:6px; border:1px solid var(--border); display:block; margin:0 auto 4px;" />
+                 <div style="display:flex; gap:3px; justify-content:center; flex-wrap:wrap;">
+                   <button type="button" class="btn btn-blue btn-sm" style="padding:3px 6px; font-size:0.72em;" onclick="applyPccRowProofToCase(${i})">用此圖</button>
+                   <button type="button" class="btn btn-danger-outline btn-sm" style="padding:3px 6px; font-size:0.72em;" onclick="clearPccRowProof(${i})">✕</button>
+                 </div>`
+              : `<button type="button" class="btn btn-outline btn-sm" style="padding:5px 8px; font-size:0.78em;" onclick="triggerPccRowUpload(${i})">📎 貼截圖</button>`}
           </td>
           <td style="white-space:nowrap;">
             <button type="button" class="btn btn-outline btn-sm" onclick="copyPccChecklistRow(${i})">複製</button>
@@ -1390,6 +1462,95 @@
         document.execCommand('copy'); document.body.removeChild(ta);
         showToast('已複製！');
       }
+    }
+    function toggleSmartPasteBox() {
+      const box = document.getElementById('smart-paste-box');
+      if (!box) return;
+      const show = box.style.display === 'none';
+      box.style.display = show ? 'block' : 'none';
+      if (show) {
+        const ta = document.getElementById('smart-paste-input');
+        if (ta) ta.focus();
+      }
+    }
+    async function pasteFromClipboardToSmartBox() {
+      try {
+        const txt = await navigator.clipboard.readText();
+        if (txt) {
+          document.getElementById('smart-paste-input').value = txt;
+          showToast('已貼上剪貼簿內容');
+        } else {
+          showToast('剪貼簿目前是空的');
+        }
+      } catch (e) {
+        showToast('請長按輸入框手動貼上');
+      }
+    }
+    function applySmartPaste() {
+      const raw = (document.getElementById('smart-paste-input').value || '').trim();
+      if (!raw) { showToast('請先貼上估價單資料'); return; }
+      let cleaned = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      const firstBrace = cleaned.indexOf('{');
+      const lastBrace = cleaned.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace > firstBrace) {
+        cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+      }
+      let data;
+      try {
+        data = JSON.parse(cleaned);
+      } catch (e) {
+        showToast('⚠️ 格式無法辨識，請貼上完整的 JSON 區塊');
+        return;
+      }
+      if (!currentCase) createNewCase(true);
+      if (data.date) currentCase.date = String(data.date);
+      if (data.location !== undefined) currentCase.location = String(data.location);
+      if (data.categoryMenu) {
+        const allowed = ['水電','防水','修繕材料','校園美綠化','其他'];
+        if (allowed.includes(data.categoryMenu)) {
+          currentCase.categoryMenu = data.categoryMenu;
+        } else {
+          currentCase.categoryMenu = '其他';
+          currentCase.categoryCustom = String(data.categoryMenu);
+        }
+      }
+      if (data.categoryCustom !== undefined) currentCase.categoryCustom = String(data.categoryCustom);
+      if (data.vendor !== undefined) currentCase.vendor = String(data.vendor);
+      if (data.taxId !== undefined) currentCase.taxId = String(data.taxId);
+      if (data.item !== undefined) currentCase.item = String(data.item);
+      if (data.reason !== undefined) currentCase.reason = String(data.reason);
+      if (data.notes !== undefined) currentCase.notes = String(data.notes);
+      if (data.invoiceAmount !== undefined && data.invoiceAmount !== '') currentCase.invoiceAmount = String(data.invoiceAmount);
+      if (data.materialSummary !== undefined) currentCase.materialSummary = String(data.materialSummary);
+      if (data.materialQtyUnit !== undefined) currentCase.materialQtyUnit = String(data.materialQtyUnit);
+      if (Array.isArray(data.items) && data.items.length) {
+        currentCase.items = data.items.map(it => ({
+          name: String(it.name || ''),
+          qty: Number(it.qty) || 1,
+          price: Number(it.price) || 0
+        }));
+        if (!currentCase.invoiceAmount) {
+          const total = currentCase.items.reduce((s, it) => s + it.qty * it.price, 0);
+          if (total > 0) currentCase.invoiceAmount = String(total);
+        }
+      }
+      if (data.purposeTop) {
+        currentCase.purposeTop = String(data.purposeTop);
+        currentCase.purposeTopLocked = true;
+      } else {
+        currentCase.purposeTopLocked = false;
+      }
+      if (data.purposeBottom) {
+        currentCase.purposeBottom = String(data.purposeBottom);
+        currentCase.purposeBottomLocked = true;
+      } else {
+        currentCase.purposeBottomLocked = false;
+      }
+      populateFormFromCase();
+      if (!data.purposeTop || !data.purposeBottom) autoFillPurposes(false);
+      document.getElementById('smart-paste-box').style.display = 'none';
+      document.getElementById('smart-paste-input').value = '';
+      showToast('✅ 已自動填入估價單資料！請核對後儲存');
     }
     function escapeHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
     function escapeAttr(s) { return escapeHtml(s).replace(/'/g,'&#39;'); }
